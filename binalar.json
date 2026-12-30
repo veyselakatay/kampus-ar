@@ -1,0 +1,1850 @@
+{
+ "merkez": {
+  "enlem": 39.1424,
+  "boylam": 34.1218
+ },
+ "binalar": [
+  {
+   "id": "rektorluk",
+   "dugum": "bina_18",
+   "maket": 18,
+   "sinif": "yasam",
+   "ad": "Rektörlük",
+   "tur": "Yönetim",
+   "kurulus": "2006",
+   "ozet": "Kırşehir Ahi Evran Üniversitesi, 1961'de açılan öğretmen okuluna dayanan bir geçmişle 17 Mart 2006'da kuruldu ve 2018'de adına Kırşehir eklendi. Beş yerleşkede eğitim veriyor. Rektörlük binası Bağbaşı Yerleşkesi'nde; daire başkanlıklarının çoğu da burada.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "20.467"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "1.035"
+    ],
+    [
+     "Fakülte",
+     "10"
+    ],
+    [
+     "Enstitü",
+     "3"
+    ],
+    [
+     "Yüksekokul",
+     "3"
+    ],
+    [
+     "Meslek yüksekokulu",
+     "7"
+    ]
+   ],
+   "notlar": [
+    "Üniversite, YÖKAK'tan 5 yıllık tam kurumsal akreditasyon aldı; belge 2024'teki ara değerlendirmeyle tescillendi.",
+    "2023'te EFQM Üstün Performansta Yetkinlik Belgesi aldı.",
+    "Yerleşkeler: Bağbaşı, Cacabey, Kaman, Mucur ve Çiçekdağı."
+   ],
+   "yonetici": [
+    "Prof. Dr. Mustafa Kasım KARAHOCAGİL",
+    "Rektör"
+   ],
+   "iletisim": {
+    "telefon": "0850 441 02 44",
+    "eposta": "iletisim@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143/E, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://www.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Üniversite tanıtımı (rektör, birimler, yerleşkeler)",
+     "https://www.ahievran.edu.tr/universitemiz/hakkimizda/tanitim"
+    ],
+    [
+     "Tarihçe",
+     "https://www.ahievran.edu.tr/universitemiz/hakkimizda/tarihce"
+    ],
+    [
+     "İletişim",
+     "https://www.ahievran.edu.tr/iletisim"
+    ],
+    [
+     "Akreditasyon ve EFQM",
+     "https://www.ahievran.edu.tr/arsiv-haberler/8757-5-yillik-tam-akreditasyon-tescillendi"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.140617,
+   "boylam": 34.120167,
+   "kot": "1.083"
+  },
+  {
+   "id": "egitim",
+   "dugum": "maket_04",
+   "maket": 4,
+   "sinif": "fakulte",
+   "ad": "Eğitim Fakültesi",
+   "tur": "Fakülte",
+   "kurulus": "1992 (kökeni 1961)",
+   "ozet": "Kökleri 1961'de açılan Erkek Öğretmen Okuluna uzanan fakülte, üniversitenin de başlangıç noktası kabul ediliyor. Yedi bölümde lisans ve lisansüstü düzeyde öğretmen yetiştiriyor; üç öğretmenlik programı EPDAD akreditasyonuna sahip. 2018 güz döneminden beri Bağbaşı Yerleşkesi'ndeki yeni binasında.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "1.434"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "95"
+    ],
+    [
+     "Derslik (2022)",
+     "72"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "17.510 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (7)",
+    "liste": [
+     "Bilgisayar ve Öğretim Teknolojileri Eğitimi",
+     "Eğitim Bilimleri",
+     "Matematik ve Fen Bilimleri Eğitimi",
+     "Özel Eğitim",
+     "Temel Eğitim",
+     "Türkçe ve Sosyal Bilimler Eğitimi",
+     "Yabancı Diller Eğitimi"
+    ]
+   },
+   "lisansustu": [
+    "Sınıf Eğitimi (YL, Doktora, tezsiz YL)",
+    "Eğitim Yönetimi (YL, Doktora, tezsiz YL)",
+    "Eğitim Programları ve Öğretim (YL, Doktora)",
+    "Fen Bilgisi Eğitimi (YL, Doktora)",
+    "Sosyal Bilgiler Eğitimi (YL, Doktora)",
+    "Türkçe Eğitimi (YL)",
+    "Matematik Eğitimi (YL)",
+    "Rehberlik ve Psikolojik Danışmanlık (YL)",
+    "Bilgisayar ve Öğretim Teknolojileri Eğitimi (YL)"
+   ],
+   "notlar": [
+    "Sınıf Öğretmenliği, İlköğretim Matematik Öğretmenliği ve Sosyal Bilgiler Öğretmenliği programları EPDAD tarafından akredite; son ikisi Nisan 2025'te 3+2 yıllığına.",
+    "Üniversite genelinde kullanılan AYDEP öğrenme sistemi, 2016'da bu fakültenin Sınıf Eğitimi Anabilim Dalında pilot çalışma olarak başladı.",
+    "1992'de Kırşehir Eğitim Fakültesi adını aldı, 2006'da Ahi Evran Üniversitesine bağlandı."
+   ],
+   "yonetici": [
+    "Prof. Dr. Ayfer ŞAHİN",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 51 00",
+    "eposta": "ef@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://ef.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Maket plakası (video)",
+     null
+    ],
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi",
+     "https://ef.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Dekanın mesajı (7 bölüm, akreditasyon)",
+     "https://ef.ahievran.edu.tr/hakkimizda/tanitim/dekanimizin-mesaji"
+    ],
+    [
+     "Bölüm listesi, iletişim",
+     "https://ef.ahievran.edu.tr"
+    ],
+    [
+     "EPDAD akreditasyonu",
+     "https://www.ahievran.edu.tr/arsiv-haberler/9086-egitim-fakultemizin-i-ki-programi-daha-akredite-edildi"
+    ],
+    [
+     "Lisansüstü (Sosyal Bilimler Enstitüsü)",
+     "https://sbe.ahievran.edu.tr"
+    ],
+    [
+     "Lisansüstü (Fen Bilimleri Enstitüsü)",
+     "https://fbe.ahievran.edu.tr"
+    ],
+    [
+     "Bina, derslik, AYDEP: Fakülte tanıtım yazısı (3 Ağustos 2022)",
+     "https://www.ahievran.edu.tr/en/archive-news/7319-neden-kirsehir-ahi-evran-universitesi-i-ste-fakultelerimiz"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.141579,
+   "boylam": 34.122115,
+   "kot": "1.064"
+  },
+  {
+   "id": "fen-edebiyat",
+   "dugum": "bina_17",
+   "maket": 17,
+   "sinif": "fakulte",
+   "ad": "Fen-Edebiyat Fakültesi",
+   "tur": "Fakülte",
+   "kurulus": "1999",
+   "ozet": "1999'da Gazi Üniversitesine bağlı kurulan fakülte 2006'da Ahi Evran Üniversitesine katıldı. Temel bilimlerden tarihe, arkeolojiden psikolojiye uzanan 13 bölümüyle üniversitenin en çok öğrencili birimi. 2011'den beri Bağbaşı Yerleşkesi'ndeki binasında.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "2.023"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "140"
+    ],
+    [
+     "Derslik",
+     "18"
+    ],
+    [
+     "Amfi",
+     "8"
+    ],
+    [
+     "Laboratuvar",
+     "35"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "15.046 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (13)",
+    "liste": [
+     "Antropoloji",
+     "Arkeoloji",
+     "Coğrafya",
+     "Felsefe",
+     "Fizik",
+     "Kimya",
+     "Matematik",
+     "Moleküler Biyoloji ve Genetik",
+     "Mütercim ve Tercümanlık",
+     "Psikoloji",
+     "Sosyoloji",
+     "Tarih",
+     "Türk Dili ve Edebiyatı"
+    ]
+   },
+   "lisansustu": [
+    "Antropoloji (YL, Doktora)",
+    "Arkeoloji (YL, Doktora)",
+    "Biyoloji (YL, Doktora)",
+    "Fizik (YL, Doktora)",
+    "Kimya (YL, Doktora)",
+    "Matematik (YL, Doktora)",
+    "Moleküler Biyoloji ve Genetik (YL, Doktora)",
+    "Tarih (YL, Doktora)",
+    "Türk Dili ve Edebiyatı (YL, Doktora)",
+    "Coğrafya (YL)"
+   ],
+   "notlar": [
+    "Fakülte ilk öğrencilerini 2000-2001'de Türk Dili ve Edebiyatı ile Biyoloji bölümlerine aldı, ilk mezunlarını Haziran 2004'te verdi.",
+    "Türk Dili ve Edebiyatı Bölümünün yaklaşık on bin kitaplık bir araştırma kütüphanesi var."
+   ],
+   "yonetici": [
+    "Prof. Dr. Faruk SELÇUK",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 45 12",
+    "eposta": "fef@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143/E, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://fef.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi",
+     "https://fef.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Bölüm listesi, iletişim",
+     "https://fef.ahievran.edu.tr"
+    ],
+    [
+     "Lisansüstü (Sosyal Bilimler Enstitüsü)",
+     "https://sbe.ahievran.edu.tr"
+    ],
+    [
+     "Lisansüstü (Fen Bilimleri Enstitüsü)",
+     "https://fbe.ahievran.edu.tr"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.14285,
+   "boylam": 34.123016,
+   "kot": "1.059"
+  },
+  {
+   "id": "iibf",
+   "dugum": "bina_11",
+   "maket": 11,
+   "sinif": "fakulte",
+   "ad": "İktisadi ve İdari Bilimler Fakültesi",
+   "tur": "Fakülte",
+   "kisa": "İİBF",
+   "kurulus": "2000",
+   "ozet": "2000'de Hacettepe Üniversitesine bağlı açılan fakülte 2006'da Ahi Evran Üniversitesine devredildi ve 2009-2010'da öğrenci almaya başladı. Beş bölümde eğitim sürüyor; Sosyal Hizmetler Bölümü ise hazırlık aşamasında. Uluslararası İlişkiler derslerinin %30'u İngilizce veriliyor (2022).",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "1.750"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "60"
+    ],
+    [
+     "Öğrenci topluluğu",
+     "12"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "14.084 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (6)",
+    "liste": [
+     "İktisat",
+     "İşletme",
+     "Maliye",
+     "Siyaset Bilimi ve Kamu Yönetimi",
+     "Uluslararası İlişkiler",
+     "Sosyal Hizmetler (hazırlık aşamasında)"
+    ]
+   },
+   "lisansustu": [
+    "İktisat (YL, Doktora, tezsiz YL)",
+    "İşletme (YL, Doktora, tezsiz YL)",
+    "Maliye (YL)",
+    "Siyaset Bilimi ve Kamu Yönetimi (YL, tezsiz YL)",
+    "Uluslararası İlişkiler (YL)",
+    "Siyaset Bilimi ve Uluslararası İlişkiler (Doktora)"
+   ],
+   "notlar": [
+    "Bina 15 Haziran 2024'te başlayan çalışmayla 2019 deprem yönetmeliğine göre güçlendirildi; projede çatıya güneş enerjisi sistemi de yer aldı."
+   ],
+   "yonetici": [
+    "Prof. Dr. Musa ÖZATA",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 49 00",
+    "eposta": "iibf@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://iibf.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi",
+     "https://iibf.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Bölüm listesi, iletişim",
+     "https://iibf.ahievran.edu.tr"
+    ],
+    [
+     "Güçlendirme haberi (2025)",
+     "https://ahievran.edu.tr/en/archive-news/9213-investments-rapidly-advancing"
+    ],
+    [
+     "Geçici taşınma duyurusu (31 Temmuz 2024)",
+     "https://iibf.ahievran.edu.tr/en/archive-general-announcements/6956-fakulte-binasi-hakkinda-duyuru"
+    ],
+    [
+     "Lisansüstü (Sosyal Bilimler Enstitüsü)",
+     "https://sbe.ahievran.edu.tr"
+    ],
+    [
+     "İngilizce ders oranı: Fakülte tanıtım yazısı (3 Ağustos 2022)",
+     "https://www.ahievran.edu.tr/en/archive-news/7319-neden-kirsehir-ahi-evran-universitesi-i-ste-fakultelerimiz"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.144813,
+   "boylam": 34.126526,
+   "kot": "1.042"
+  },
+  {
+   "id": "ilahiyat",
+   "dugum": "bina_27",
+   "maket": 27,
+   "sinif": "fakulte",
+   "ad": "İlahiyat Fakültesi",
+   "tur": "Fakülte",
+   "kurulus": "2016",
+   "ozet": "2016'da İslami İlimler Fakültesi adıyla kuruldu, 2018'de eğitime başladı ve 2024'te bugünkü adını aldı. Hayırsever Muzaffer Marşap'ın katkısıyla yapılan binasına Mayıs 2023'te geçti. Öğrenciler zorunlu Arapça hazırlık programından geçiyor.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "456"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "45"
+    ],
+    [
+     "Derslik",
+     "17"
+    ],
+    [
+     "Konferans salonu",
+     "153 kişi"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "7.848 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (3)",
+    "liste": [
+     "Temel İslam Bilimleri",
+     "Felsefe ve Din Bilimleri",
+     "İslam Tarihi ve Sanatları"
+    ]
+   },
+   "lisansustu": [
+    "Temel İslam Bilimleri (YL)"
+   ],
+   "notlar": [
+    "Binada kütüphane, bilgisayar laboratuvarı ve kafeterya da var.",
+    "Fakülte ilk mezunlarını 2022'de verdi."
+   ],
+   "yonetici": [
+    "Prof. Dr. Mehmet Murat KARAKAYA",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 41 75",
+    "eposta": "ilahiyat@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143/E, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://if.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi (3 Temmuz 2025)",
+     "https://if.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Dekanın mesajı (Arapça hazırlık)",
+     "https://if.ahievran.edu.tr/hakkimizda/tanitim/dekanimizin-mesaji"
+    ],
+    [
+     "İletişim",
+     "https://if.ahievran.edu.tr"
+    ],
+    [
+     "Lisansüstü (Sosyal Bilimler Enstitüsü)",
+     "https://sbe.ahievran.edu.tr"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.140113,
+   "boylam": 34.124927,
+   "kot": "1.059"
+  },
+  {
+   "id": "muhendislik",
+   "dugum": "maket_03",
+   "maket": 3,
+   "sinif": "fakulte",
+   "ad": "Mühendislik-Mimarlık Fakültesi",
+   "tur": "Fakülte",
+   "kurulus": "2011",
+   "ozet": "2011'de kurulan fakültenin 11 bölümü ve 40 anabilim dalı var. Tanıtım sayfasına göre lisans öğrencileri Bilgisayar, Elektrik-Elektronik, İnşaat ve Makine Mühendisliği bölümlerinde okuyor. Bina; derslik, laboratuvar, atölye, seminer salonu ve kafeteryayı bir araya getiriyor.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "859"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "86"
+    ],
+    [
+     "Anabilim dalı",
+     "40"
+    ],
+    [
+     "Laboratuvar (envanter)",
+     "28"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "15.076 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (11)",
+    "liste": [
+     "Bilgisayar Mühendisliği",
+     "Çevre Mühendisliği",
+     "Elektrik-Elektronik Mühendisliği",
+     "Genetik ve Biyomühendislik",
+     "Gıda Mühendisliği",
+     "İnşaat Mühendisliği",
+     "Jeoloji Mühendisliği",
+     "Kimya Mühendisliği",
+     "Makine Mühendisliği",
+     "Metalurji ve Malzeme Mühendisliği",
+     "Mimarlık"
+    ]
+   },
+   "lisansustu": [
+    "Makine Mühendisliği (YL, Doktora)",
+    "Bilgisayar Mühendisliği (YL)",
+    "Elektrik-Elektronik Mühendisliği (YL)",
+    "İnşaat Mühendisliği (YL)",
+    "Genetik ve Biyomühendislik (YL)",
+    "İleri Teknolojiler (YL)"
+   ],
+   "notlar": [
+    "İleri Teknolojiler Anabilim Dalı, 2014'te fakülte öğretim üyelerinin girişimiyle Fen Bilimleri Enstitüsünde kuruldu."
+   ],
+   "yonetici": [
+    "Prof. Dr. Levent URTEKİN",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 38 00",
+    "eposta": "MMF@ahievran.edu.tr",
+    "adres": "Mühendislik-Mimarlık Fakültesi, Bağbaşı Yerleşkesi, Kırşehir"
+   },
+   "web": "https://mf.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Maket plakası (video)",
+     null
+    ],
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi",
+     "https://mf.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Bölümler",
+     "https://mf.ahievran.edu.tr/hakkimizda/yonetim/bolum-baskanlari"
+    ],
+    [
+     "İletişim",
+     "https://mf.ahievran.edu.tr"
+    ],
+    [
+     "Lisansüstü (Fen Bilimleri Enstitüsü)",
+     "https://fbe.ahievran.edu.tr"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Laboratuvar envanteri",
+     "https://lab.ahievran.edu.tr"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.142547,
+   "boylam": 34.11995,
+   "kot": "1.061"
+  },
+  {
+   "id": "guzel-sanatlar",
+   "dugum": "bina_26",
+   "maket": 26,
+   "sinif": "fakulte",
+   "ad": "Neşet Ertaş Güzel Sanatlar Fakültesi",
+   "tur": "Fakülte",
+   "kisa": "Güzel Sanatlar Fakültesi",
+   "kurulus": "2012",
+   "ozet": "2012'de kurulan fakülte, 2013'te Kırşehirli halk ozanı Neşet Ertaş'ın adını aldı. Müzik, resim ve geleneksel Türk sanatları alanlarında üç bölümü var.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "186"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "15"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "1.529 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (3)",
+    "liste": [
+     "Geleneksel Türk Sanatları",
+     "Müzik",
+     "Resim"
+    ]
+   },
+   "notlar": [
+    "Fakültenin öğrenci toplulukları arasında Ebru Topluluğu bulunuyor."
+   ],
+   "yonetici": [
+    "Prof. Dr. Kubilay KOLUKIRIK",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 24 06",
+    "eposta": "gsf@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143/E, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://negsf.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi",
+     "https://negsf.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Bölüm listesi, iletişim",
+     "https://negsf.ahievran.edu.tr"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.139212,
+   "boylam": 34.118013,
+   "kot": "1.081"
+  },
+  {
+   "id": "spor-bilimleri",
+   "dugum": "bina_16",
+   "maket": 16,
+   "sinif": "fakulte",
+   "ad": "Spor Bilimleri Fakültesi",
+   "tur": "Fakülte",
+   "kurulus": "2021 (kökeni 1999)",
+   "ozet": "Kökeni, Gazi Üniversitesine bağlı kurulan ve 2000-2001'de öğrenci alan beden eğitimi ve spor yüksekokuluna uzanıyor; 2021'de fakülteye dönüştü. Yüzme havuzu, jimnastik, güreş ve dövüş sporları salonları, tenis kortu ve atletizm-futbol sahasıyla uygulamalı eğitim veriyor.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "621"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "23"
+    ],
+    [
+     "Derslik",
+     "5"
+    ],
+    [
+     "Amfi",
+     "6"
+    ],
+    [
+     "Fakülte binası (2023)",
+     "5.655 m²"
+    ],
+    [
+     "Kapalı spor salonu (2023)",
+     "4.193 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (3)",
+    "liste": [
+     "Beden Eğitimi ve Spor Eğitimi",
+     "Antrenörlük Eğitimi",
+     "Spor Yöneticiliği"
+    ]
+   },
+   "lisansustu": [
+    "Beden Eğitimi ve Spor (Doktora)",
+    "Hareket ve Antrenman (YL)",
+    "Sporda Psikososyal Alanlar (YL)"
+   ],
+   "notlar": [
+    "Anatomi, egzersiz ve spor fizyolojisi ile kinantropometri laboratuvarları var.",
+    "Birim 30 Mayıs 2011'de Bağbaşı Yerleşkesi'ndeki binasına taşındı."
+   ],
+   "yonetici": [
+    "Prof. Dr. Dede BAŞTÜRK",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 47 50",
+    "eposta": "sporbf@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143/E, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://sporbf.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi ve tesisleri",
+     "https://sporbf.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "İletişim",
+     "https://sporbf.ahievran.edu.tr"
+    ],
+    [
+     "Lisansüstü (Sağlık Bilimleri Enstitüsü)",
+     "https://saglikbe.ahievran.edu.tr"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.144813,
+   "boylam": 34.122773,
+   "kot": "1.054"
+  },
+  {
+   "id": "tip",
+   "dugum": "maket_08",
+   "maket": 8,
+   "sinif": "fakulte",
+   "ad": "Tıp Fakültesi",
+   "tur": "Fakülte",
+   "kurulus": "2007",
+   "ozet": "2007'de kanunla kurulan fakülte, ilk öğrencilerini 2016-2017'de aldı ve ilk mezunlarını 2021-2022'de verdi. Temel bilim dersleri Bağbaşı Yerleşkesi'ndeki Temel Tıp Bilimleri binasında, klinik eğitim Eğitim ve Araştırma Hastanesinde yürütülüyor. Tıp eğitimi programı 2031 başına kadar TEPDAD tarafından akredite.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "1.000"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "182"
+    ],
+    [
+     "Derslik (2022)",
+     "16"
+    ],
+    [
+     "Amfi (2022)",
+     "4"
+    ],
+    [
+     "Laboratuvar (2022)",
+     "26"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "16.141 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (3)",
+    "liste": [
+     "Temel Tıp Bilimleri",
+     "Dahili Tıp Bilimleri",
+     "Cerrahi Tıp Bilimleri"
+    ]
+   },
+   "lisansustu": [
+    "Anatomi (YL, Doktora)",
+    "Histoloji ve Embriyoloji (YL)",
+    "Moleküler Tıp (YL)",
+    "Nörobilim (YL)",
+    "Tıbbi Biyokimya (YL)",
+    "Tıbbi Biyoloji (YL)",
+    "Tıbbi Mikrobiyoloji (YL)"
+   ],
+   "notlar": [
+    "TEPDAD akreditasyonu 1 Ocak 2025 - 1 Ocak 2031 arasında geçerli.",
+    "Binada 9 OSCE (klinik beceri) sınav salonu ve 3 elektronik sınav salonu var (2022)."
+   ],
+   "yonetici": [
+    "Prof. Dr. Ali GÜNEŞ",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 39 00",
+    "eposta": "tipfakultesi@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. 98/50, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://tip.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi",
+     "https://tip.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Dekanın mesajı",
+     "https://tip.ahievran.edu.tr/hakkimizda/tanitim/dekanimizin-mesaji"
+    ],
+    [
+     "TEPDAD akreditasyonu: 2025 Gelişim Raporu",
+     "https://tip.ahievran.edu.tr/uploads/7345/Gelisim_Raporu.pdf"
+    ],
+    [
+     "Bölüm listesi, iletişim",
+     "https://tip.ahievran.edu.tr"
+    ],
+    [
+     "Lisansüstü (Sağlık Bilimleri Enstitüsü)",
+     "https://saglikbe.ahievran.edu.tr"
+    ],
+    [
+     "Derslik, amfi, laboratuvar, ilk mezunlar: Fakülte tanıtım yazısı (3 Ağustos 2022)",
+     "https://www.ahievran.edu.tr/en/archive-news/7319-neden-kirsehir-ahi-evran-universitesi-i-ste-fakultelerimiz"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.137645,
+   "boylam": 34.11907,
+   "kot": "1.077"
+  },
+  {
+   "id": "ziraat",
+   "dugum": "maket_02",
+   "maket": 2,
+   "sinif": "fakulte",
+   "ad": "Ziraat Fakültesi",
+   "tur": "Fakülte",
+   "kurulus": "1992",
+   "ozet": "1992'de Gazi Üniversitesine bağlı kurulan fakülte 2006'da Ahi Evran Üniversitesine geçti ve ilk öğrencilerini 2009'da Tarımsal Biyoteknoloji Bölümüne aldı. Dokuz bölümünden yedisinde lisans öğrencisi var; Toprak Bilimi ile Peyzaj Mimarlığı onları destekliyor. Uygulama ve araştırma için 824 dekar tarım arazisi ile binanın arkasında iki sera bulunuyor.",
+   "bilgi": [
+    [
+     "Öğrenci (Kas. 2026)",
+     "1.146"
+    ],
+    [
+     "Akademik personel (Kas. 2026)",
+     "72"
+    ],
+    [
+     "Derslik",
+     "21"
+    ],
+    [
+     "Araştırma laboratuvarı",
+     "19"
+    ],
+    [
+     "Uygulama arazisi",
+     "824 dekar"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "11.168 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler (9)",
+    "liste": [
+     "Bahçe Bitkileri",
+     "Bitki Koruma",
+     "Biyosistem Mühendisliği",
+     "Peyzaj Mimarlığı",
+     "Tarım Ekonomisi",
+     "Tarımsal Biyoteknoloji",
+     "Tarla Bitkileri",
+     "Toprak Bilimi ve Bitki Besleme",
+     "Zootekni"
+    ]
+   },
+   "lisansustu": [
+    "Bahçe Bitkileri (YL, Doktora)",
+    "Tarımsal Biyoteknoloji (YL, Doktora)",
+    "Tarla Bitkileri (YL, Doktora)",
+    "Zootekni (YL, Doktora)",
+    "Bitki Koruma (YL)",
+    "Biyosistem Mühendisliği (YL)",
+    "Tarım Ekonomisi (YL)"
+   ],
+   "notlar": [
+    "Binada ayrıca 160 m²'lik iki konferans salonu, 173 m²'lik bilgisayar laboratuvarı ve genel kullanım laboratuvarı var.",
+    "Uygulama arazisi Tarımsal Uygulama ve Araştırma Merkezi (AHİTUAM) kullanımında."
+   ],
+   "yonetici": [
+    "Prof. Dr. Selahattin ÇINAR",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 48 00",
+    "eposta": "ziraat@ahievran.edu.tr",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://ziraat.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Maket plakası (video)",
+     null
+    ],
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin tarihçesi",
+     "https://ziraat.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Fakültenin imkânları",
+     "https://ziraat.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-i-mkanlari"
+    ],
+    [
+     "Bölüm listesi, iletişim",
+     "https://ziraat.ahievran.edu.tr"
+    ],
+    [
+     "Lisansüstü (Fen Bilimleri Enstitüsü)",
+     "https://fbe.ahievran.edu.tr"
+    ],
+    [
+     "Fakülte tanıtım yazısı (3 Ağustos 2022)",
+     "https://www.ahievran.edu.tr/en/archive-news/7319-neden-kirsehir-ahi-evran-universitesi-i-ste-fakultelerimiz"
+    ],
+    [
+     "Öğrenci ve akademik personel sayıları (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Laboratuvar envanteri",
+     "https://lab.ahievran.edu.tr"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.143403,
+   "boylam": 34.12107,
+   "kot": "1.056"
+  },
+  {
+   "id": "ydyo",
+   "dugum": "maket_07",
+   "maket": 7,
+   "sinif": "fakulte",
+   "ad": "Yabancı Diller Yüksekokulu",
+   "tur": "Yüksekokul",
+   "kurulus": "2011",
+   "ozet": "2011'de Bakanlar Kurulu kararıyla kurulan yüksekokul, üniversitenin yabancı dil hazırlık eğitimini veriyor. Öğrenciler seviye belirleme ve yeterlilik sınavlarıyla değerlendiriliyor.",
+   "bilgi": [
+    [
+     "Akademik personel (Kas. 2026)",
+     "11"
+    ],
+    [
+     "Laboratuvar (envanter)",
+     "2"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "13.983 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Bölümler",
+    "liste": [
+     "Yabancı Diller"
+    ]
+   },
+   "yonetici": [
+    "Prof. Dr. Menderes ÜNAL",
+    "Müdür"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 48 50",
+    "adres": "Bağbaşı Mah. Şehit Necdet Yağız Cad. No: 143, Merkez / Kırşehir (Bağbaşı Yerleşkesi)"
+   },
+   "web": "https://ydyo.ahievran.edu.tr",
+   "guven": "resmi",
+   "not": "",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Maket plakası (video)",
+     null
+    ],
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Yüksekokulun tarihçesi",
+     "https://ydyo.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Yabancı Diller Bölümü",
+     "https://ydyo.ahievran.edu.tr/akademik/uluslararasi-iliskiler/uluslararasi-iliskiler-bolumu"
+    ],
+    [
+     "Üniversite iletişim sayfası (yerleşke, telefon)",
+     "https://www.ahievran.edu.tr/iletisim"
+    ],
+    [
+     "Akademik personel sayısı (Kasım 2026)",
+     "https://idari.ahievran.edu.tr/default/donemsayilar/Kasim-2026/tr/91"
+    ],
+    [
+     "Laboratuvar envanteri",
+     "https://lab.ahievran.edu.tr"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.144323,
+   "boylam": 34.125357,
+   "kot": "1.049"
+  },
+  {
+   "id": "ftr",
+   "dugum": "maket_06",
+   "maket": 6,
+   "sinif": "saglik",
+   "ad": "Fizik Tedavi ve Rehabilitasyon Hastanesi",
+   "tur": "Hastane",
+   "kisa": "Fizik Tedavi Hastanesi",
+   "ozet": "Üniversitenin 2020'de tamamladığı, Eğitim ve Araştırma Hastanesine bağlı 150 yataklı merkez. Dalgalı yeşil çatılarıyla kampüsün güneyinde kolayca seçilir.",
+   "bilgi": [
+    [
+     "Yatak",
+     "150"
+    ],
+    [
+     "Kapalı alan",
+     "14.994 m²"
+    ],
+    [
+     "Tek kişilik oda (projede)",
+     "60"
+    ],
+    [
+     "İki kişilik oda (projede)",
+     "20"
+    ]
+   ],
+   "web": "https://kirsehireah.saglik.gov.tr",
+   "guven": "resmi",
+   "not": "Oda sayıları bulanık maket plakasından okundu.",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Maket plakası (video)",
+     null
+    ],
+    [
+     "Tarihçe",
+     "https://kirsehireah.saglik.gov.tr/TR-724738/tarihcemiz.html"
+    ],
+    [
+     "Adres ve iletişim",
+     "https://kirsehireah.saglik.gov.tr/TR-730116/nasil-gidilir.html"
+    ],
+    [
+     "Klinik eğitim: Tıp Fakültesi tarihçesi",
+     "https://tip.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Yeni devlet hastanesi inşaatı (16 Aralık 2025)",
+     "https://ahievran.edu.tr/en/archive-news/9560-rektor-karahocagil-ile-i-l-saglik-muduru-ersoy-yeni-devlet-hastanesi-i-nsaatini-i-nceledi"
+    ],
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ]
+   ],
+   "enlem": 39.138449,
+   "boylam": 34.122487,
+   "kot": "1.080"
+  },
+  {
+   "id": "yeni-hastane",
+   "dugum": "bina_14",
+   "maket": 14,
+   "sinif": "saglik",
+   "ad": "Yeni Devlet Hastanesi",
+   "tur": "Hastane inşaatı",
+   "ozet": "Tıp Fakültesinin batısında yükselen yeni hastane. Üniversitenin haberine göre inşaatı Aralık 2025'te sürüyordu; açılışına dair bir duyuru bulunamadı.",
+   "bilgi": [],
+   "guven": "olasi",
+   "not": "Haberdeki hastanenin bu yapı olduğu konumundan çıkarıldı.",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Rektörün inşaat ziyareti (16.12.2025)",
+     "https://ahievran.edu.tr/en/archive-news/9560-rektor-karahocagil-ile-i-l-saglik-muduru-ersoy-yeni-devlet-hastanesi-i-nsaatini-i-nceledi"
+    ]
+   ],
+   "enlem": 39.136952,
+   "boylam": 34.116877,
+   "kot": "1.085"
+  },
+  {
+   "id": "kutuphane",
+   "dugum": "bina_12",
+   "maket": 12,
+   "sinif": "yasam",
+   "ad": "Merkez Kütüphane",
+   "tur": "Kütüphane",
+   "kurulus": "2006 (yeni bina 2024)",
+   "ozet": "Haziran 2024'te kendi binasına taşınan Merkez Kütüphane'de aynı anda 1.235 kişi oturabiliyor. Kitaplık ve çalışma salonlarının yanında sinema-etkinlik salonu, bilgisayar salonu, grup ve bireysel çalışma odaları var. Bodrum kattaki çalışma salonu 7/24 açık.",
+   "bilgi": [
+    [
+     "Kapalı alan",
+     "11.327 m²"
+    ],
+    [
+     "Oturma kapasitesi",
+     "1.235"
+    ],
+    [
+     "Basılı yayın (2025 sonu)",
+     "94.778"
+    ],
+    [
+     "Erişilen veri tabanı (2025)",
+     "75"
+    ],
+    [
+     "Kullanım (2025)",
+     "610.299"
+    ],
+    [
+     "Bireysel çalışma odası",
+     "39"
+    ]
+   ],
+   "notlar": [
+    "Kitaplık salonları öğretim döneminde hafta içi 08.00-19.00; giriş kat çalışma salonları her gün 08.00-22.00.",
+    "Ödünç-iade bankosu: 0386 280 40 35.",
+    "Binada Gençlik ve Spor Bakanlığı ile protokol kapsamında iki gençlik merkezi salonu bulunuyor."
+   ],
+   "yonetici": [
+    "Dilber SARIKAYA",
+    "Daire Başkanı"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 40 31",
+    "eposta": "kutuphane@ahievran.edu.tr",
+    "adres": "Bağbaşı Yerleşkesi, Yeni Merkez Kütüphane Binası, 40100 Merkez / Kırşehir"
+   },
+   "web": "https://idari.ahievran.edu.tr/kutuphane",
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Genel bilgiler",
+     "https://idari.ahievran.edu.tr/kutuphane/sayfa/GenelBilgiler/tr/2714"
+    ],
+    [
+     "Çalışma saatleri",
+     "https://idari.ahievran.edu.tr/kutuphane/sayfa/KutuphaneCalismaSaatleri/tr/2715"
+    ],
+    [
+     "2025 istatistikleri",
+     "https://idari.ahievran.edu.tr/kutuphane/sayfa/2025YiliKutuphaneIstatistikiVerileri/tr/2962"
+    ],
+    [
+     "İletişim",
+     "https://idari.ahievran.edu.tr/kutuphane/sayfa/Iletisim/tr/138"
+    ]
+   ],
+   "enlem": 39.142418,
+   "boylam": 34.125136,
+   "kot": "1.049"
+  },
+  {
+   "id": "yemekhane",
+   "dugum": "bina_19",
+   "maket": 19,
+   "sinif": "yasam",
+   "ad": "Yemekhane ve Merkez Kantin",
+   "tur": "Yemekhane ve hizmet birimleri",
+   "ozet": "Öğrenciler için biri rezervasyonlu, biri rezervasyonsuz çalışan 600'er kişilik iki yemek salonu var. Rezervasyon yaptıran öğrenci yemeği daha ucuza alıyor; bu yöntem israfı da azaltıyor. Hizmeti Sağlık, Kültür ve Spor Daire Başkanlığı yürütüyor.",
+   "bilgi": [
+    [
+     "Rezervasyonlu salon",
+     "600 kişi"
+    ],
+    [
+     "Rezervasyonsuz salon",
+     "600 kişi"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "7.363 m²"
+    ]
+   ],
+   "notlar": [
+    "Günlük menü SKS sitesinde yayımlanıyor; rezervasyon ve ödeme yemek.ahievran.edu.tr üzerinden yapılıyor.",
+    "Yunus Emre Salonu Restoranı 11.00-14.45 arasında açık (0386 280 59 01).",
+    "Üniversitenin beslenme ekibi Kasım 2026'da AFAD'dan 'A Sınıfı' akreditasyon alan ilk üniversite ekibi oldu."
+   ],
+   "iletisim": {
+    "telefon": "0386 280 43 71",
+    "eposta": "sks@ahievran.edu.tr",
+    "adres": "Bağbaşı Yerleşkesi, Kırşehir"
+   },
+   "web": "https://idari.ahievran.edu.tr/sksdb",
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Rezervasyonlu salon",
+     "https://idari.ahievran.edu.tr/sksdb/sayfa/RezervasyonluMerkezOgrenciYemekhaneSalonu/tr/2403"
+    ],
+    [
+     "Rezervasyonsuz salon",
+     "https://idari.ahievran.edu.tr/sksdb/sayfa/RezervasyonsuzMerkezOgrenciYemekhaneSalonu/tr/2677"
+    ],
+    [
+     "İndirimli rezervasyon ücreti",
+     "https://idari.ahievran.edu.tr/sksdb/sayfa/PersonelVeOgrenciYemekFiyatlariListesi/tr/2496"
+    ],
+    [
+     "Yunus Emre Salonu Restoranı",
+     "https://idari.ahievran.edu.tr/sksdb/sayfa/YunusEmreSalonuRestorani/tr/2490"
+    ],
+    [
+     "AFAD akreditasyonu (10 Aralık 2026)",
+     "https://idari.ahievran.edu.tr/sksdb/haber/UniversitemizAfadBeslenmeEkibiAkreditasyonundaASinifiAlanIlkUniversiteOldu/tr/4432"
+    ],
+    [
+     "İletişim (SKS)",
+     "https://idari.ahievran.edu.tr/sksdb/sayfa/Iletisim/tr/470"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.140284,
+   "boylam": 34.123074,
+   "kot": "1.065"
+  },
+  {
+   "id": "kongre",
+   "dugum": "maket_05",
+   "maket": 5,
+   "sinif": "yasam",
+   "ad": "Kongre ve Kültür Merkezi",
+   "tur": "Kültür",
+   "ozet": "Bilimsel, sanatsal ve kültürel etkinliklere ev sahipliği yapan merkezde farklı büyüklükte 13 salon var. En büyüğü 550 kişilik 15 Temmuz Milli İrade Salonu; Aşıkpaşa ve Neşet Ertaş salonları ise 220'şer kişilik.",
+   "bilgi": [
+    [
+     "Salon",
+     "13"
+    ],
+    [
+     "En büyük salon",
+     "550 kişi"
+    ],
+    [
+     "Kapalı alan",
+     "8.565 m²"
+    ],
+    [
+     "Otopark",
+     "86 araç"
+    ]
+   ],
+   "notlar": [
+    "Adı geçen diğer salonlar: Cacabey, Prof. Dr. Erol Güngör, Prof. Dr. Fuat Sezgin, Şeyh Edebali, Muharrem Ertaş ve Süleyman Türkmani."
+   ],
+   "iletisim": {
+    "adres": "Merkez (Bağbaşı) Yerleşke, Kırşehir"
+   },
+   "web": "https://www.ahievran.edu.tr/birimler/kongre-ve-kultur-merkezi",
+   "guven": "resmi",
+   "not": "",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Maket plakası (video)",
+     null
+    ],
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Kongre ve Kültür Merkezi (15 Şubat 2019)",
+     "https://www.ahievran.edu.tr/birimler/kongre-ve-kultur-merkezi"
+    ],
+    [
+     "Üniversite iletişim sayfası (yerleşke, telefon)",
+     "https://www.ahievran.edu.tr/iletisim"
+    ],
+    [
+     "Kapalı alan: İdare Faaliyet Raporu 2023, Tablo 1",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.13967,
+   "boylam": 34.120812,
+   "kot": "1.080"
+  },
+  {
+   "id": "cami",
+   "dugum": "bina_13",
+   "maket": 13,
+   "sinif": "yasam",
+   "ad": "Üniversite Camii",
+   "tur": "İbadet",
+   "kurulus": "2021",
+   "ozet": "Selçuklu mimarisi örnek alınarak yapılan cami Eylül 2021'de ibadete açıldı. Dört minareli ve üç kapılı yapıda aynı anda 5 bin kişi ibadet edebiliyor. Alt katındaki Ahi Evran Diyanet Gençlik Merkezi 2026'da faaliyete başladı.",
+   "bilgi": [
+    [
+     "Kapasite",
+     "5.000 kişi"
+    ],
+    [
+     "Minare",
+     "4"
+    ],
+    [
+     "Kapı",
+     "3"
+    ],
+    [
+     "Gençlik merkezi salonu",
+     "400 kişi"
+    ]
+   ],
+   "notlar": [
+    "Hayırsever Muzaffer Marşap, cami yaşatma derneği ve bağışçıların katkısıyla yapıldı.",
+    "Gençlik merkezinde 400 kişilik konferans salonu, 120 kişilik kitap kafe, sanat atölyesi, iki spor salonu ve derslikler planlandı."
+   ],
+   "iletisim": {
+    "adres": "Bağbaşı Yerleşkesi, Kırşehir"
+   },
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Caminin açılış haberi (23 Eylül 2021)",
+     "https://www.ahievran.edu.tr/arsiv-haberler/6671-ahi-evran-universitesi-cami-i-badete-acildi-3"
+    ],
+    [
+     "4.000 kişilik kapasite: 2020 değerlendirme raporu",
+     "https://dosyayukleme.ahievran.edu.tr/dosyalar/iiBF__2020_KiDR.pdf"
+    ],
+    [
+     "Gençlik merkezinin bölümleri (5 Ocak 2026)",
+     "https://ahievran.edu.tr/en/archive-news/9597-governor-murat-sefa-demiryurek-and-rector-karahocagil-inspected-the-ahi-evran-diyanet-youth-center-on-site"
+    ],
+    [
+     "Gençlik merkezi faaliyete başladı (20 Şubat 2026)",
+     "https://ahievran.edu.tr/en/archive-news/9671-ahi-evran-diyanet-genclik-merkezi-faaliyetlerine-basladi"
+    ]
+   ],
+   "enlem": 39.140851,
+   "boylam": 34.12597,
+   "kot": "1.053"
+  },
+  {
+   "id": "merlab",
+   "dugum": "maket_01",
+   "maket": 1,
+   "sinif": "yasam",
+   "ad": "Merkezi Araştırma Laboratuvarı Uygulama ve Araştırma Merkezi (AHİLAB)",
+   "tur": "Araştırma",
+   "kisa": "Merkezi Araştırma Laboratuvarı",
+   "ozet": "Rektörlüğe bağlı merkez; araştırmacılara, kamu kurumlarına ve sanayiye ölçüm ve analiz hizmeti veriyor. Toprak analizi, sulama suyu analizi ve spektroskopik analiz olmak üzere üç ana bölümden oluşuyor. Üniversite dışından başvuru da kabul ediyor.",
+   "bilgi": [
+    [
+     "Laboratuvar (envanter)",
+     "16"
+    ],
+    [
+     "Yapılan analiz (2023)",
+     "217"
+    ],
+    [
+     "Kapalı alan (2023)",
+     "2.907 m²"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Laboratuvarlar (3)",
+    "liste": [
+     "Toprak Analiz Laboratuvarı",
+     "Sulama Suyu Analiz Laboratuvarı",
+     "Spektroskopik Analiz ve Ölçüm Laboratuvarı"
+    ]
+   },
+   "notlar": [
+    "Cihazları arasında GC-MS, HPLC, AAS, FT-IR, elementel analiz ve sıvı azot üretim sistemi ile arkeolojik belgeleme için lazer tarayıcı var.",
+    "Toprak ve sulama suyu analizinde Tarım ve Orman Bakanlığınca yetkili (2023 raporu)."
+   ],
+   "yonetici": [
+    "Doç. Dr. Nurullah ACİR",
+    "Müdür"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 48 70",
+    "eposta": "ahilab@ahievran.edu.tr",
+    "adres": "Merkez (Bağbaşı) Yerleşke, Kırşehir"
+   },
+   "web": "https://arasuygmer.ahievran.edu.tr/ahilab",
+   "guven": "resmi",
+   "not": "",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Genel bilgiler",
+     "https://arasuygmer.ahievran.edu.tr/ahilab/sayfa/GenelBilgiler/tr/1067"
+    ],
+    [
+     "Cihazlar, iletişim",
+     "https://arasuygmer.ahievran.edu.tr/ahilab"
+    ],
+    [
+     "Üniversite iletişim sayfası (yerleşke, telefon)",
+     "https://www.ahievran.edu.tr/iletisim"
+    ],
+    [
+     "Laboratuvar envanteri",
+     "https://lab.ahievran.edu.tr"
+    ],
+    [
+     "Kapalı alan ve 2023 analizleri: İdare Faaliyet Raporu 2023",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ],
+   "enlem": 39.143816,
+   "boylam": 34.124013,
+   "kot": "1.056"
+  },
+  {
+   "id": "arac-isletme",
+   "dugum": "bina_23",
+   "maket": 23,
+   "sinif": "yasam",
+   "ad": "Araç İşletme Binası",
+   "tur": "Hizmet binası",
+   "ozet": "Kampüsün kuzey girişinde, üniversitenin araç işletme birimini barındıran yapı.",
+   "bilgi": [],
+   "guven": "resmi",
+   "not": "",
+   "model": "Uydu görüntüsündeki plan ve gölgeden tahminle çizildi; cephesi yakından görülmedi.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ]
+   ],
+   "enlem": 39.146344,
+   "boylam": 34.123989,
+   "kot": "1.046"
+  },
+  {
+   "id": "stadyum",
+   "dugum": "maket_10",
+   "maket": 10,
+   "sinif": "spor",
+   "ad": "Stadyum ve Atletizm Pisti",
+   "tur": "Spor",
+   "kisa": "Stadyum",
+   "ozet": "Futbol sahası ve atletizm pisti bulunan stadyum, takımların antrenman ve kamplarında kullanılıyor; Ampute Milli Futbol Takımı 2024'te burada çalıştı. Tribünün altında yaklaşık 1.700 m²'lik Sporcu Sağlığı ve Termal Rehabilitasyon Merkezi (SAUTER) yer alıyor.",
+   "bilgi": [
+    [
+     "Saha alanı (2023)",
+     "25.000 m²"
+    ],
+    [
+     "Stadyum ve maraton tribünü (2023)",
+     "5.049 m²"
+    ],
+    [
+     "SAUTER kapalı alanı",
+     "yaklaşık 1.700 m²"
+    ]
+   ],
+   "notlar": [
+    "Spor Bilimleri Fakültesinin tesisleri arasında yüzme havuzu, 4.193 m²'lik kapalı spor salonu, tenis kortu ve halı saha da var."
+   ],
+   "iletisim": {
+    "telefon": "0386 280 43 71",
+    "eposta": "sks@ahievran.edu.tr",
+    "adres": "Bağbaşı Yerleşkesi, Kırşehir"
+   },
+   "web": "https://idari.ahievran.edu.tr/sksdb",
+   "guven": "kesin",
+   "not": "Kampüsteki tek stadyum; saha ekseni ve tribünler uydu görüntüsünden yerleştirildi.",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Kapalı alan ve SAUTER: İdare Faaliyet Raporu 2023",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ],
+    [
+     "Ampute Milli Takım kampı (Ekim 2024)",
+     "https://www.ahievran.edu.tr/arsiv-haberler/8688-milli-gururumuz-turkiye-ampute-milli-futbol-takimi-universitemizde-balkan-sampiyonasina-hazirlaniyor"
+    ],
+    [
+     "SAUTER: Üniversite Almanağı 2025",
+     "https://ahievran.edu.tr/buy_dosyalar/almanak_sayi_2025.pdf"
+    ],
+    [
+     "Spor Bilimleri Fakültesi tesisleri",
+     "https://sporbf.ahievran.edu.tr/hakkimizda/tanitim/fakultemizin-tarihcesi"
+    ],
+    [
+     "Atletizm pisti: 2020 değerlendirme raporu",
+     "https://dosyayukleme.ahievran.edu.tr/dosyalar/iiBF__2020_KiDR.pdf"
+    ],
+    [
+     "Yapım başlangıcı: İdare Faaliyet Raporu 2016",
+     "https://dosyayukleme.ahievran.edu.tr/dosyalar/AHi_EVRAN_uNiVERSiTESi_2016_YILI_iDARE_FAALiYET_RAPORU.pdf"
+    ],
+    [
+     "Stadyum haberi (Kasım 2017)",
+     "https://www.ahievran.edu.tr/arsiv-haberler/3950-ahi-evran-universitesi-stadyumu-tamamlaniyor"
+    ],
+    [
+     "İletişim (SKS)",
+     "https://idari.ahievran.edu.tr/sksdb/sayfa/Iletisim/tr/470"
+    ]
+   ],
+   "enlem": 39.144874,
+   "boylam": 34.121121,
+   "kot": "1.048"
+  },
+  {
+   "id": "spor-salonu",
+   "dugum": "bina_15",
+   "maket": 15,
+   "sinif": "spor",
+   "ad": "Kapalı Spor Salonu",
+   "tur": "Spor",
+   "ozet": "Mavi kırma çatısıyla kampüsün kuzeyinde duran salon. Güneyinde açık tenis ve basketbol sahaları var.",
+   "bilgi": [],
+   "guven": "resmi",
+   "not": "Resmî haritada “Spor Alanı” olarak geçiyor; kapalı salon olduğu görünüşünden çıkarıldı.",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ]
+   ],
+   "enlem": 39.145462,
+   "boylam": 34.123873,
+   "kot": "1.053"
+  },
+  {
+   "id": "saliha-sultan",
+   "dugum": "bina_25",
+   "maket": 25,
+   "sinif": "yurt",
+   "ad": "Saliha Sultan KYK Yurdu",
+   "tur": "Kız öğrenci yurdu",
+   "ozet": "Kampüsün kuzeydoğu ucunda, Gençlik ve Spor Bakanlığına bağlı kız öğrenci yurdu.",
+   "bilgi": [
+    [
+     "Kapasite",
+     "2.664 kişi"
+    ]
+   ],
+   "guven": "olasi",
+   "not": "Tabelası fotoğrafta okunuyor.",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Yurt bilgileri (kampusum.co)",
+     "https://kampusum.co/yurt/saliha-sultan-kyk-kiz-ogrenci-yurdu"
+    ]
+   ],
+   "enlem": 39.146182,
+   "boylam": 34.128228,
+   "kot": "1.034"
+  },
+  {
+   "id": "ahi-evran-yurdu",
+   "dugum": "bina_21",
+   "maket": 21,
+   "sinif": "yurt",
+   "ad": "Ahi Evran KYK Yurdu",
+   "tur": "Öğrenci yurdu",
+   "ozet": "Dairesel bir bahçenin çevresine dizilmiş, Gençlik ve Spor Bakanlığına bağlı yurt blokları.",
+   "bilgi": [
+    [
+     "Kapasite",
+     "712 kişi"
+    ]
+   ],
+   "guven": "olasi",
+   "not": "",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [
+    [
+     "Yurt bilgileri (kampusum.co)",
+     "https://kampusum.co/yurtlar/kirsehir-ahi-evran-kyk-kiz-ogrenci-yurdu"
+    ]
+   ],
+   "enlem": 39.146812,
+   "boylam": 34.119484,
+   "kot": "1.048"
+  },
+  {
+   "id": "fatma-baci",
+   "dugum": "bina_22",
+   "maket": 22,
+   "sinif": "yurt",
+   "ad": "Fatma Bacı KYK Yurdu",
+   "tur": "Kız öğrenci yurdu",
+   "ozet": "Kampüsün kuzeybatısında, hardal sarısı uç duvarlarıyla uzaktan seçilen yurt blokları.",
+   "bilgi": [],
+   "guven": "olasi",
+   "not": "Ad Google Haritalar etiketinden alındı.",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [],
+   "enlem": 39.146722,
+   "boylam": 34.116935,
+   "kot": "1.059"
+  },
+  {
+   "id": "ilim-yayma",
+   "dugum": "bina_29",
+   "maket": 29,
+   "sinif": "yurt",
+   "ad": "İlim Yayma Cemiyeti Yurdu",
+   "tur": "Öğrenci yurdu",
+   "ozet": "Güney yolunun kenarında, krem ve kiremit bantlı cephesi olan özel öğrenci yurdu.",
+   "bilgi": [],
+   "guven": "olasi",
+   "not": "Ad Google Haritalar etiketinin konumundan çıkarıldı.",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [],
+   "enlem": 39.137735,
+   "boylam": 34.124313,
+   "kot": "1.077"
+  },
+  {
+   "id": "lacivert-blok",
+   "dugum": "bina_20",
+   "maket": 20,
+   "sinif": "diger",
+   "ad": "Avlulu bina",
+   "tur": "Adı doğrulanmadı",
+   "ozet": "Stadyumun batısında, avlulu ve antrasit çatılı dört katlı yapı.",
+   "bilgi": [],
+   "guven": "adsiz",
+   "not": "Bu yapının adı üniversitenin haritasında yer almıyor.",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [],
+   "enlem": 39.145327,
+   "boylam": 34.118453,
+   "kot": "1.048"
+  },
+  {
+   "id": "tonoz-salon",
+   "dugum": "bina_24",
+   "maket": 24,
+   "sinif": "diger",
+   "ad": "Tonoz çatılı salon",
+   "tur": "Adı doğrulanmadı",
+   "ozet": "Kuzey girişin karşısında, beyaz tonoz çatılı büyük salon.",
+   "bilgi": [],
+   "guven": "adsiz",
+   "not": "Bu yapının adı üniversitenin haritasında yer almıyor.",
+   "model": "Uydu görüntüsündeki plan ve gölgeden tahminle çizildi; cephesi yakından görülmedi.",
+   "kaynak": [],
+   "enlem": 39.146191,
+   "boylam": 34.125703,
+   "kot": "1.042"
+  },
+  {
+   "id": "kule-blok",
+   "dugum": "bina_28",
+   "maket": 28,
+   "sinif": "diger",
+   "ad": "Yol kenarındaki yüksek blok",
+   "tur": "Adı doğrulanmadı",
+   "ozet": "Ana yolun doğusunda, sekiz katlı blok ve ona bağlı alçak kanatlar.",
+   "bilgi": [],
+   "guven": "adsiz",
+   "not": "Bu yapının adı üniversitenin haritasında yer almıyor.",
+   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "kaynak": [],
+   "enlem": 39.138654,
+   "boylam": 34.125356,
+   "kot": "1.070"
+  },
+  {
+   "id": "kres",
+   "dugum": "maket_09",
+   "maket": 9,
+   "sinif": "yasam",
+   "ad": "Anaokulu ve Kreş",
+   "tur": "Kreş",
+   "ozet": "Üniversiteye ait anaokulu ve kreş binasının kullanım hakkı, 2024'te imzalanan protokolle Kırşehir İl Müftülüğüne devredildi. Eğitim Fakültesi öğrencileri staj, gözlem ve uygulama için tesisten yararlanabiliyor.",
+   "bilgi": [
+    [
+     "Kapalı alan (2023)",
+     "1.454 m²"
+    ]
+   ],
+   "iletisim": {
+    "adres": "Cacabey Yerleşkesi, Kırşehir"
+   },
+   "guven": "yok",
+   "not": "Resmî kaynaklar kreşi Bağbaşı'nda değil, Cacabey Yerleşkesi'nde gösteriyor. Bu yüzden kampüs haritasına konmadı; modeli tek başına açılıyor.",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Maket plakası (video)",
+     null
+    ],
+    [
+     "Müftülük protokolü haberi (1 Ekim 2024)",
+     "https://ahievran.edu.tr/en/archive-news/8669-universitemiz-ile-kirsehir-muftulugu-arasinda-i-s-birligi-protokolu-i-mzalandi"
+    ],
+    [
+     "Kapalı alan ve yerleşke: İdare Faaliyet Raporu 2023",
+     "https://idari.ahievran.edu.tr/upload/dosya/sgdb/sgdb_w4dhrwej.pdf"
+    ]
+   ]
+  }
+ ]
+}

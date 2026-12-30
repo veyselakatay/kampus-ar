@@ -1,0 +1,474 @@
+import * as THREE from 'three';
+import { OrbitControls } from './lib/controls/OrbitControls.js';
+import { GLTFLoader } from './lib/loaders/GLTFLoader.js';
+
+const $ = s => document.querySelector(s);
+const ui = $('#arayuz'), video = $('#kamera'), durumEl = $('#durum');
+const derece = Math.PI / 180;
+const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- sahne ----------
+const renderer = new THREE.WebGLRenderer({ canvas: $('#sahne'), antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.xr.enabled = true;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 5, 9000);
+const controls = new OrbitControls(camera, renderer.domElement);
+Object.assign(controls, { enableDamping: !sakin, maxPolarAngle: 82 * derece, minDistance: 70, maxDistance: 3000, zoomToCursor: true });
+scene.add(new THREE.HemisphereLight(0xf4fbff, 0xc9b48e, 1.75));
+const gunes = new THREE.DirectionalLight(0xffedd0, 2.5);
+renderer.shadowMap.autoUpdate = false;
+scene.add(gunes, gunes.target);
+
+// sahneKok: AR'da ölçek/konum alan grup; dunya: metre cinsinden kampüs (x doğu, y yukarı, -z kuzey)
+const sahneKok = new THREE.Group(), dunya = new THREE.Group();
+sahneKok.add(dunya); scene.add(sahneKok);
+
+let mod = 'harita', binalar = [], merkez, secili = null, tek = null, model = null;
+const dugumler = new Map();   // düğüm adı -> Object3D (o an gösterilen renk)
+const ciftler = new Map();    // düğüm adı -> { maket, gercek }; iki renkte çizilmiş yapılar
+let renk = 'maket';
+const ALT = 10;                // arazi bloğunun model sıfırının altındaki kalınlığı (m)
+const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte'], ['saglik', 'Sağlık'], ['yasam', 'Yerleşke'], ['spor', 'Spor'], ['yurt', 'Yurt'], ['diger', 'Diğer']];
+const etiketler = new Map();  // id -> button
+
+let durumZaman;
+function durum(metin, ms = 0) {
+  clearTimeout(durumZaman);
+  durumEl.textContent = metin || ''; durumEl.hidden = !metin;
+  if (metin && ms) durumZaman = setTimeout(() => { durumEl.hidden = true; }, ms);
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const bul = id => binalar.find(b => b.id === id);
+
+// ---------- yükleme ----------
+// QR kod girişi: ?ar (tüm kampüs) ya da ?ar#egitim (tek yapı). Kamera ancak dokunuşla açılabildiği için tek düğme gösterilir.
+let girisAcik = new URLSearchParams(location.search).has('ar');
+function girisKapat() { girisAcik = false; $('#giris').hidden = true; }
+if (girisAcik) $('#giris').hidden = false;
+$('#giris-harita').onclick = () => { girisKapat(); const h = decodeURIComponent(location.hash.slice(1)); if (bul(h)) sec(h, true); };
+async function yukle() {
+  durum('Kampüs yükleniyor…');
+  const [veri, gltf] = await Promise.all([
+    fetch('binalar.json').then(r => { if (!r.ok) throw Error('binalar.json'); return r.json(); }),
+    new GLTFLoader().loadAsync('model/kampus.glb', e => { if (girisAcik && e.total) $('#giris-ar span').textContent = `Yükleniyor %${Math.min(99, Math.round(e.loaded / e.total * 100))}`; })]);
+  merkez = veri.merkez; binalar = veri.binalar; model = gltf.scene; dunya.add(model);
+  model.updateMatrixWorld(true);
+  for (const o of [...model.children]) {
+    const es = o.name.endsWith('_gercek'), ad = es ? o.name.slice(0, -7) : o.name;
+    if (es) { ciftler.set(ad, { maket: model.getObjectByName(ad), gercek: o }); o.visible = false; } else dugumler.set(ad, o);
+    const bina = binalar.find(b => b.dugum === ad);
+    o.traverse(m => {
+      if (!m.isMesh) return;
+      m.castShadow = o.name !== 'zemin'; m.receiveShadow = true;
+      if (bina) { m.userData.id = bina.id; m.material = m.material.clone(); }
+      if (m.material.map) m.material.map.anisotropy = 8;
+    });
+    if (bina && !es) {
+      const k = new THREE.Box3().setFromObject(o), c = k.getCenter(new THREE.Vector3());
+      bina.kutu = k; bina.tepe = new THREE.Vector3(c.x, k.max.y + 3, c.z);
+      bina.haritada = bina.enlem != null;
+    }
+  }
+  for (const b of binalar) {
+    const e = document.createElement('button');
+    e.dataset.id = b.id; e.dataset.tur = b.sinif;
+    e.hidden = true; e.onclick = () => sec(b.id); $('#etiketler').append(e); etiketler.set(b.id, e);
+  }
+  $('#turler').innerHTML = TURLER.filter(([k]) => !k || binalar.some(b => b.sinif === k)).map(([k, ad]) => `<button data-t="${k}" aria-pressed="${!k}">${ad}</button>`).join('');
+  $('#yapilar').innerHTML = binalar.map(b => `<li data-tur="${b.sinif}"><button data-id="${b.id}"><i class="nokta"></i><span>${esc(b.ad)}<small>${esc(b.tur)}${b.haritada ? '' : ', haritada değil'}</small></span></button></li>`).join('');
+  for (const b of binalar) b._ara = sade([b.ad, b.tur, b.ozet, ...(b.bolumler?.liste || [])].join(' '));
+  let kayitli; try { kayitli = localStorage.getItem('renk'); } catch { /* gizli sekme */ }
+  renkSec(new URLSearchParams(location.search).get('renk') || kayitli, false); $('#renk').hidden = !ciftler.size;
+  izole(null); bakis(null, true); durum('');
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (girisAcik) {
+    const b = bul(h), d = $('#giris-ar');
+    if (b) { $('#giris-ad').textContent = b.ad; $('#giris-alt').textContent = 'Bağbaşı Yerleşkesi'; }
+    d.querySelector('span').textContent = "AR'ı başlat"; d.disabled = false;
+    d.onclick = () => { girisKapat(); arBaslat(b ? b.id : null); };
+  } else if (bul(h)) sec(h, true);
+  else {
+    if (!sakin) { const k = camera.position.clone(), h0 = controls.target.clone(); camera.position.set(k.x + 900, k.y * 1.25, k.z + 500); ucus = { t: 0, sure: 2.2, k0: camera.position.clone(), h0, k1: k, h1: h0 }; }
+    durum('Bilgi almak için bir yapıya dokunun', 5000);
+  }
+}
+
+// ---------- rehber ----------
+const sade = m => m.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+let turSec = '';
+function suz() {
+  const kelime = sade($('#arama input').value.trim()).split(/\s+/).filter(Boolean); let n = 0;
+  for (const li of $('#yapilar').children) {
+    const b = bul(li.firstChild.dataset.id), g = (!turSec || b.sinif === turSec) && kelime.every(k => b._ara.includes(k));
+    li.hidden = !g; n += g;
+  }
+  $('#bos').hidden = n > 0;
+}
+$('#arama input').oninput = suz;
+$('#turler').onclick = e => {
+  const d = e.target.closest('button'); if (!d) return; turSec = d.dataset.t;
+  for (const x of $('#turler').children) x.setAttribute('aria-pressed', x === d); suz();
+};
+$('#yapilar').onclick = e => { const d = e.target.closest('button'); if (d) { listeAc(false); sec(d.dataset.id, true); } };
+$('#kuzey').onclick = () => { sec(null); if (tek) izole(null); bakis(null); };
+
+// Gerçek renk (drone görüntüsünden ölçülen çatılar) / maket rengi
+function renkSec(r, sakla = true) {
+  renk = r === 'maket' ? 'maket' : 'gercek';
+  const s = secili; if (s) vurgula(s, false);
+  for (const [ad, c] of ciftler) { c.maket.visible = c.gercek.visible = false; dugumler.set(ad, c[renk]); }
+  if (s) vurgula(s, true);
+  for (const d of $('#renk').children) d.setAttribute('aria-pressed', d.dataset.r === renk);
+  if (sakla) { izole(tek); try { localStorage.setItem('renk', renk); } catch { /* gizli sekme */ } }
+}
+$('#renk').onclick = e => { const d = e.target.closest('button'); if (d) renkSec(d.dataset.r); };
+
+// Tek yapı ya da tüm kampüs görünür
+function izole(id) {
+  tek = id;
+  const b = id && bul(id);
+  for (const [ad, o] of dugumler) {
+    const bb = binalar.find(x => x.dugum === ad);
+    o.visible = b ? ad === b.dugum : bb ? bb.haritada : ad === 'zemin' || mod !== 'yerinde' || sanal;
+  }
+  if (b) { const c = b.kutu.getCenter(new THREE.Vector3()); dunya.position.set(-c.x, -b.kutu.min.y, -c.z); }
+  else dunya.position.set(0, mod === 'xr' || mod === 'kamera' ? ALT : 0, 0);
+  renderer.shadowMap.needsUpdate = true;
+  $('#b-cik').hidden = mod === 'harita' && !tek;
+  $('#b-cik span').textContent = mod === 'harita' ? 'Tüm kampüs' : 'Haritaya dön';
+}
+
+// ---------- kamera hareketi (harita) ----------
+let ucus = null;
+const genis = () => (innerWidth - (innerWidth > 860 ? 348 : 0)) / innerHeight;
+function bakis(id, hemen = false) {
+  let hedef, konum;
+  if (id) {
+    const b = bul(id), c = b.kutu.getCenter(new THREE.Vector3()).add(dunya.position), r = b.kutu.getSize(new THREE.Vector3()).length();
+    const dar = innerWidth <= 860;
+    hedef = new THREE.Vector3(c.x, c.y, c.z);
+    konum = hedef.clone().add(new THREE.Vector3(.55, .75, .95).normalize().multiplyScalar(Math.max(r, 60) * (dar ? 2.7 : 2.1)));
+    if (dar) { const k = r * .55; hedef.z += k * .85; hedef.x += k * .5; konum.z += k * .85; konum.x += k * .5; }
+  } else {
+    hedef = new THREE.Vector3(-10, 10, 70);
+    konum = (camera.aspect < .8 ? new THREE.Vector3(160, 1080, 1010).multiplyScalar(.74 / camera.aspect) : new THREE.Vector3(330, 800, 1120).multiplyScalar(Math.max(1, 1.2 / genis()))).add(hedef);
+  }
+  if (hemen || sakin) { camera.position.copy(konum); controls.target.copy(hedef); controls.update(); ucus = null; }
+  else ucus = { t: 0, k0: camera.position.clone(), h0: controls.target.clone(), k1: konum, h1: hedef };
+}
+controls.addEventListener('start', () => { ucus = null; });
+
+// ---------- seçim ve bilgi paneli ----------
+const GUVEN = {
+  kesin: 'Eşleştirme kesin.', yuksek: 'Eşleştirme güçlü.', yok: 'Konumu bulunamadı.',
+  resmi: 'Adı ve yeri üniversitenin sanal tur haritasında doğrulandı.', olasi: 'Ad büyük olasılıkla doğru, resmî kaynakta görülmedi.', adsiz: 'Bu binanın adı doğrulanmadı.'
+};
+function vurgula(id, ac) {
+  const o = dugumler.get(bul(id)?.dugum);
+  o?.traverse(m => { if (m.isMesh) { m.material.emissive.set(ac ? 0x0b8a8c : 0); m.material.emissiveIntensity = ac ? .13 : 0; } });
+  etiketler.get(id)?.classList.toggle('secili', ac);
+  $(`#yapilar button[data-id="${id}"]`)?.classList.toggle('secili', ac);
+  if (ac) $(`#yapilar button[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest' });
+}
+function sec(id, git = false) {
+  if (secili) vurgula(secili, false);
+  secili = id;
+  const p = $('#bilgi');
+  if (!id) { p.hidden = true; if (mod === 'harita') history.replaceState(null, '', location.pathname + location.search); return; }
+  const b = bul(id); vurgula(id, true); listeAc(false);
+  if (innerWidth <= 860) git = true;   // telefonda panel ekranın altını kaplar
+  if (mod === 'harita') {
+    history.replaceState(null, '', '#' + id);
+    if (!b.haritada) { izole(id); git = true; } else if (tek && tek !== id) { izole(null); git = true; }
+    if (git) bakis(id);
+  }
+  const uyar = b.guven === 'yok' || b.guven === 'adsiz', ik = n => `<svg><use href="#i-${n}"/></svg>`;
+  const dis = (u, ic) => `<a href="${esc(u)}" target="_blank" rel="noopener">${ic}</a>`, uzun = m => m.length > 11 ? ' class="uzun"' : '';
+  const kul = (bas, l) => l?.length ? `<details><summary>${bas}</summary><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
+  const il = b.iletisim || {};
+  const satir = [b.yonetici && [ 'kisi', `${esc(b.yonetici[0])}<small>${esc(b.yonetici[1])}</small>`], il.telefon && ['tel', `<a href="tel:+9${il.telefon.replace(/\D/g, '')}">${esc(il.telefon)}</a>`],
+    il.eposta && ['posta', `<a href="mailto:${esc(il.eposta)}">${esc(il.eposta)}</a>`], il.adres && ['yer', esc(il.adres)]].filter(Boolean);
+  p.dataset.tur = b.sinif;
+  p.innerHTML = `<div class="bas"><h2>${esc(b.ad)}</h2><p class="tur">${esc(b.tur)}${b.kurulus ? `, kuruluş ${esc(b.kurulus)}` : ''}</p><button class="kapat" aria-label="Kapat">${ik('kapat')}</button></div><div class="ic">
+   ${uyar ? `<p class="uyari">${esc(b.not || GUVEN[b.guven])}</p>` : ''}<p>${esc(b.ozet)}</p>
+   ${b.bilgi.length ? `<dl class="sayilar">${b.bilgi.map(([a, c]) => `<div><dt>${esc(a)}</dt><dd${uzun(c)}>${esc(c)}</dd></div>`).join('')}</dl>` : ''}
+   <div class="islem">${mod === 'harita' ? `<button class="ana" data-is="tek-ar">${ik('ar')}Bu yapıyı AR'da aç</button>` : ''}
+   ${b.web ? dis(b.web, ik('web') + 'Web sitesi') : ''}${b.haritada ? dis(`https://www.google.com/maps/dir/?api=1&destination=${b.enlem},${b.boylam}&travelmode=walking`, ik('yol') + 'Yol tarifi') : ''}</div>
+   ${b.bolumler ? `<h3>${esc(b.bolumler.baslik)}</h3><ul class="bolum">${b.bolumler.liste.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+   ${satir.length ? `<ul class="iletisim">${satir.map(([i, m]) => `<li>${ik(i)}<span>${m}</span></li>`).join('')}</ul>` : ''}
+   ${kul('Lisansüstü programlar', b.lisansustu)}${kul('Bunları biliyor muydunuz?', b.notlar)}
+   <details><summary>Model ve kaynaklar</summary><p>${esc(b.model)}${b.kot ? ` Zemin kotu yaklaşık ${esc(b.kot)} m.` : ''}</p><p>${GUVEN[b.guven]} ${esc(uyar ? '' : b.not || '')}</p>
+   <ul>${b.kaynak.map(([a, u]) => `<li>${u ? dis(u, esc(a)) : esc(a)}</li>`).join('')}</ul></details></div>`;
+  p.hidden = false; p.scrollTop = 0;
+  p.querySelector('.kapat').onclick = () => sec(null);
+  p.querySelector('[data-is=tek-ar]')?.addEventListener('click', () => arBaslat(id));
+}
+function listeAc(ac) { $('#rehber').classList.toggle('acik', ac); $('#b-liste').setAttribute('aria-expanded', ac); }
+$('#b-liste').onclick = () => { sec(null); listeAc(true); };
+$('#rehber-kapat').onclick = () => listeAc(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#rehber').classList.contains('acik')) listeAc(false); else sec(null); } });
+
+// ---------- dokunma ----------
+const isin = new THREE.Raycaster();
+function isabet() {
+  const adaylar = [...dugumler.values()].filter(o => o.visible && o.name !== 'agaclar');
+  return isin.intersectObjects(adaylar, true)[0]?.object.userData.id || null;
+}
+const isaretciler = new Map(); let basla = null, oncekiAra = 0;
+const tuval = renderer.domElement;
+tuval.addEventListener('pointerdown', e => {
+  isaretciler.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  basla = isaretciler.size === 1 ? { x: e.clientX, y: e.clientY } : null; oncekiAra = 0;
+});
+let uzerinde = 0;
+tuval.addEventListener('pointermove', e => {
+  if (mod === 'harita' && e.pointerType === 'mouse' && !e.buttons && e.timeStamp - uzerinde > 60) {
+    uzerinde = e.timeStamp; isin.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera); tuval.classList.toggle('isaret', !!isabet());
+  }
+  const p = isaretciler.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x; p.x = e.clientX; p.y = e.clientY;
+  if (basla && Math.hypot(e.clientX - basla.x, e.clientY - basla.y) > 7) basla = null;
+  if (mod === 'harita') return;
+  if (isaretciler.size === 2) {
+    const [a, b] = [...isaretciler.values()], ara = Math.hypot(a.x - b.x, a.y - b.y);
+    if (oncekiAra && mod === 'kamera') olcekle(ara / oncekiAra); oncekiAra = ara;
+  } else if (!basla) { if (mod === 'kamera') sahneKok.rotation.y += dx * .008; else yonDuzelt -= dx * camera.fov * camera.aspect / innerWidth * derece; }
+});
+const birak = e => {
+  isaretciler.delete(e.pointerId);
+  if (basla && e.type === 'pointerup') {
+    const v = new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+    isin.setFromCamera(v, camera); listeAc(false); sec(isabet());
+  }
+  basla = null;
+};
+tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
+
+// ---------- AR ortak ----------
+let olcek = 1 / 1500, yerlesti = false, oturum = null, hitKaynak = null;
+const nisan = new THREE.Mesh(new THREE.RingGeometry(.07, .085, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x0b8a8c }));
+nisan.visible = false; nisan.matrixAutoUpdate = false; scene.add(nisan);
+function olcekle(k) { olcek = THREE.MathUtils.clamp(olcek * k, 1 / 6000, 1 / 40); sahneKok.scale.setScalar(olcek); }
+function arOlcegi(id) {
+  const g = id ? bul(id).kutu.getSize(new THREE.Vector3()) : { x: 1280, z: 1416 };
+  olcek = 1; olcekle((id ? .45 : mod === 'kamera' ? .7 : .9) / Math.max(g.x, g.z));
+}
+function modAyarla(m) {
+  mod = m; document.body.dataset.mod = m;
+  const ar = m !== 'harita';
+  controls.enabled = !ar; ucus = null; listeAc(false);
+  $('#b-ar').hidden = $('#b-yerinde').hidden = $('#b-liste').hidden = ar;
+  $('#arac').hidden = !(m === 'xr' || m === 'kamera');
+  gunes.castShadow = !ar;
+  camera.fov = ar ? 60 : 40; camera.near = m === 'harita' ? 5 : m === 'yerinde' ? .5 : .01; camera.far = m === 'harita' || m === 'yerinde' ? 9000 : 60;
+  camera.clearViewOffset(); boyut();
+  sahneKok.position.set(0, 0, 0); sahneKok.rotation.set(0, 0, 0); sahneKok.scale.setScalar(1); sahneKok.visible = true;
+  kameraVar = yakin = false; gorunum();
+}
+// Kampüsteyim: kamera açık ve kullanıcı kampüsteyse yapılar ile zemin kamera görüntüsünün üstünde yarı saydam,
+// değilse (kamera yok ya da kampüs dışında) sahne zemini, ağaçları ve gölgeleriyle tam görünür.
+let kameraVar = false, yakin = false, sanal = true;
+function gorunum() {
+  const yerinde = mod === 'yerinde'; sanal = !(kameraVar && yakin);
+  const saydam = yerinde && !sanal;
+  const hepsi = new Set([...dugumler.values(), ...[...ciftler.values()].flatMap(c => [c.maket, c.gercek])]);
+  for (const o of hepsi) o.traverse(x => {
+    if (!x.isMesh) return;
+    if (o.name === 'zemin') x.renderOrder = saydam ? -1 : 0;   // önce zemin: tepenin ardındaki yapı görünmesin
+    x.material.transparent = saydam; x.material.opacity = saydam ? (o.name === 'zemin' ? .35 : .5) : 1; x.material.needsUpdate = true;
+  });
+  if (yerinde) { gunes.castShadow = sanal; video.hidden = sanal; izole(null); }
+}
+function haritayaDon() {
+  if (oturum) { oturum.end(); return; }
+  kameraKapat(); removeEventListener('deviceorientationabsolute', yonOku); removeEventListener('deviceorientation', yonOku);
+  if (konumIzle != null) navigator.geolocation.clearWatch(konumIzle); konumIzle = null;
+  nisan.visible = false; modAyarla('harita'); durum('');
+  const s = secili; sec(null); izole(null); boyut(); bakis(null, true); if (s && bul(s).haritada) sec(s, true);
+}
+$('#b-cik').onclick = haritayaDon;
+$('#arac').onclick = e => ({ sola: () => { sahneKok.rotation.y += .26; }, saga: () => { sahneKok.rotation.y -= .26; }, kucult: () => olcekle(1 / 1.25), buyut: () => olcekle(1.25),
+  yerlestir: () => { if (mod === 'xr') { yerlesti = false; sahneKok.visible = false; durum('Telefonu yavaşça masaya doğru gezdirin'); } else onuneKoy(); } })[e.target.closest('button')?.dataset.is]?.();
+
+// ---------- masada AR ----------
+$('#b-ar').onclick = () => arBaslat(null);
+async function arBaslat(id) {
+  if (!isSecureContext) return durum('AR ve kamera için sayfa https:// üzerinden açılmalı', 7000);
+  const xr = navigator.xr && await navigator.xr.isSessionSupported('immersive-ar').catch(() => false);
+  if (xr) return xrBaslat(id);
+  return kameraBaslat(id);
+}
+async function xrBaslat(id) {
+  let s;
+  try { s = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'], domOverlay: { root: ui } }); }
+  catch (e) { return durum('AR oturumu açılamadı: ' + e.message, 7000); }
+  oturum = s; sec(null); modAyarla('xr'); izole(id); arOlcegi(id); yerlesti = false; sahneKok.visible = false;
+  s.addEventListener('end', () => { oturum = null; hitKaynak = null; setTimeout(haritayaDon, 0); });   // three.js kendi temizliğini önce bitirsin
+  s.addEventListener('select', e => {
+    if (!yerlesti) {
+      if (!nisan.visible) return;
+      sahneKok.position.setFromMatrixPosition(nisan.matrix);
+      const k = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
+      sahneKok.rotation.y = Math.atan2(k.x - sahneKok.position.x, k.z - sahneKok.position.z);
+      sahneKok.visible = true; yerlesti = true; nisan.visible = false; durum('Bilgi için bir yapıya dokunun', 4000); return;
+    }
+    const poz = e.frame.getPose(e.inputSource.targetRaySpace, renderer.xr.getReferenceSpace()); if (!poz) return;
+    const m = new THREE.Matrix4().fromArray(poz.transform.matrix);
+    isin.ray.origin.setFromMatrixPosition(m); isin.ray.direction.set(0, 0, -1).transformDirection(m);
+    sec(isabet());
+  });
+  renderer.xr.setReferenceSpaceType('local'); await renderer.xr.setSession(s);
+  hitKaynak = await s.requestHitTestSource({ space: await s.requestReferenceSpace('viewer') });
+  durum('Telefonu yavaşça masaya doğru gezdirin');
+}
+for (const el of [$('#bilgi'), $('footer'), $('#arac'), $('#renk'), $('#etiketler')]) el.addEventListener('beforexrselect', e => e.preventDefault());
+
+// WebXR yoksa (iPhone vb.): kamera görüntüsü + hareket algılayıcısı
+let akis = null;
+async function kameraAc() {
+  akis = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+  video.srcObject = akis; video.hidden = false; await video.play();
+}
+function kameraKapat() { akis?.getTracks().forEach(t => t.stop()); akis = null; video.hidden = true; }
+const algiIzni = async mutlak => { try { return !window.DeviceOrientationEvent?.requestPermission || await DeviceOrientationEvent.requestPermission(mutlak) === 'granted'; } catch { return false; } };
+async function kameraBaslat(id) {
+  const izin = await algiIzni(false);
+  sec(null); modAyarla('kamera'); izole(id); arOlcegi(id); yon = null; yonDuzelt = 0; pusulaFark = null; onuneKoy();
+  if (izin) addEventListener('deviceorientation', yonOku);
+  try { await kameraAc(); durum('Sürükleyerek döndürün, iki parmakla büyütün', 5000); }
+  catch { durum('Kamera açılamadı; model kamerasız gösteriliyor', 6000); }
+}
+function onuneKoy() {
+  camera.position.set(0, 0, 0); if (!yon) camera.rotation.set(-.42, 0, 0);
+  const d = camera.getWorldDirection(new THREE.Vector3()), a = Math.atan2(-d.x, -d.z);
+  sahneKok.position.set(-Math.sin(a) * .95, -.45, -Math.cos(a) * .95); sahneKok.rotation.y = a;
+}
+
+// ---------- yön algılayıcı ----------
+let yon = null, yonDuzelt = 0, pusulaFark = null, mutlakVar = false;
+const E = new THREE.Euler(), qDik = new THREE.Quaternion(-Math.SQRT1_2, 0, 0, Math.SQRT1_2), qEkran = new THREE.Quaternion(), Zek = new THREE.Vector3(0, 0, 1), Yek = new THREE.Vector3(0, 1, 0);
+function yonOku(e) {
+  if (e.alpha == null) return;
+  if (e.type === 'deviceorientationabsolute') mutlakVar = true; else if (mutlakVar && mod === 'yerinde') return;
+  const ilk = !yon; yon ??= new THREE.Quaternion();
+  E.set(e.beta * derece, e.alpha * derece, -e.gamma * derece, 'YXZ');
+  yon.setFromEuler(E).multiply(qDik).multiply(qEkran.setFromAxisAngle(Zek, -(screen.orientation?.angle ?? window.orientation ?? 0) * derece));
+  if (mod === 'yerinde' && e.webkitCompassHeading != null) {
+    const d = new THREE.Vector3(0, 0, -1).applyQuaternion(yon), ham = Math.atan2(d.x, -d.z), f = ham - e.webkitCompassHeading * derece;
+    pusulaFark = pusulaFark == null ? f : pusulaFark + Math.atan2(Math.sin(f - pusulaFark), Math.cos(f - pusulaFark)) * .08;
+  }
+  yonUygula(); if (ilk && mod === 'kamera') onuneKoy();
+}
+const qY = new THREE.Quaternion();
+function yonUygula() { if (yon) camera.quaternion.copy(yon).premultiply(qY.setFromAxisAngle(Yek, (pusulaFark || 0) + yonDuzelt)); }
+
+// ---------- kampüste: GPS + pusula ----------
+function zeminY(x, z) {   // arazi yüzeyinin o noktadaki yüksekliği (blok dışında en yakın kenar)
+  x = THREE.MathUtils.clamp(x, -646, 630); z = THREE.MathUtils.clamp(z, -606, 806);
+  const r = new THREE.Raycaster(new THREE.Vector3(x, 500, z), new THREE.Vector3(0, -1, 0)); return r.intersectObject(dugumler.get('zemin'), true)[0]?.point.y ?? 0;
+}
+const asagi = new THREE.Vector3(0, -1, 0);
+function yapiVar(x, z) {   // o noktada baş hizasını aşan bir yapı var mı (saha ve pist sayılmaz)
+  const y = binalar.filter(b => b.haritada).map(b => dugumler.get(b.dugum)).filter(Boolean);
+  const h = new THREE.Raycaster(new THREE.Vector3(x, 500, z), asagi).intersectObjects(y, true)[0]; return !!h && h.point.y > bul(h.object.userData.id).kutu.min.y + 3;
+}
+// Göz hizasına yerleş. Üç boyutlu görünümde konum bir yapının içine düşerse en yakın açık yere çık, yapıya sırtını dön.
+let sonYer = null;
+function dur(x, z) {
+  if (sonYer && sonYer.sanal === sanal && Math.hypot(x - sonYer.x, z - sonYer.z) < 3) return;   // GPS titremesi
+  const ilk = !sonYer; sonYer = { x, z, sanal };
+  const yon8 = [...Array(8).keys()].map(i => [Math.cos(i * Math.PI / 4), Math.sin(i * Math.PI / 4)]);
+  const kapali = (a, b) => yapiVar(a, b) || yon8.filter(([c, s]) => yapiVar(a + c * 22, b + s * 22)).length > 4;   // yapı içi ya da iç avlu
+  const acik = (a, b) => !kapali(a, b) && yon8.every(([c, s]) => !yapiVar(a + c * 14, b + s * 14));
+  if (sanal && kapali(x, z)) ara: for (let r = 8; r <= 160; r += 8) for (const [c, s] of yon8) {
+    if (!acik(x + c * r, z + s * r)) continue;
+    x += c * r; z += s * r; if (!yon && (ilk || !yonDuzelt)) yonDuzelt = Math.atan2(-c, -s); break ara;
+  }
+  camera.position.set(x, zeminY(x, z) + 1.7, z);
+}
+let konumIzle = null;
+const enuya = (la, lo) => [(lo - merkez.boylam) * 111320 * Math.cos(merkez.enlem * derece), (la - merkez.enlem) * 111050];
+$('#b-yerinde').onclick = async () => {
+  if (!isSecureContext) return durum('Kamera ve konum için sayfa https:// üzerinden açılmalı', 7000);
+  const izin = await algiIzni(true);
+  sec(null); modAyarla('yerinde'); izole(null); yon = null; yonDuzelt = 0; pusulaFark = null; mutlakVar = false;
+  camera.rotation.set(0, 0, 0); sonYer = null; dur(-20, 150);   // konum gelene dek kampüsün ortasında açık bir nokta
+  if (izin) { addEventListener('deviceorientationabsolute', yonOku); addEventListener('deviceorientation', yonOku); }
+  kameraAc().then(() => { if (mod === 'yerinde') { kameraVar = true; gorunum(); } else if (mod === 'harita') kameraKapat(); })
+    .catch(() => { if (mod === 'yerinde') durum('Kamera açılamadı; kampüs üç boyutlu gösteriliyor', 6000); });
+  durum('Konumunuz alınıyor…');
+  let bildirildi = false;
+  if (!navigator.geolocation) return durum('Bu tarayıcı konum bilgisi vermiyor', 7000);
+  konumIzle = navigator.geolocation.watchPosition(p => {
+    if (mod !== 'yerinde') return;
+    const [x, y] = enuya(p.coords.latitude, p.coords.longitude), uz = Math.hypot(x, y);
+    if (yakin !== (uz <= 2500)) { yakin = uz <= 2500; gorunum(); }
+    if (uz > 2500) { if (!bildirildi) durum(`Kampüsten ${(uz / 1000).toLocaleString('tr', { maximumFractionDigits: 0 })} km uzaktasınız. Görünüm kampüs merkezinden gösteriliyor.`); bildirildi = true; return; }
+    dur(x, -y);
+    if (!bildirildi) durum(`Konum doğruluğu ±${Math.round(p.coords.accuracy)} m. ${yon ? 'Etiketler kaymışsa' : 'Yön algılayıcısı kapalı; çevreye bakmak için'} ekranı yana sürükleyin.`, 7000); bildirildi = true;
+  }, () => durum('Konum alınamadı. Görünüm kampüs merkezinden gösteriliyor.', 7000), { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 });
+};
+
+// ---------- etiketler ----------
+const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2 };
+const v = new THREE.Vector3(), kd = new THREE.Vector3();
+function etiketle() {
+  const W = innerWidth, H = innerHeight, sira = [], sol = mod === 'harita' && W > 860 ? 348 : 0, dolu = W > 860 || mod !== 'harita' ? [] : [[0, 0, W, 84], [0, H - 164, 232, H], [0, H - 110, W, H]];
+  if (sahneKok.visible) camera.getWorldPosition(kd);
+  for (const b of binalar) {
+    const o = dugumler.get(b.dugum), e = etiketler.get(b.id);
+    if (!o || !sahneKok.visible || b.guven === 'adsiz' && b.id !== secili || (tek ? tek !== b.id : !b.haritada)) { e.hidden = true; continue; }
+    v.copy(b.tepe); if (mod === 'yerinde') v.y += 6; dunya.localToWorld(v);
+    const uz = v.distanceTo(kd); v.project(camera);
+    if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (mod === 'harita' && W > 860 ? 340 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
+    sira.push({ b, e, uz, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
+  }
+  const puan = s => (s.b.id === secili ? -1e9 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
+  sira.sort((a, b) => puan(a) - puan(b));
+  for (const s of sira) {
+    const ic = `<i class="nokta"></i><b>${esc(s.b.kisa || s.b.ad)}</b>` + (mod === 'yerinde' ? `<small>${Math.round(s.uz / 5) * 5} m</small>` : '');
+    if (s.e._ic !== ic) { s.e.innerHTML = ic; s.e._ic = ic; s.e._g = 0; }
+    s.e.hidden = false;
+    if (!s.e._g) { s.e._g = s.e.offsetWidth; s.e._y = s.e.offsetHeight; }
+    const g = s.e._g, h = s.e._y, x = THREE.MathUtils.clamp(s.x - g / 2, sol + 4, W - g - 4), y = s.y - h - 9;
+    if (dolu.some(d => x < d[2] + 4 && x + g + 4 > d[0] && y < d[3] + 4 && y + h + 4 > d[1])) { s.e.hidden = true; continue; }
+    dolu.push([x, y, x + g, y + h]); s.e.style.transform = `translate(${x | 0}px,${y | 0}px)`; s.e.style.setProperty('--uc', THREE.MathUtils.clamp(s.x - x, 12, g - 12) + 'px');
+  }
+}
+
+// ---------- döngü ----------
+let kayma = -174;   // sahne merkezi, rehber ile bilgi paneli arasındaki boşluğa kayar
+function boyut() {
+  if (renderer.xr.isPresenting) return; camera.aspect = innerWidth / innerHeight;
+  // geniş ekranda soldaki rehberin kapladığı kadar sahne sağa kayar
+  if (mod === 'harita' && innerWidth > 860) camera.setViewOffset(innerWidth, innerHeight, kayma, 0, innerWidth, innerHeight); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  const o = renderer.getSize(new THREE.Vector2()); if (o.x !== innerWidth || o.y !== innerHeight) renderer.setSize(innerWidth, innerHeight, false); }
+addEventListener('resize', boyut); boyut();
+gunes.castShadow = true; gunes.position.set(620, 900, 420); gunes.shadow.mapSize.set(4096, 4096); gunes.shadow.bias = -.0006; gunes.shadow.normalBias = 1.2;
+Object.assign(gunes.shadow.camera, { left: -960, right: 960, top: 900, bottom: -900, near: 100, far: 2700 });
+let onceki = 0, sonAci;
+renderer.setAnimationLoop((t, kare) => {
+  const dt = Math.min((t - onceki) / 1000, .05); onceki = t;
+  if (mod === 'harita') {
+    if (ucus) {
+      ucus.t = Math.min(1, ucus.t + dt / (ucus.sure || .9)); const k = 1 - Math.pow(1 - ucus.t, 3);
+      camera.position.lerpVectors(ucus.k0, ucus.k1, k); controls.target.lerpVectors(ucus.h0, ucus.h1, k); if (ucus.t === 1) ucus = null;
+    }
+    const kh = $('#bilgi').hidden ? -174 : 30;
+    if (innerWidth > 860 && Math.abs(kh - kayma) > .5) { kayma += (kh - kayma) * (sakin ? 1 : Math.min(1, dt * 6)); boyut(); }
+    controls.update();
+    const a = controls.getAzimuthalAngle(); if (a !== sonAci) { sonAci = a; $('#kuzey svg').style.transform = `rotate(${a}rad)`; }
+  } else if (mod === 'yerinde') { if (yon) yonUygula(); else camera.rotation.set(0, yonDuzelt, 0); }
+  else if (kare && hitKaynak && !yerlesti) {
+    const h = kare.getHitTestResults(hitKaynak)[0], p = h?.getPose(renderer.xr.getReferenceSpace());
+    if (p) { if (!nisan.visible) durum('Yerleştirmek için ekrana dokunun'); nisan.matrix.fromArray(p.transform.matrix); }
+    nisan.visible = !!p;
+  }
+  renderer.render(scene, camera);
+  if (model) etiketle();
+});
+yukle().catch(e => { console.error(e); durum(location.protocol === 'file:' ? 'Bu sayfayı dosyadan değil, baslat.bat ile açın' : 'Kampüs verisi yüklenemedi: ' + e.message); });

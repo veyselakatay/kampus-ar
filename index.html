@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e3b3d">
+<title>Bağbaşı Yerleşkesi AR</title>
+<meta name="description" content="Kırşehir Ahi Evran Üniversitesi Bağbaşı Yerleşkesi: üç boyutlu harita ve artırılmış gerçeklik.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="lib/font/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body data-mod="harita">
+<svg width="0" height="0" hidden>
+  <symbol id="i-liste" viewBox="0 0 24 24"><path d="M4 21V8l6-4v17M10 21h10V11H10M13.5 14.5h3M13.5 17.5h3M6.8 10.5h.4M6.8 14h.4M6.8 17.5h.4"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M12 7.5l5 2.8v5.4l-5 2.8-5-2.8v-5.4zM7 10.3l5 2.8 5-2.8M12 13.1v5.4M3 7V4.5A1.5 1.5 0 014.5 3H7M17 3h2.500A1.5 1.5 0 0121 4.500V7M21 17v2.500a1.5 1.5 0 01-1.5 1.500H17M7 21H4.500A1.5 1.5 0 013 19.500V17"/></symbol>
+  <symbol id="i-yer" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.500A7 7 0 005 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-ara" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-kapat" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-geri" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c5 5.5 5 11.5 0 17M12 3.500c-5 5.5-5 11.5 0 17"/></symbol>
+  <symbol id="i-yol" viewBox="0 0 24 24"><path d="M4 20l8-16 8 16-8-4z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l1.5 5L8 10.500a12 12 0 005.5 5.500l1.5-2.5 5 1.500v4a1 1 0 01-1 1C11 20 4 13 4 5a1 1 0 011-1z"/></symbol>
+  <symbol id="i-posta" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6.500L20.5 7"/></symbol>
+  <symbol id="i-kisi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/></symbol>
+</svg>
+<video id="kamera" playsinline muted hidden></video>
+<canvas id="sahne" aria-label="Kampüsün üç boyutlu arazi haritası"></canvas>
+<div id="arayuz">
+  <div id="etiketler"></div>
+  <section id="rehber" aria-label="Yapı rehberi">
+    <header>
+      <h1>Bağbaşı Yerleşkesi</h1>
+      <p>Kırşehir Ahi Evran Üniversitesi</p>
+      <button class="kapat" id="rehber-kapat" aria-label="Rehberi kapat"><svg><use href="#i-kapat"/></svg></button>
+    </header>
+    <div id="rehber-ic">
+      <label id="arama"><svg><use href="#i-ara"/></svg><input type="search" placeholder="Fakülte, bölüm ya da bina ara" aria-label="Yapı ara" autocomplete="off"></label>
+      <div id="turler" role="group" aria-label="Türe göre süz"></div>
+      <ul id="yapilar"></ul>
+      <p id="bos" hidden>Eşleşen yapı yok. Aramayı kısaltın ya da “Tümü”nü seçin.</p>
+    </div>
+  </section>
+  <aside id="bilgi" aria-live="polite" hidden></aside>
+  <p id="durum" role="status" hidden></p>
+  <button id="kuzey" aria-label="Kuzeye çevir ve tüm kampüsü göster"><svg viewBox="0 0 40 40"><path class="k" d="M20 6l5 14H15z"/><path d="M20 34l5-14H15z"/></svg><span>K</span></button>
+  <div id="renk" role="group" aria-label="Model renkleri" hidden>
+    <button data-r="gercek" aria-pressed="true">Gerçek renk</button>
+    <button data-r="maket" aria-pressed="false">Maket rengi</button>
+  </div>
+  <div id="arac" hidden>
+    <button data-is="sola" aria-label="Sola döndür">↺</button>
+    <button data-is="kucult" aria-label="Küçült">−</button>
+    <button data-is="buyut" aria-label="Büyüt">+</button>
+    <button data-is="saga" aria-label="Sağa döndür">↻</button>
+    <button data-is="yerlestir">Yeniden yerleştir</button>
+  </div>
+  <section id="giris" aria-labelledby="giris-ad" hidden>
+    <div>
+      <h2 id="giris-ad">Bağbaşı Yerleşkesi</h2>
+      <p id="giris-alt">Kırşehir Ahi Evran Üniversitesi</p>
+      <button id="giris-ar" class="ana" disabled><svg><use href="#i-ar"/></svg><span>Yükleniyor</span></button>
+      <p id="giris-not">Kamera izni istenirse “İzin ver”i seçin, sonra telefonu masaya doğru tutun.</p>
+      <button id="giris-harita">AR olmadan haritada gez</button>
+    </div>
+  </section>
+  <footer>
+    <button id="b-liste" aria-expanded="false" aria-controls="rehber"><svg><use href="#i-liste"/></svg>Yapılar</button>
+    <button id="b-ar" class="ana"><svg><use href="#i-ar"/></svg>Masada AR</button>
+    <button id="b-yerinde"><svg><use href="#i-yer"/></svg>Kampüsteyim</button>
+    <button id="b-cik" hidden><svg><use href="#i-geri"/></svg><span>Haritaya dön</span></button>
+  </footer>
+  <p id="atif"><span class="uzunluk">Zemin: üniversitenin drone görüntüsü, Eylül 2026. </span>Yollar © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, yükselti: <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" target="_blank" rel="noopener">Copernicus DEM</a></p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
