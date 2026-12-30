@@ -73,7 +73,9 @@ async function yukle() {
       bina.haritada = bina.enlem != null;
     }
   }
-  for (const b of binalar) for (const p of b.parca || []) b.kutu.union(binalar.find(x => x.dugum === p).kutu);   // yapının ayrı işaretlenen kanadı
+  for (const b of binalar) for (const p of b.parca || []) {   // yapının ayrı işaretlenen kanadı ya da direkleri
+    const k = binalar.find(x => x.dugum === p); if (k) b.kutu.union(k.kutu); else dugumler.get(p)?.traverse(m => { if (m.isMesh) m.userData.id = b.id; });
+  }
   { const m = bul('mta'), g = m.kutu.getSize(new THREE.Vector3()); m.tepe.x += g.x * .2; m.tepe.z += g.z * .25; }   // etiketi TTO'nunkiyle çakışmasın
   for (const b of binalar) {
     const e = document.createElement('button');
@@ -171,7 +173,7 @@ controls.addEventListener('start', () => { ucus = null; });
 
 // ---------- seçim ve bilgi paneli ----------
 const GUVEN = {
-  kesin: 'Eşleştirme kesin.', bildirim: 'Yeri, verilen koordinata göre işaretlendi.', yuksek: 'Eşleştirme güçlü.', yok: 'Konumu bulunamadı.',
+  kesin: 'Eşleştirme kesin.', bildirim: 'Adı ve yeri yerleşkeden bildirildi.', yuksek: 'Eşleştirme güçlü.', yok: 'Konumu bulunamadı.',
   resmi: 'Adı ve yeri üniversitenin sanal tur haritasında doğrulandı.', olasi: 'Ad büyük olasılıkla doğru, resmî kaynakta görülmedi.', adsiz: 'Bu binanın adı doğrulanmadı.'
 };
 function vurgula(id, ac) {

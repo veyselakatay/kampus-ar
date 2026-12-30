@@ -1754,7 +1754,10 @@
    ],
    "enlem": 39.144874,
    "boylam": 34.121121,
-   "kot": "1.048"
+   "kot": "1.048",
+   "parca": [
+    "isiklar"
+   ]
   },
   {
    "id": "spor-salonu",
@@ -1867,16 +1870,16 @@
    "kot": "1.077"
   },
   {
-   "id": "lacivert-blok",
+   "id": "gsb-kiz-yurdu",
    "dugum": "bina_20",
    "maket": 20,
-   "sinif": "diger",
-   "ad": "Avlulu bina",
-   "tur": "Adı doğrulanmadı",
-   "ozet": "Stadyumun batısında, avlulu ve antrasit çatılı dört katlı yapı.",
+   "sinif": "yurt",
+   "ad": "GSB Kız Öğrenci Yurdu",
+   "tur": "Kız öğrenci yurdu",
+   "ozet": "Stadyumun batısında, Gençlik ve Spor Bakanlığına bağlı kız öğrenci yurdu. Avlulu, dört katlı ve antrasit çatılı; bahçesinde basketbol sahası ve yer satrancı var.",
    "bilgi": [],
-   "guven": "adsiz",
-   "not": "Bu yapının adı üniversitenin haritasında yer almıyor.",
+   "guven": "bildirim",
+   "not": "",
    "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
    "kaynak": [],
    "enlem": 39.145327,
