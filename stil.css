@@ -26,9 +26,15 @@ button.ana:hover{background:var(--turkuaz-koyu)}
 
 /* rehber */
 #rehber{position:absolute;left:0;top:0;bottom:0;width:348px;background:var(--gece);color:var(--gece-metin);display:flex;flex-direction:column;z-index:5}
-#rehber header{padding:26px 24px 16px;position:relative}
-h1{font-size:27px;line-height:1.08;margin:0;font-weight:720;letter-spacing:-.022em;text-wrap:balance}
-#rehber header p{margin:6px 0 0;color:var(--gece-ikincil);font-size:15px}
+/* logolar ve başlık: her görünümde aynı yerde durur */
+#marka{position:absolute;left:14px;top:14px;width:320px;height:68px;padding:0 12px;display:flex;align-items:center;gap:10px;background:var(--kagit);color:var(--murekkep);border-radius:16px;box-shadow:var(--golge);z-index:8}
+#marka>div{flex:1;min-width:0}
+#marka .uni{width:48px;height:48px;flex:none}
+#marka .tto{width:75px;height:auto;flex:none}
+h1{font-size:18px;line-height:1.12;margin:0;font-weight:740;letter-spacing:-.018em;text-wrap:balance}
+#marka p{margin:2px 0 0;color:var(--ikincil);font-size:12.500px;line-height:1.2;font-weight:560}
+#rehber header{padding:100px 24px 12px;position:relative}
+#rehber h2{display:none;font-size:24px;line-height:1.1;margin:0;font-weight:720;letter-spacing:-.018em}
 #rehber-kapat{display:none;position:absolute;right:12px;top:14px;color:var(--gece-metin)}
 #rehber-ic{display:flex;flex-direction:column;min-height:0;flex:1}
 #arama{display:flex;align-items:center;gap:10px;margin:0 20px;padding:0 14px;background:var(--gece-2);border-radius:12px;color:var(--gece-ikincil)}
@@ -70,22 +76,30 @@ body[data-mod=xr] #arayuz #etiketler button{pointer-events:none}
 #atif a{color:inherit}
 #durum{position:absolute;top:20px;left:calc(50% + 174px);transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100vw - 32px));margin:0;background:var(--gece);color:var(--gece-metin);padding:11px 18px;border-radius:12px;font-size:15px;text-align:center;z-index:3;box-shadow:var(--golge)}
 #etiketler{position:absolute;inset:0;overflow:hidden}
-#etiketler button{position:absolute;left:0;top:0;min-height:0;padding:5px 11px 5px 9px;gap:7px;font-size:13.500px;line-height:1.25;border-radius:14px;white-space:nowrap;will-change:transform;max-width:230px;box-shadow:0 1px 5px rgb(14 59 61/.28);transition:none}
+#etiketler button{position:absolute;left:0;top:0;min-height:0;padding:5px 11px 5px 9px;gap:7px;font-size:13.500px;line-height:1.25;border-radius:14px;white-space:nowrap;will-change:transform;max-width:290px;box-shadow:0 1px 5px rgb(14 59 61/.28);transition:none}
 #etiketler button::after{content:"";position:absolute;inset:-8px}
 #etiketler button::before{content:"";position:absolute;left:var(--uc,50%);top:100%;height:9px;width:2px;margin-left:-1px;background:var(--kagit)}
 #etiketler b{font-weight:inherit;overflow:hidden;text-overflow:ellipsis}
+#etiketler button.odak{background:var(--turkuaz);color:#fff}
+#etiketler button.odak::before{background:var(--turkuaz)}
+#etiketler button.odak .nokta{background:#fff}
 #etiketler button.secili{background:var(--gece);color:#fff}
 #etiketler button.secili::before{background:var(--gece)}
 #etiketler small{font-weight:480;opacity:.8}
 
 /* bilgi */
-#bilgi{position:absolute;right:16px;top:16px;width:392px;max-height:calc(100% - 118px);background:var(--kagit);border-radius:18px;overflow:auto;overscroll-behavior:contain;z-index:4;box-shadow:var(--golge);scrollbar-width:thin}
-#bilgi .bas{position:sticky;top:0;background:var(--kagit);padding:20px 64px 12px 22px;z-index:1}
+#bilgi{position:absolute;right:16px;top:16px;width:392px;max-height:calc(100% - 118px);background:var(--kagit);border-radius:18px;overflow:hidden;z-index:4;box-shadow:var(--golge);display:flex;flex-direction:column;transition:height .22s ease-out}
+#bilgi.surukle{transition:none}
+#bilgi .bas{position:relative;flex:none;background:var(--kagit);padding:26px 64px 12px 22px;touch-action:none}
+#bilgi .tut{position:absolute;left:0;right:0;top:6px;width:100%;min-height:26px;padding:0;background:none;border-radius:0}
+#bilgi .tut::before{content:"";width:44px;height:5px;border-radius:3px;background:#a9bab8}
+#bilgi .tut:focus-visible{outline-offset:-3px}
 #bilgi .bas::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--r)}
 #bilgi h2{font-size:24px;line-height:1.14;margin:3px 0 0;font-weight:700;letter-spacing:-.018em;text-wrap:balance}
 #bilgi .tur{margin:4px 0 0;color:var(--ikincil);font-weight:560;font-size:14.500px}
-#bilgi .kapat{position:absolute;right:12px;top:16px}
-#bilgi .ic{padding:0 22px 20px}
+#bilgi.kucuk:not(.surukle) .tur{display:none}
+#bilgi .kapat{position:absolute;right:12px;top:20px}
+#bilgi .ic{padding:0 22px 20px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin}
 #bilgi .ic>p{margin:0 0 16px;max-width:62ch}
 #bilgi .sayilar{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--cizgi);border-radius:12px;overflow:hidden;margin:0 0 18px;border:1px solid var(--cizgi)}
 #bilgi .sayilar div{background:var(--kagit);padding:11px 14px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -118,6 +132,9 @@ body[data-mod=xr] #arayuz #etiketler button{pointer-events:none}
 #giris{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:var(--gece);color:var(--gece-metin);pointer-events:auto}
 #giris>div{width:min(360px,100%);display:flex;flex-direction:column}
 #giris h2{font-size:34px;line-height:1.08;margin:0;font-weight:720;letter-spacing:-.022em;text-wrap:balance}
+#giris-logo{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--kagit);border-radius:18px;padding:14px 20px;margin-bottom:30px}
+#giris-logo .uni{width:92px;height:92px}
+#giris-logo .tto{width:160px;height:auto;min-width:0}
 #giris-alt{margin:8px 0 32px;color:var(--gece-ikincil)}
 #giris-ar{min-height:64px;font-size:19px;font-variant-numeric:tabular-nums}
 #giris-ar:disabled{background:var(--gece-2);color:var(--gece-ikincil);cursor:default}
@@ -133,18 +150,17 @@ body:not([data-mod=harita]) #durum{left:50%}
 @media(min-width:861px) and (max-width:1180px){body[data-mod=harita] #renk{bottom:90px}}
 @media(max-width:860px){
  #rehber{width:auto;right:0;bottom:auto;background:none;color:var(--murekkep);z-index:3;pointer-events:none!important}
- #rehber header{padding:calc(16px + env(safe-area-inset-top)) 18px 8px}
- #rehber header p{color:#35504f;margin-top:3px}
- h1{font-size:24px}
+ #marka{left:10px;right:10px;width:auto;top:calc(10px + env(safe-area-inset-top));height:64px}
+ h1{font-size:19px;white-space:nowrap}
+ #rehber header{display:none}
+ #rehber h2{display:block}
  #rehber-ic{display:none}
  #rehber.acik{bottom:0;background:var(--gece);color:var(--gece-metin);z-index:7;pointer-events:auto!important}
- #rehber.acik header{padding-bottom:16px}
- #rehber.acik header p{color:var(--gece-ikincil)}
+ #rehber.acik header{display:block;padding:calc(92px + env(safe-area-inset-top)) 20px 18px}
  #rehber.acik #rehber-ic{display:flex}
- #rehber.acik #rehber-kapat{display:inline-flex;top:calc(10px + env(safe-area-inset-top))}
+ #rehber.acik #rehber-kapat{display:inline-flex;top:calc(82px + env(safe-area-inset-top))}
  #b-liste{display:inline-flex}
  footer{left:0;padding:0 12px;gap:0;bottom:calc(30px + env(safe-area-inset-bottom))}
- body:has(#bilgi:not([hidden])) #rehber:not(.acik){visibility:hidden}
  #atif .uzunluk{display:none}
  body:not([data-mod=harita]) footer{bottom:calc(18px + env(safe-area-inset-bottom))}
  footer button{flex-direction:column;gap:3px;font-size:13.500px;min-height:62px;padding:8px 6px;flex:1;max-width:130px;border-radius:0}
@@ -156,9 +172,8 @@ body:not([data-mod=harita]) #durum{left:50%}
  #renk button{padding:0 10px}
  #atif{left:0;right:0;text-align:center;font-size:11px;border-radius:0}
  #durum{left:50%;top:calc(92px + env(safe-area-inset-top))}
- body:not([data-mod=harita]) #durum{top:calc(16px + env(safe-area-inset-top))}
  #bilgi{left:0;right:0;top:auto;bottom:0;width:auto;max-height:56%;border-radius:20px 20px 0 0;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
- #bilgi .bas{padding-top:18px}
  #arac{gap:5px}#arac button{padding-left:12px;padding-right:12px;font-size:15px}
 }
+@media(max-width:350px){#marka p{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

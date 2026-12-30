@@ -26,6 +26,7 @@ scene.add(gunes, gunes.target);
 const sahneKok = new THREE.Group(), dunya = new THREE.Group();
 sahneKok.add(dunya); scene.add(sahneKok);
 
+const ODAK = 'merlab';         // açılışta ve AR'da ortaya gelen yapı: AHILAB - Teknoloji Transfer Ofisi
 let mod = 'harita', binalar = [], merkez, secili = null, tek = null, model = null;
 const dugumler = new Map();   // düğüm adı -> Object3D (o an gösterilen renk)
 const ciftler = new Map();    // düğüm adı -> { maket, gercek }; iki renkte çizilmiş yapılar
@@ -74,7 +75,7 @@ async function yukle() {
   }
   for (const b of binalar) {
     const e = document.createElement('button');
-    e.dataset.id = b.id; e.dataset.tur = b.sinif;
+    e.dataset.id = b.id; e.dataset.tur = b.sinif; e.classList.toggle('odak', b.id === ODAK);
     e.hidden = true; e.onclick = () => { if (!(mod === 'kamera' && kaydi)) sec(b.id); }; $('#etiketler').append(e); etiketler.set(b.id, e);
   }
   $('#turler').innerHTML = TURLER.filter(([k]) => !k || binalar.some(b => b.sinif === k)).map(([k, ad]) => `<button data-t="${k}" aria-pressed="${!k}">${ad}</button>`).join('');
@@ -82,7 +83,7 @@ async function yukle() {
   for (const b of binalar) b._ara = sade([b.ad, b.tur, b.ozet, ...(b.bolumler?.liste || [])].join(' '));
   let kayitli; try { kayitli = localStorage.getItem('renk'); } catch { /* gizli sekme */ }
   renkSec(new URLSearchParams(location.search).get('renk') || kayitli, false); $('#renk').hidden = !ciftler.size;
-  izole(null); bakis(null, true); durum('');
+  izole(null); bakis('odak', true); durum('');
   const h = decodeURIComponent(location.hash.slice(1));
   if (girisAcik) {
     const b = bul(h), d = $('#giris-ar');
@@ -135,7 +136,8 @@ function izole(id) {
     o.visible = b ? ad === b.dugum : bb ? bb.haritada : ad === 'zemin' || mod !== 'yerinde' || sanal;
   }
   if (b) { const c = b.kutu.getCenter(new THREE.Vector3()); dunya.position.set(-c.x, -b.kutu.min.y, -c.z); }
-  else dunya.position.set(0, mod === 'xr' || mod === 'kamera' ? ALT : 0, 0);
+  else if (mod === 'xr' || mod === 'kamera') { const c = bul(ODAK).kutu.getCenter(new THREE.Vector3()); dunya.position.set(-c.x, ALT, -c.z); }   // yerleştirme, döndürme ve büyütme bu yapının çevresinde
+  else dunya.position.set(0, 0, 0);
   renderer.shadowMap.needsUpdate = true;
   $('#b-cik').hidden = mod === 'harita' && !tek;
   $('#b-cik span').textContent = mod === 'harita' ? 'Tüm kampüs' : 'Haritaya dön';
@@ -146,7 +148,11 @@ let ucus = null;
 const genis = () => (innerWidth - (innerWidth > 860 ? 348 : 0)) / innerHeight;
 function bakis(id, hemen = false) {
   let hedef, konum;
-  if (id) {
+  if (id === 'odak') {
+    const c = bul(ODAK).kutu.getCenter(new THREE.Vector3());
+    hedef = new THREE.Vector3(c.x, c.y, c.z);
+    konum = new THREE.Vector3(120, 330, 420).multiplyScalar(camera.aspect < .8 ? .62 / camera.aspect : Math.max(1, 1.2 / genis())).add(hedef);
+  } else if (id) {
     const b = bul(id), c = b.kutu.getCenter(new THREE.Vector3()).add(dunya.position), r = b.kutu.getSize(new THREE.Vector3()).length();
     const dar = innerWidth <= 860;
     hedef = new THREE.Vector3(c.x, c.y, c.z);
@@ -192,7 +198,7 @@ function sec(id, git = false) {
   const satir = [b.yonetici && [ 'kisi', `${esc(b.yonetici[0])}<small>${esc(b.yonetici[1])}</small>`], il.telefon && ['tel', `<a href="tel:+9${il.telefon.replace(/\D/g, '')}">${esc(il.telefon)}</a>`],
     il.eposta && ['posta', `<a href="mailto:${esc(il.eposta)}">${esc(il.eposta)}</a>`], il.adres && ['yer', esc(il.adres)]].filter(Boolean);
   p.dataset.tur = b.sinif;
-  p.innerHTML = `<div class="bas"><h2>${esc(b.ad)}</h2><p class="tur">${esc(b.tur)}${b.kurulus ? `, kuruluş ${esc(b.kurulus)}` : ''}</p><button class="kapat" aria-label="Kapat">${ik('kapat')}</button></div><div class="ic">
+  p.innerHTML = `<div class="bas"><button class="tut" aria-label="Pencereyi küçült ya da aç"></button><h2>${esc(b.ad)}</h2><p class="tur">${esc(b.tur)}${b.kurulus ? `, kuruluş ${esc(b.kurulus)}` : ''}</p><button class="kapat" aria-label="Kapat">${ik('kapat')}</button></div><div class="ic">
    ${uyar ? `<p class="uyari">${esc(b.not || GUVEN[b.guven])}</p>` : ''}<p>${esc(b.ozet)}</p>
    ${b.bilgi.length ? `<dl class="sayilar">${b.bilgi.map(([a, c]) => `<div><dt>${esc(a)}</dt><dd${uzun(c)}>${esc(c)}</dd></div>`).join('')}</dl>` : ''}
    <div class="islem">${mod === 'harita' ? `<button class="ana" data-is="tek-ar">${ik('ar')}Bu yapıyı AR'da aç</button>` : ''}
@@ -202,10 +208,51 @@ function sec(id, git = false) {
    ${kul('Lisansüstü programlar', b.lisansustu)}${kul('Bunları biliyor muydunuz?', b.notlar)}
    <details><summary>Model ve kaynaklar</summary><p>${esc(b.model)}${b.kot ? ` Zemin kotu yaklaşık ${esc(b.kot)} m.` : ''}</p><p>${GUVEN[b.guven]} ${esc(uyar ? '' : b.not || '')}</p>
    <ul>${b.kaynak.map(([a, u]) => `<li>${u ? dis(u, esc(a)) : esc(a)}</li>`).join('')}</ul></details></div>`;
-  p.hidden = false; p.scrollTop = 0;
+  p.hidden = false; panelKur();
   p.querySelector('.kapat').onclick = () => sec(null);
   p.querySelector('[data-is=tek-ar]')?.addEventListener('click', () => arBaslat(id));
 }
+// Bilgi penceresi: tutamaktan (ya da içerik en üstteyken) aşağı çekilince küçülür, yukarı çekilince büyür
+let panelHal = 'orta', cekis = null, cekildi = 0;
+const panel = $('#bilgi');
+function panelBoy(h) {
+  const bas = panel.querySelector('.bas'), ic = panel.querySelector('.ic'), dar = innerWidth <= 860;
+  let boy = 0; for (const x of ic.children) boy = Math.max(boy, x.offsetTop + x.offsetHeight);
+  const alt = parseFloat(getComputedStyle(panel).paddingBottom) || 0, icerik = boy + 24 + alt, tam = Math.min(icerik, innerHeight - (dar ? 84 : 118));
+  const tur = bas.querySelector('.tur').offsetHeight;   // küçükken tür satırı gizlenir
+  return h === 'kucuk' ? bas.offsetHeight - (tur && tur + 4) + alt : h === 'tam' ? tam : Math.min(tam, dar ? innerHeight * .56 : tam);
+}
+function panelAyarla(h) { panelHal = h; panel.style.maxHeight = 'none'; panel.style.height = panelBoy(h) + 'px'; panel.classList.toggle('kucuk', h === 'kucuk'); }
+function panelKur() { panel.classList.add('surukle'); panelAyarla('orta'); panel.offsetHeight; panel.classList.remove('surukle'); }
+const cekBasla = (x, y, bas) => { cekis = { x, y0: y, y, t: performance.now(), hiz: 0, h: panel.offsetHeight, bas, acik: false }; };
+function cek(x, y) {   // true: pencere hareket ediyor, içerik kaymasın
+  const c = cekis; if (!c) return false;
+  const dy = y - c.y0;
+  if (!c.acik) {
+    if (Math.abs(dy) < 6 && Math.abs(x - c.x) < 6) return false;
+    if (!c.bas && (Math.abs(x - c.x) > Math.abs(dy) || dy < 0 || panel.querySelector('.ic').scrollTop > 0)) { cekis = null; return false; }
+    c.acik = true; panel.classList.add('surukle');
+  }
+  const t = performance.now(); c.hiz = (y - c.y) / Math.max(1, t - c.t) * .6 + c.hiz * .4; c.y = y; c.t = t;
+  panel.style.maxHeight = 'none'; panel.style.height = THREE.MathUtils.clamp(c.h - dy, panelBoy('kucuk'), panelBoy('tam')) + 'px';
+  return true;
+}
+function cekBitir() {
+  const c = cekis; cekis = null; if (!c?.acik) return;
+  cekildi = performance.now(); panel.classList.remove('surukle');
+  const S = ['kucuk', 'orta', 'tam'], h = panel.offsetHeight, uzak = s => Math.abs(panelBoy(s) - h);
+  let s = S.reduce((a, b) => uzak(b) < uzak(a) ? b : a);
+  if (Math.abs(c.hiz) > .45) { const aday = S.filter(k => c.hiz > 0 ? panelBoy(k) < h - 2 : panelBoy(k) > h + 2); if (aday.length) s = c.hiz > 0 ? aday.at(-1) : aday[0]; }
+  panelAyarla(s);
+}
+panel.addEventListener('touchstart', e => { if (e.touches.length > 1) return cekBitir(); if (!e.target.closest('.kapat')) cekBasla(e.touches[0].clientX, e.touches[0].clientY, !!e.target.closest('.bas')); }, { passive: true });
+panel.addEventListener('touchmove', e => { if (cek(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false });
+panel.addEventListener('touchend', cekBitir); panel.addEventListener('touchcancel', cekBitir);
+panel.addEventListener('mousedown', e => { if (e.target.closest('.bas') && !e.target.closest('.kapat')) { cekBasla(e.clientX, e.clientY, true); e.preventDefault(); } });
+addEventListener('mousemove', e => { if (cekis) cek(e.clientX, e.clientY); }); addEventListener('mouseup', cekBitir);
+panel.addEventListener('click', e => { if (e.target.closest('.bas') && !e.target.closest('.kapat') && performance.now() - cekildi > 350) panelAyarla(panelHal === 'kucuk' ? 'orta' : 'kucuk'); });
+panel.addEventListener('toggle', () => { if (!panel.hidden) panelAyarla(panelHal); }, true);
+addEventListener('resize', () => { if (!panel.hidden) panelAyarla(panelHal); });
 function listeAc(ac) { $('#rehber').classList.toggle('acik', ac); $('#b-liste').setAttribute('aria-expanded', ac); }
 $('#b-liste').onclick = () => { sec(null); listeAc(true); };
 $('#rehber-kapat').onclick = () => listeAc(false);
@@ -310,7 +357,7 @@ function haritayaDon() {
   kameraKapat(); removeEventListener('deviceorientationabsolute', yonOku); removeEventListener('deviceorientation', yonOku);
   if (konumIzle != null) navigator.geolocation.clearWatch(konumIzle); konumIzle = null;
   nisan.visible = false; modAyarla('harita'); durum('');
-  const s = secili; sec(null); izole(null); boyut(); bakis(null, true); if (s && bul(s).haritada) sec(s, true);
+  const s = secili; sec(null); izole(null); boyut(); bakis('odak', true); if (s && bul(s).haritada) sec(s, true);
 }
 $('#b-cik').onclick = haritayaDon;
 $('#arac').onclick = e => ({ sola: () => { sahneKok.rotation.y += .26; }, saga: () => { sahneKok.rotation.y -= .26; }, kucult: () => olcekle(1 / 1.25), buyut: () => olcekle(1.25),
@@ -466,10 +513,11 @@ $('#b-yerinde').onclick = async () => {
 };
 
 // ---------- etiketler ----------
+let markaKutu = [0, 0, 0, 0];
 const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2 };
 const v = new THREE.Vector3(), kd = new THREE.Vector3();
 function etiketle() {
-  const W = innerWidth, H = innerHeight, sira = [], sol = mod === 'harita' && W > 860 ? 348 : 0, dolu = W > 860 || mod !== 'harita' ? [] : [[0, 0, W, 84], [0, H - 164, 232, H], [0, H - 110, W, H]];
+  const W = innerWidth, H = innerHeight, sira = [], sol = mod === 'harita' && W > 860 ? 348 : 0, dolu = W > 860 || mod !== 'harita' ? [markaKutu] : [markaKutu, [0, H - 164, 232, H], [0, H - 110, W, H]];
   if (sahneKok.visible) camera.getWorldPosition(kd);
   for (const b of binalar) {
     const o = dugumler.get(b.dugum), e = etiketler.get(b.id);
@@ -479,7 +527,7 @@ function etiketle() {
     if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (mod === 'harita' && W > 860 ? 340 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
     sira.push({ b, e, uz, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
   }
-  const puan = s => (s.b.id === secili ? -1e9 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
+  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
   sira.sort((a, b) => puan(a) - puan(b));
   for (const s of sira) {
     const ic = `<i class="nokta"></i><b>${esc(s.b.kisa || s.b.ad)}</b>` + (mod === 'yerinde' ? `<small>${Math.round(s.uz / 5) * 5} m</small>` : '');
@@ -495,6 +543,7 @@ function etiketle() {
 // ---------- döngü ----------
 let kayma = -174;   // sahne merkezi, rehber ile bilgi paneli arasındaki boşluğa kayar
 function boyut() {
+  const k = $('#marka').getBoundingClientRect(); markaKutu = [k.left, k.top, k.right, k.bottom];
   if (renderer.xr.isPresenting) return; camera.aspect = innerWidth / innerHeight;
   // geniş ekranda soldaki rehberin kapladığı kadar sahne sağa kayar
   if (mod === 'harita' && innerWidth > 860) camera.setViewOffset(innerWidth, innerHeight, kayma, 0, innerWidth, innerHeight); else camera.clearViewOffset();

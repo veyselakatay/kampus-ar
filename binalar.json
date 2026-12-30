@@ -1482,10 +1482,9 @@
    "dugum": "maket_01",
    "maket": 1,
    "sinif": "yasam",
-   "ad": "Merkezi Araştırma Laboratuvarı Uygulama ve Araştırma Merkezi (AHİLAB)",
+   "ad": "AHILAB - Teknoloji Transfer Ofisi",
    "tur": "Araştırma",
-   "kisa": "Merkezi Araştırma Laboratuvarı",
-   "ozet": "Rektörlüğe bağlı merkez; araştırmacılara, kamu kurumlarına ve sanayiye ölçüm ve analiz hizmeti veriyor. Toprak analizi, sulama suyu analizi ve spektroskopik analiz olmak üzere üç ana bölümden oluşuyor. Üniversite dışından başvuru da kabul ediyor.",
+   "ozet": "Merkezi Araştırma Laboratuvarı ve Teknoloji Transfer Ofisi. Rektörlüğe bağlı merkez; araştırmacılara, kamu kurumlarına ve sanayiye ölçüm ve analiz hizmeti veriyor. Toprak analizi, sulama suyu analizi ve spektroskopik analiz olmak üzere üç ana bölümden oluşuyor. Üniversite dışından başvuru da kabul ediyor.",
    "bilgi": [
     [
      "Laboratuvar (envanter)",
@@ -1733,7 +1732,7 @@
    "sinif": "yurt",
    "ad": "Fatma Bacı KYK Yurdu",
    "tur": "Kız öğrenci yurdu",
-   "ozet": "Kampüsün kuzeybatısında, hardal sarısı uç duvarlarıyla uzaktan seçilen yurt blokları.",
+   "ozet": "Kampüsün kuzeybatısında, parlak sarı uç duvarlarıyla uzaktan seçilen yurt blokları.",
    "bilgi": [],
    "guven": "olasi",
    "not": "Ad Google Haritalar etiketinden alındı.",
