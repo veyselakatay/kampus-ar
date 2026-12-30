@@ -59,6 +59,9 @@ footer button,#arac button{box-shadow:var(--golge)}
 #renk button[aria-pressed=true]{background:var(--gece);color:#fff}
 body:not([data-mod=harita]) #renk{left:50%;transform:translateX(-50%);bottom:calc(152px + env(safe-area-inset-bottom))}
 body[data-mod=yerinde] #renk{display:none}
+body:not([data-mod=harita]) #etiketler button{touch-action:none}
+body[data-mod=xr] #arayuz{pointer-events:auto;touch-action:none}
+body[data-mod=xr] #arayuz #etiketler button{pointer-events:none}
 #kuzey{position:absolute;right:16px;bottom:34px;width:52px;min-height:52px;padding:0;border-radius:50%;box-shadow:var(--golge);z-index:1}
 #kuzey svg{width:40px;height:40px;stroke:none;fill:#a9b8b7}#kuzey .k{fill:var(--kiremit)}
 #kuzey span{position:absolute;font-size:0}

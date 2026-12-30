@@ -75,7 +75,7 @@ async function yukle() {
   for (const b of binalar) {
     const e = document.createElement('button');
     e.dataset.id = b.id; e.dataset.tur = b.sinif;
-    e.hidden = true; e.onclick = () => sec(b.id); $('#etiketler').append(e); etiketler.set(b.id, e);
+    e.hidden = true; e.onclick = () => { if (!(mod === 'kamera' && kaydi)) sec(b.id); }; $('#etiketler').append(e); etiketler.set(b.id, e);
   }
   $('#turler').innerHTML = TURLER.filter(([k]) => !k || binalar.some(b => b.sinif === k)).map(([k, ad]) => `<button data-t="${k}" aria-pressed="${!k}">${ad}</button>`).join('');
   $('#yapilar').innerHTML = binalar.map(b => `<li data-tur="${b.sinif}"><button data-id="${b.id}"><i class="nokta"></i><span>${esc(b.ad)}<small>${esc(b.tur)}${b.haritada ? '' : ', haritada değil'}</small></span></button></li>`).join('');
@@ -217,35 +217,58 @@ function isabet() {
   const adaylar = [...dugumler.values()].filter(o => o.visible && o.name !== 'agaclar');
   return isin.intersectObjects(adaylar, true)[0]?.object.userData.id || null;
 }
-const isaretciler = new Map(); let basla = null, oncekiAra = 0;
+const isaretciler = new Map(); let basla = null, kaydi = false;   // kaydi: son dokunuş sürükleme ya da iki parmaktı
 const tuval = renderer.domElement;
-tuval.addEventListener('pointerdown', e => {
-  isaretciler.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  basla = isaretciler.size === 1 ? { x: e.clientX, y: e.clientY } : null; oncekiAra = 0;
+const ndc = p => new THREE.Vector2(p.x / innerWidth * 2 - 1, 1 - p.y / innerHeight * 2);
+
+// AR'da parmak hareketleri (masaya sabit ve kamera modunda ortak). Parmaklar ekran koordinatında (-1..1) verilir.
+// Tek parmak: döndür. İki parmak: yaklaştır, çevir, taşı; parmakların arasındaki nokta parmakların altında kalır.
+let jestOnce = null;
+const masa = new THREE.Plane(new THREE.Vector3(0, 1, 0)), yYukari = new THREE.Vector3(0, 1, 0);
+function masada(n) {   // ekrandaki noktanın modelin durduğu düzlemdeki karşılığı
+  isin.setFromCamera(n, camera); masa.constant = -sahneKok.position.y;
+  return isin.ray.direction.y < -.12 ? isin.ray.intersectPlane(masa, new THREE.Vector3()) : null;
+}
+function jest(p) {
+  const o = jestOnce; jestOnce = p.map(v => v.clone());
+  if (!o || o.length !== p.length || !p.length) return;
+  if (p.length === 1) { sahneKok.rotation.y += (p[0].x - o[0].x) * innerWidth / 2 * .008; return; }
+  const olc = ([a, b]) => { const x = (b.x - a.x) * innerWidth, y = (b.y - a.y) * innerHeight; return [Math.max(24, Math.hypot(x, y)), Math.atan2(y, x)]; };
+  const [r0, t0] = olc(o), [r1, t1] = olc(p), eski = olcek; olcekle(r1 / r0);
+  const k = olcek / eski, d = Math.atan2(Math.sin(t1 - t0), Math.cos(t1 - t0)), orta = ([a, b]) => a.clone().add(b).multiplyScalar(.5);
+  sahneKok.rotation.y += d;
+  const n0 = masada(orta(o)), n1 = masada(orta(p));
+  if (n0 && n1 && n0.distanceTo(n1) < .6) { const f = sahneKok.position.clone().sub(n0).applyAxisAngle(yYukari, d).multiplyScalar(k), y = sahneKok.position.y; sahneKok.position.copy(n1).add(f).setY(y); }
+}
+for (const alan of [tuval, $('#etiketler')]) {
+alan.addEventListener('pointerdown', e => {
+  if (mod === 'xr' || alan !== tuval && mod !== 'kamera') return;
+  isaretciler.set(e.pointerId, { x: e.clientX, y: e.clientY }); kaydi = isaretciler.size > 1;
+  basla = isaretciler.size === 1 ? { x: e.clientX, y: e.clientY } : null; jestOnce = null;
 });
+}
 let uzerinde = 0;
-tuval.addEventListener('pointermove', e => {
+addEventListener('pointermove', e => {
   if (mod === 'harita' && e.pointerType === 'mouse' && !e.buttons && e.timeStamp - uzerinde > 60) {
     uzerinde = e.timeStamp; isin.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera); tuval.classList.toggle('isaret', !!isabet());
   }
   const p = isaretciler.get(e.pointerId); if (!p) return;
   const dx = e.clientX - p.x; p.x = e.clientX; p.y = e.clientY;
-  if (basla && Math.hypot(e.clientX - basla.x, e.clientY - basla.y) > 7) basla = null;
+  if (basla && Math.hypot(e.clientX - basla.x, e.clientY - basla.y) > 7) { basla = null; kaydi = true; }
   if (mod === 'harita') return;
-  if (isaretciler.size === 2) {
-    const [a, b] = [...isaretciler.values()], ara = Math.hypot(a.x - b.x, a.y - b.y);
-    if (oncekiAra && mod === 'kamera') olcekle(ara / oncekiAra); oncekiAra = ara;
-  } else if (!basla) { if (mod === 'kamera') sahneKok.rotation.y += dx * .008; else yonDuzelt -= dx * camera.fov * camera.aspect / innerWidth * derece; }
+  if (mod === 'kamera') { if (!basla) jest([...isaretciler.values()].slice(0, 2).map(ndc)); }
+  else if (isaretciler.size === 1 && !basla) { yonDuzelt -= dx * camera.fov * camera.aspect / innerWidth * derece; }
 });
 const birak = e => {
-  isaretciler.delete(e.pointerId);
-  if (basla && e.type === 'pointerup') {
+  if (!isaretciler.delete(e.pointerId)) return;
+  jestOnce = null;
+  if (basla && e.type === 'pointerup' && e.target === tuval) {
     const v = new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
     isin.setFromCamera(v, camera); listeAc(false); sec(isabet());
   }
   basla = null;
 };
-tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
+addEventListener('pointerup', birak); addEventListener('pointercancel', birak);
 
 // ---------- AR ortak ----------
 let olcek = 1 / 1500, yerlesti = false, oturum = null, hitKaynak = null;
@@ -293,7 +316,7 @@ $('#b-cik').onclick = haritayaDon;
 $('#arac').onclick = e => ({ sola: () => { sahneKok.rotation.y += .26; }, saga: () => { sahneKok.rotation.y -= .26; }, kucult: () => olcekle(1 / 1.25), buyut: () => olcekle(1.25),
   yerlestir: () => { if (mod === 'xr') { yerlesti = false; sahneKok.visible = false; durum('Telefonu yavaşça masaya doğru gezdirin'); } else onuneKoy(); } })[e.target.closest('button')?.dataset.is]?.();
 
-// ---------- masada AR ----------
+// ---------- AR görüntüsü ----------
 $('#b-ar').onclick = () => arBaslat(null);
 async function arBaslat(id) {
   if (!isSecureContext) return durum('AR ve kamera için sayfa https:// üzerinden açılmalı', 7000);
@@ -301,22 +324,52 @@ async function arBaslat(id) {
   if (xr) return xrBaslat(id);
   return kameraBaslat(id);
 }
+let xrHareket = false, xrIlk = null;
+const ekranda = m => { const v = new THREE.Vector3(0, 0, -1).applyMatrix4(m).project(camera); return new THREE.Vector2(v.x, v.y); };
+// Parmaklar önce ekranın dokunma olaylarından okunur; tarayıcı bunları AR'da vermezse WebXR girdisinin ışınlarından bulunur
+let dokunan = [];
+const basili = new Set();   // sahneye basan parmaklar; panel ve düğmelerdekiler buraya girmez
+for (const t of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) ui.addEventListener(t, e => {
+  dokunan = mod === 'xr' ? [...e.touches].filter(d => !d.target.closest?.('#bilgi, footer, #arac, #renk')).map(d => ndc({ x: d.clientX, y: d.clientY })) : [];
+}, { passive: true });
+function xrParmak(kare) {
+  renderer.xr.updateCamera(camera);
+  const uzay = renderer.xr.getReferenceSpace(), p = [...dokunan];
+  if (!p.length) for (const g of basili) {
+    if (g.targetRayMode !== 'screen') continue;
+    const poz = kare.getPose(g.targetRaySpace, uzay); if (poz) p.push(ekranda(new THREE.Matrix4().fromArray(poz.transform.matrix)));
+  }
+  if (!p.length) { jestOnce = null; return; }
+  if (p.length > 1) xrHareket = true;
+  else { xrIlk ??= p[0].clone(); if (Math.hypot((p[0].x - xrIlk.x) * innerWidth, (p[0].y - xrIlk.y) * innerHeight) / 2 > 9) xrHareket = true; }
+  if (xrHareket) jest(p.slice(0, 2)); else jestOnce = null;
+}
 async function xrBaslat(id) {
   let s;
   try { s = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay'], domOverlay: { root: ui } }); }
   catch (e) { return durum('AR oturumu açılamadı: ' + e.message, 7000); }
   oturum = s; sec(null); modAyarla('xr'); izole(id); arOlcegi(id); yerlesti = false; sahneKok.visible = false;
   s.addEventListener('end', () => { oturum = null; hitKaynak = null; setTimeout(haritayaDon, 0); });   // three.js kendi temizliğini önce bitirsin
+  // Dokunuş mu hareket mi: parmak kaydıysa ya da ikinci parmak değdiyse bilgi açılmaz
+  basili.clear(); xrHareket = false; jestOnce = null; dokunan = [];
+  s.addEventListener('selectstart', e => { if (!basili.size) { xrHareket = false; xrIlk = null; } else xrHareket = true; basili.add(e.inputSource); });
+  s.addEventListener('selectend', e => basili.delete(e.inputSource));
   s.addEventListener('select', e => {
+    if (yerlesti && xrHareket) return;
     if (!yerlesti) {
       if (!nisan.visible) return;
       sahneKok.position.setFromMatrixPosition(nisan.matrix);
       const k = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
       sahneKok.rotation.y = Math.atan2(k.x - sahneKok.position.x, k.z - sahneKok.position.z);
-      sahneKok.visible = true; yerlesti = true; nisan.visible = false; durum('Bilgi için bir yapıya dokunun', 4000); return;
+      sahneKok.visible = true; yerlesti = true; nisan.visible = false; xrHareket = true; durum('Döndürmek için sürükleyin, yaklaştırmak ve taşımak için iki parmağınızı kullanın. Bilgi için yapıya dokunun.', 8000); return;
     }
     const poz = e.frame.getPose(e.inputSource.targetRaySpace, renderer.xr.getReferenceSpace()); if (!poz) return;
     const m = new THREE.Matrix4().fromArray(poz.transform.matrix);
+    const n = ekranda(m), x = (n.x + 1) / 2 * innerWidth, y = (1 - n.y) / 2 * innerHeight;
+    if (s.domOverlayState) for (const [id, el] of etiketler) {   // etiketler XR'da dokunmayı geçirir, burada yakalanır
+      if (el.hidden) continue; const k = el.getBoundingClientRect();
+      if (x > k.left - 6 && x < k.right + 6 && y > k.top - 6 && y < k.bottom + 6) return sec(id);
+    }
     isin.ray.origin.setFromMatrixPosition(m); isin.ray.direction.set(0, 0, -1).transformDirection(m);
     sec(isabet());
   });
@@ -324,7 +377,7 @@ async function xrBaslat(id) {
   hitKaynak = await s.requestHitTestSource({ space: await s.requestReferenceSpace('viewer') });
   durum('Telefonu yavaşça masaya doğru gezdirin');
 }
-for (const el of [$('#bilgi'), $('footer'), $('#arac'), $('#renk'), $('#etiketler')]) el.addEventListener('beforexrselect', e => e.preventDefault());
+for (const el of [$('#bilgi'), $('footer'), $('#arac'), $('#renk')]) el.addEventListener('beforexrselect', e => e.preventDefault());
 
 // WebXR yoksa (iPhone vb.): kamera görüntüsü + hareket algılayıcısı
 let akis = null;
@@ -338,7 +391,7 @@ async function kameraBaslat(id) {
   const izin = await algiIzni(false);
   sec(null); modAyarla('kamera'); izole(id); arOlcegi(id); yon = null; yonDuzelt = 0; pusulaFark = null; onuneKoy();
   if (izin) addEventListener('deviceorientation', yonOku);
-  try { await kameraAc(); durum('Sürükleyerek döndürün, iki parmakla büyütün', 5000); }
+  try { await kameraAc(); durum('Döndürmek için sürükleyin, yaklaştırmak ve taşımak için iki parmağınızı kullanın', 7000); }
   catch { durum('Kamera açılamadı; model kamerasız gösteriliyor', 6000); }
 }
 function onuneKoy() {
@@ -467,7 +520,7 @@ renderer.setAnimationLoop((t, kare) => {
     const h = kare.getHitTestResults(hitKaynak)[0], p = h?.getPose(renderer.xr.getReferenceSpace());
     if (p) { if (!nisan.visible) durum('Yerleştirmek için ekrana dokunun'); nisan.matrix.fromArray(p.transform.matrix); }
     nisan.visible = !!p;
-  }
+  } else if (kare && yerlesti && oturum) xrParmak(kare);
   renderer.render(scene, camera);
   if (model) etiketle();
 });
