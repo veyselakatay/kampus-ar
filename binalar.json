@@ -1498,6 +1498,10 @@
      "https://idari.ahievran.edu.tr/tto/sayfa/Iletisim/tr/2143"
     ],
     [
+     "TTO müdürü",
+     "https://idari.ahievran.edu.tr/tto/sayfa/Mudur/tr/2115"
+    ],
+    [
      "TTO 2026 faaliyet değerlendirmesi (11.12.2026)",
      "https://idari.ahievran.edu.tr/tto/haber/KaeuTto2026YiliFaaliyetleriniDegerlendirdi/tr/4412"
     ],
@@ -1596,6 +1600,10 @@
     "adres": "Merkez (Bağbaşı) Yerleşke, Kırşehir"
    },
    "web": "https://idari.ahievran.edu.tr/tto",
+   "yonetici": [
+    "Öğr. Gör. Veysel AKATAY",
+    "Müdür"
+   ],
    "parca": [
     "maket_01b"
    ],
