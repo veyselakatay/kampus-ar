@@ -1483,8 +1483,8 @@
    "maket": 1,
    "sinif": "yasam",
    "ad": "AHILAB - Teknoloji Transfer Ofisi",
-   "tur": "Teknoloji transferi ve araştırma",
-   "ozet": "Teknoloji Transfer Ofisi, üniversitede üretilen bilgi ve teknolojinin topluma ve ekonomiye kazandırılması için çalışıyor. Araştırmacılara, öğrencilere ve sanayiye projeden patente, iş birliğinden şirketleşmeye kadar destek veriyor. Aynı yapıda AHİLAB ve Milli Teknoloji Atölyesi de var.",
+   "tur": "Teknoloji transferi",
+   "ozet": "Teknoloji Transfer Ofisi, üniversitede üretilen bilgi ve teknolojinin topluma ve ekonomiye kazandırılması için çalışıyor. Araştırmacılara, öğrencilere ve sanayiye projeden patente, iş birliğinden şirketleşmeye kadar destek veriyor.",
    "guven": "resmi",
    "not": "",
    "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
@@ -1574,6 +1574,7 @@
     "tur": "Merkezi Araştırma Laboratuvarı",
     "ozet": "Rektörlüğe bağlı merkez; araştırmacılara, kamu kurumlarına ve sanayiye ölçüm ve analiz hizmeti veriyor. Toprak analizi, sulama suyu analizi ve spektroskopik analiz olmak üzere üç ana bölümden oluşuyor. Üniversite dışından başvuru da kabul ediyor."
    },
+   "baslik": "Teknoloji Transfer Ofisi",
    "bilgi": [
     [
      "Patent, faydalı model ve tasarım başvurusu (2026)",

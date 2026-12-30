@@ -145,6 +145,10 @@ body[data-mod=xr] #arayuz #etiketler button{pointer-events:none}
 #giris-not{margin:14px 0 28px;font-size:15px;color:var(--gece-ikincil)}
 #giris-harita{background:none;color:var(--gece-metin);box-shadow:inset 0 0 0 1px var(--gece-cizgi)}
 #giris-harita:hover{background:var(--gece-2)}
+#giris-imza{margin:30px 0 0;text-align:center;font-size:14px;color:var(--gece-ikincil)}#giris-imza b{color:var(--gece-metin);font-weight:600}
+#cubuk{position:absolute;right:22px;bottom:calc(92px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;background:rgba(14,59,61,.42);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65);pointer-events:auto;touch-action:none;cursor:grab;z-index:1}
+#cubuk i{position:absolute;left:33px;top:33px;width:50px;height:50px;border-radius:50%;background:var(--kagit);box-shadow:var(--golge)}
+#konuma{position:absolute;left:16px;bottom:calc(92px + env(safe-area-inset-bottom));box-shadow:var(--golge);z-index:1}
 
 /* AR ve telefon */
 body:not([data-mod=harita]) :is(#rehber,#kuzey,#atif){display:none}

@@ -56,6 +56,10 @@
     <button data-is="saga" aria-label="Sağa döndür">↻</button>
     <button data-is="yerlestir">Yeniden yerleştir</button>
   </div>
+  <div id="yuru" hidden>
+    <div id="cubuk" role="application" aria-label="Yürüme kolu: yürümek için sürükleyin"><i></i></div>
+    <button id="konuma" hidden><svg><use href="#i-yer"/></svg>Konumuma dön</button>
+  </div>
   <section id="giris" aria-labelledby="giris-ad" hidden>
     <div>
       <div id="giris-logo"><img src="logo/ahievran.webp" alt="Kırşehir Ahi Evran Üniversitesi" class="uni"><img src="logo/tto.webp" alt="Teknoloji Transfer Ofisi" class="tto"></div>
@@ -64,6 +68,7 @@
       <button id="giris-ar" class="ana" disabled><svg><use href="#i-ar"/></svg><span>Yükleniyor</span></button>
       <p id="giris-not">Kamera izni istenirse “İzin ver”i seçin, sonra telefonu masaya doğru tutun.</p>
       <button id="giris-harita">AR olmadan haritada gez</button>
+      <p id="giris-imza"><span lang="en">Created by</span> <b>Öğr. Gör. Veysel AKATAY</b></p>
     </div>
   </section>
   <footer>
