@@ -73,6 +73,8 @@ async function yukle() {
       bina.haritada = bina.enlem != null;
     }
   }
+  for (const b of binalar) for (const p of b.parca || []) b.kutu.union(binalar.find(x => x.dugum === p).kutu);   // yapının ayrı işaretlenen kanadı
+  { const m = bul('mta'), g = m.kutu.getSize(new THREE.Vector3()); m.tepe.x += g.x * .2; m.tepe.z += g.z * .25; }   // etiketi TTO'nunkiyle çakışmasın
   for (const b of binalar) {
     const e = document.createElement('button');
     e.dataset.id = b.id; e.dataset.tur = b.sinif; e.classList.toggle('odak', b.id === ODAK);
@@ -80,7 +82,7 @@ async function yukle() {
   }
   $('#turler').innerHTML = TURLER.filter(([k]) => !k || binalar.some(b => b.sinif === k)).map(([k, ad]) => `<button data-t="${k}" aria-pressed="${!k}">${ad}</button>`).join('');
   $('#yapilar').innerHTML = binalar.map(b => `<li data-tur="${b.sinif}"><button data-id="${b.id}"><i class="nokta"></i><span>${esc(b.ad)}<small>${esc(b.tur)}${b.haritada ? '' : ', haritada değil'}</small></span></button></li>`).join('');
-  for (const b of binalar) b._ara = sade([b.ad, b.tur, b.ozet, ...(b.bolumler?.liste || [])].join(' '));
+  for (const b of binalar) b._ara = sade([b.ad, b.tur, b.ozet, ...(b.bolumler?.liste || []), b.alt?.tur, ...(b.alt?.bolumler?.liste || [])].join(' '));
   let kayitli; try { kayitli = localStorage.getItem('renk'); } catch { /* gizli sekme */ }
   renkSec(new URLSearchParams(location.search).get('renk') || kayitli, false); $('#renk').hidden = !ciftler.size;
   izole(null); bakis('odak', true); durum('');
@@ -133,7 +135,7 @@ function izole(id) {
   const b = id && bul(id);
   for (const [ad, o] of dugumler) {
     const bb = binalar.find(x => x.dugum === ad);
-    o.visible = b ? ad === b.dugum : bb ? bb.haritada : ad === 'zemin' || mod !== 'yerinde' || sanal;
+    o.visible = b ? ad === b.dugum || !!b.parca?.includes(ad) : bb ? bb.haritada : ad === 'zemin' || mod !== 'yerinde' || sanal;
   }
   if (b) { const c = b.kutu.getCenter(new THREE.Vector3()); dunya.position.set(-c.x, -b.kutu.min.y, -c.z); }
   else if (mod === 'xr' || mod === 'kamera') { const c = bul(ODAK).kutu.getCenter(new THREE.Vector3()); dunya.position.set(-c.x, ALT, -c.z); }   // yerleştirme, döndürme ve büyütme bu yapının çevresinde
@@ -169,7 +171,7 @@ controls.addEventListener('start', () => { ucus = null; });
 
 // ---------- seçim ve bilgi paneli ----------
 const GUVEN = {
-  kesin: 'Eşleştirme kesin.', yuksek: 'Eşleştirme güçlü.', yok: 'Konumu bulunamadı.',
+  kesin: 'Eşleştirme kesin.', bildirim: 'Yeri, verilen koordinata göre işaretlendi.', yuksek: 'Eşleştirme güçlü.', yok: 'Konumu bulunamadı.',
   resmi: 'Adı ve yeri üniversitenin sanal tur haritasında doğrulandı.', olasi: 'Ad büyük olasılıkla doğru, resmî kaynakta görülmedi.', adsiz: 'Bu binanın adı doğrulanmadı.'
 };
 function vurgula(id, ac) {
@@ -194,22 +196,26 @@ function sec(id, git = false) {
   const uyar = b.guven === 'yok' || b.guven === 'adsiz', ik = n => `<svg><use href="#i-${n}"/></svg>`;
   const dis = (u, ic) => `<a href="${esc(u)}" target="_blank" rel="noopener">${ic}</a>`, uzun = m => m.length > 11 ? ' class="uzun"' : '';
   const kul = (bas, l) => l?.length ? `<details><summary>${bas}</summary><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
-  const il = b.iletisim || {};
-  const satir = [b.yonetici && [ 'kisi', `${esc(b.yonetici[0])}<small>${esc(b.yonetici[1])}</small>`], il.telefon && ['tel', `<a href="tel:+9${il.telefon.replace(/\D/g, '')}">${esc(il.telefon)}</a>`],
+  const kunye = b => { const il = b.iletisim || {}, satir = [b.yonetici && [ 'kisi', `${esc(b.yonetici[0])}<small>${esc(b.yonetici[1])}</small>`], il.telefon && ['tel', `<a href="tel:+9${il.telefon.replace(/\D/g, '')}">${esc(il.telefon)}</a>`],
     il.eposta && ['posta', `<a href="mailto:${esc(il.eposta)}">${esc(il.eposta)}</a>`], il.adres && ['yer', esc(il.adres)]].filter(Boolean);
+    return satir.length ? `<ul class="iletisim">${satir.map(([i, m]) => `<li>${ik(i)}<span>${m}</span></li>`).join('')}</ul>` : ''; };
+  const sayilar = b => b.bilgi?.length ? `<dl class="sayilar">${b.bilgi.map(([a, c]) => `<div><dt>${esc(a)}</dt><dd${uzun(c)}>${esc(c)}</dd></div>`).join('')}</dl>` : '';
+  const bolum = b => b.bolumler ? `<h3>${esc(b.bolumler.baslik)}</h3><ul class="bolum">${b.bolumler.liste.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const alt = a => a ? `<section class="alt"><h2>${esc(a.ad)}</h2><p class="tur">${esc(a.tur)}</p><p>${esc(a.ozet)}</p>${sayilar(a)}${bolum(a)}${kunye(a)}${a.web ? `<div class="islem">${dis(a.web, ik('web') + esc(a.ad) + ' web sitesi')}</div>` : ''}${kul('Bunları biliyor muydunuz?', a.notlar)}</section>` : '';
   p.dataset.tur = b.sinif;
   p.innerHTML = `<div class="bas"><button class="tut" aria-label="Pencereyi küçült ya da aç"></button><h2>${esc(b.ad)}</h2><p class="tur">${esc(b.tur)}${b.kurulus ? `, kuruluş ${esc(b.kurulus)}` : ''}</p><button class="kapat" aria-label="Kapat">${ik('kapat')}</button></div><div class="ic">
    ${uyar ? `<p class="uyari">${esc(b.not || GUVEN[b.guven])}</p>` : ''}<p>${esc(b.ozet)}</p>
-   ${b.bilgi.length ? `<dl class="sayilar">${b.bilgi.map(([a, c]) => `<div><dt>${esc(a)}</dt><dd${uzun(c)}>${esc(c)}</dd></div>`).join('')}</dl>` : ''}
+   ${sayilar(b)}
    <div class="islem">${mod === 'harita' ? `<button class="ana" data-is="tek-ar">${ik('ar')}Bu yapıyı AR'da aç</button>` : ''}
    ${b.web ? dis(b.web, ik('web') + 'Web sitesi') : ''}${b.haritada ? dis(`https://www.google.com/maps/dir/?api=1&destination=${b.enlem},${b.boylam}&travelmode=walking`, ik('yol') + 'Yol tarifi') : ''}</div>
-   ${b.bolumler ? `<h3>${esc(b.bolumler.baslik)}</h3><ul class="bolum">${b.bolumler.liste.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-   ${satir.length ? `<ul class="iletisim">${satir.map(([i, m]) => `<li>${ik(i)}<span>${m}</span></li>`).join('')}</ul>` : ''}
+   ${bolum(b)}${kunye(b)}${alt(b.alt)}
+   ${b.ilgili ? `<h3>Aynı yapıda</h3><div class="islem">${b.ilgili.map(i => `<button data-git="${i}">${esc(bul(i).ad)}</button>`).join('')}</div>` : ''}
    ${kul('Lisansüstü programlar', b.lisansustu)}${kul('Bunları biliyor muydunuz?', b.notlar)}
    <details><summary>Model ve kaynaklar</summary><p>${esc(b.model)}${b.kot ? ` Zemin kotu yaklaşık ${esc(b.kot)} m.` : ''}</p><p>${GUVEN[b.guven]} ${esc(uyar ? '' : b.not || '')}</p>
    <ul>${b.kaynak.map(([a, u]) => `<li>${u ? dis(u, esc(a)) : esc(a)}</li>`).join('')}</ul></details></div>`;
   p.hidden = false; panelKur();
   p.querySelector('.kapat').onclick = () => sec(null);
+  for (const d of p.querySelectorAll('[data-git]')) d.onclick = () => sec(d.dataset.git, true);
   p.querySelector('[data-is=tek-ar]')?.addEventListener('click', () => arBaslat(id));
 }
 // Bilgi penceresi: tutamaktan (ya da içerik en üstteyken) aşağı çekilince küçülür, yukarı çekilince büyür
@@ -527,7 +533,7 @@ function etiketle() {
     if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (mod === 'harita' && W > 860 ? 340 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
     sira.push({ b, e, uz, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
   }
-  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
+  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
   sira.sort((a, b) => puan(a) - puan(b));
   for (const s of sira) {
     const ic = `<i class="nokta"></i><b>${esc(s.b.kisa || s.b.ad)}</b>` + (mod === 'yerinde' ? `<small>${Math.round(s.uz / 5) * 5} m</small>` : '');

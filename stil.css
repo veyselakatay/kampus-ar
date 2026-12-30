@@ -107,6 +107,10 @@ body[data-mod=xr] #arayuz #etiketler button{pointer-events:none}
 #bilgi .sayilar dd{margin:0;font-size:22px;line-height:1.2;font-weight:680;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
 #bilgi .sayilar dd.uzun{font-size:16px;letter-spacing:0}
 #bilgi .sayilar dt{color:var(--ikincil);font-size:13.500px;line-height:1.3}
+#bilgi .alt{border-top:4px solid var(--cizgi);margin:4px -22px 18px;padding:18px 22px 0}
+#bilgi .alt h2{margin:0}
+#bilgi .alt>p{margin:0 0 16px}#bilgi .alt>.tur{margin:2px 0 10px}
+#bilgi .islem button{padding:8px 14px}
 #bilgi h3{font-size:16px;margin:0 0 8px;font-weight:680}
 #bilgi .bolum{list-style:none;margin:0 0 18px;padding:0;columns:1}
 #bilgi .bolum li{padding:6px 0;border-bottom:1px solid var(--cizgi);line-height:1.35;break-inside:avoid}

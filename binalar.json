@@ -1276,7 +1276,7 @@
    ],
    "enlem": 39.142418,
    "boylam": 34.125136,
-   "kot": "1.049"
+   "kot": "1.048"
   },
   {
    "id": "yemekhane",
@@ -1483,48 +1483,24 @@
    "maket": 1,
    "sinif": "yasam",
    "ad": "AHILAB - Teknoloji Transfer Ofisi",
-   "tur": "Araştırma",
-   "ozet": "Merkezi Araştırma Laboratuvarı ve Teknoloji Transfer Ofisi. Rektörlüğe bağlı merkez; araştırmacılara, kamu kurumlarına ve sanayiye ölçüm ve analiz hizmeti veriyor. Toprak analizi, sulama suyu analizi ve spektroskopik analiz olmak üzere üç ana bölümden oluşuyor. Üniversite dışından başvuru da kabul ediyor.",
-   "bilgi": [
-    [
-     "Laboratuvar (envanter)",
-     "16"
-    ],
-    [
-     "Yapılan analiz (2023)",
-     "217"
-    ],
-    [
-     "Kapalı alan (2023)",
-     "2.907 m²"
-    ]
-   ],
-   "bolumler": {
-    "baslik": "Laboratuvarlar (3)",
-    "liste": [
-     "Toprak Analiz Laboratuvarı",
-     "Sulama Suyu Analiz Laboratuvarı",
-     "Spektroskopik Analiz ve Ölçüm Laboratuvarı"
-    ]
-   },
-   "notlar": [
-    "Cihazları arasında GC-MS, HPLC, AAS, FT-IR, elementel analiz ve sıvı azot üretim sistemi ile arkeolojik belgeleme için lazer tarayıcı var.",
-    "Toprak ve sulama suyu analizinde Tarım ve Orman Bakanlığınca yetkili (2023 raporu)."
-   ],
-   "yonetici": [
-    "Doç. Dr. Nurullah ACİR",
-    "Müdür"
-   ],
-   "iletisim": {
-    "telefon": "0386 280 48 70",
-    "eposta": "ahilab@ahievran.edu.tr",
-    "adres": "Merkez (Bağbaşı) Yerleşke, Kırşehir"
-   },
-   "web": "https://arasuygmer.ahievran.edu.tr/ahilab",
+   "tur": "Teknoloji transferi ve araştırma",
+   "ozet": "Teknoloji Transfer Ofisi, üniversitede üretilen bilgi ve teknolojinin topluma ve ekonomiye kazandırılması için çalışıyor. Araştırmacılara, öğrencilere ve sanayiye projeden patente, iş birliğinden şirketleşmeye kadar destek veriyor. Aynı yapıda AHİLAB ve Milli Teknoloji Atölyesi de var.",
    "guven": "resmi",
    "not": "",
    "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
    "kaynak": [
+    [
+     "TTO genel bilgiler ve modüller",
+     "https://idari.ahievran.edu.tr/tto/sayfa/GenelBilgiler/tr/2113"
+    ],
+    [
+     "TTO iletişim",
+     "https://idari.ahievran.edu.tr/tto/sayfa/Iletisim/tr/2143"
+    ],
+    [
+     "TTO 2026 faaliyet değerlendirmesi (11.12.2026)",
+     "https://idari.ahievran.edu.tr/tto/haber/KaeuTto2026YiliFaaliyetleriniDegerlendirdi/tr/4412"
+    ],
     [
      "Sanal tur haritası (resmî bina adları)",
      "https://sanaltur.ahievran.edu.tr"
@@ -1552,7 +1528,129 @@
    ],
    "enlem": 39.143816,
    "boylam": 34.124013,
-   "kot": "1.056"
+   "kot": "1.056",
+   "alt": {
+    "bilgi": [
+     [
+      "Laboratuvar (envanter)",
+      "16"
+     ],
+     [
+      "Yapılan analiz (2023)",
+      "217"
+     ],
+     [
+      "Kapalı alan (2023)",
+      "2.907 m²"
+     ]
+    ],
+    "bolumler": {
+     "baslik": "Laboratuvarlar (3)",
+     "liste": [
+      "Toprak Analiz Laboratuvarı",
+      "Sulama Suyu Analiz Laboratuvarı",
+      "Spektroskopik Analiz ve Ölçüm Laboratuvarı"
+     ]
+    },
+    "notlar": [
+     "Cihazları arasında GC-MS, HPLC, AAS, FT-IR, elementel analiz ve sıvı azot üretim sistemi ile arkeolojik belgeleme için lazer tarayıcı var.",
+     "Toprak ve sulama suyu analizinde Tarım ve Orman Bakanlığınca yetkili (2023 raporu)."
+    ],
+    "yonetici": [
+     "Doç. Dr. Nurullah ACİR",
+     "Müdür"
+    ],
+    "iletisim": {
+     "telefon": "0386 280 48 70",
+     "eposta": "ahilab@ahievran.edu.tr",
+     "adres": "Merkez (Bağbaşı) Yerleşke, Kırşehir"
+    },
+    "web": "https://arasuygmer.ahievran.edu.tr/ahilab",
+    "ad": "AHİLAB",
+    "tur": "Merkezi Araştırma Laboratuvarı",
+    "ozet": "Rektörlüğe bağlı merkez; araştırmacılara, kamu kurumlarına ve sanayiye ölçüm ve analiz hizmeti veriyor. Toprak analizi, sulama suyu analizi ve spektroskopik analiz olmak üzere üç ana bölümden oluşuyor. Üniversite dışından başvuru da kabul ediyor."
+   },
+   "bilgi": [
+    [
+     "Patent, faydalı model ve tasarım başvurusu (2026)",
+     "25"
+    ],
+    [
+     "Hizmet modülü",
+     "5"
+    ]
+   ],
+   "bolumler": {
+    "baslik": "Hizmetler (5)",
+    "liste": [
+     "Farkındalık, tanıtım ve eğitim",
+     "Proje destekleri",
+     "Üniversite-sanayi iş birliği",
+     "Fikrî ve sınai haklar",
+     "Şirketleşme ve girişimcilik"
+    ]
+   },
+   "iletisim": {
+    "telefon": "0386 280 52 81",
+    "eposta": "tto@ahievran.edu.tr",
+    "adres": "Merkez (Bağbaşı) Yerleşke, Kırşehir"
+   },
+   "web": "https://idari.ahievran.edu.tr/tto",
+   "parca": [
+    "maket_01b"
+   ],
+   "ilgili": [
+    "mta"
+   ]
+  },
+  {
+   "id": "mta",
+   "dugum": "maket_01b",
+   "maket": 1,
+   "sinif": "yasam",
+   "ad": "Milli Teknoloji Atölyesi",
+   "tur": "Öğrenci atölyesi",
+   "ozet": "Öğrencilerin fikirlerini tasarlayıp ürettiği ve denediği atölye. TÜBİTAK'ın Milli Teknoloji Atölyeleri programıyla kuruldu; randevuyla kullanılıyor. Teknoloji yarışmalarına hazırlanan ekiplere de destek veriyor.",
+   "bilgi": [
+    [
+     "Destekleyen",
+     "TÜBİTAK"
+    ],
+    [
+     "Kullanım",
+     "Randevuyla"
+    ]
+   ],
+   "web": "https://ahievran.edu.tr/arsiv-ogrenci-duyurulari/9686-milli-teknoloji-atolyesi-kirsehir-ahi-evran-universitesindee",
+   "guven": "bildirim",
+   "not": "",
+   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "kaynak": [
+    [
+     "Atölyenin öğrenci duyurusu (05.03.2026)",
+     "https://ahievran.edu.tr/arsiv-ogrenci-duyurulari/9686-milli-teknoloji-atolyesi-kirsehir-ahi-evran-universitesindee"
+    ],
+    [
+     "Kuruluş haberi (17.10.2025)",
+     "https://ahievran.edu.tr/arsiv-haberler/9375-universitemizden-milli-teknoloji-atagi-universitemizde-milli-teknoloji-atolyesi-kuruluyor"
+    ]
+   ],
+   "enlem": 39.143513,
+   "boylam": 34.12374,
+   "kot": "1.056",
+   "ilgili": [
+    "merlab"
+   ],
+   "bolumler": {
+    "baslik": "Olanaklar",
+    "liste": [
+     "Prototipleme ekipmanları",
+     "Elektronik geliştirme alanı",
+     "Mekanik geliştirme alanı",
+     "Sarf malzeme desteği",
+     "Eğitim ve mentorluk"
+    ]
+   }
   },
   {
    "id": "arac-isletme",
