@@ -153,7 +153,7 @@ function izole(id) {
 }
 
 // ---------- kamera hareketi (harita) ----------
-let ucus = null;
+let ucus = null, bazUzak = 1e9;   // bazUzak: genel görünümün uzaklığı; bundan yaklaşınca isimler açılır
 const genis = () => (innerWidth - (innerWidth > 860 ? 348 : 0)) / innerHeight;
 function bakis(id, hemen = false) {
   let hedef, konum;
@@ -166,12 +166,13 @@ function bakis(id, hemen = false) {
     const dar = innerWidth <= 860;
     hedef = new THREE.Vector3(c.x, c.y, c.z);
     const y = new THREE.Vector3(...(b.bakis || [.55, .75, .95])).normalize();
-    konum = hedef.clone().addScaledVector(y, Math.max(r, 60) * (dar ? 2.7 : 2.1));
+    konum = hedef.clone().addScaledVector(y, Math.max(r, b.enaz || 60) * (dar ? 2.7 : 2.1));
     if (dar) { const k = r * .55 * .563 / y.y, d = new THREE.Vector3(y.x, 0, y.z).setLength(k); hedef.add(d); konum.add(d); }   // yapı, alttaki panelin üstünde kalsın
   } else {
     hedef = new THREE.Vector3(60, 10, 40);
     konum = (camera.aspect < .8 ? new THREE.Vector3(60, 1180, 900).multiplyScalar(.86 / camera.aspect) : new THREE.Vector3(330, 800, 1120).multiplyScalar(Math.max(1, 1.2 / genis()))).add(hedef);
   }
+  if (id === 'odak' || !id) bazUzak = konum.distanceTo(hedef);
   if (hemen || sakin) { camera.position.copy(konum); controls.target.copy(hedef); controls.update(); ucus = null; }
   else ucus = { t: 0, k0: camera.position.clone(), h0: controls.target.clone(), k1: konum, h1: hedef };
 }
@@ -337,13 +338,13 @@ const birak = e => {
 addEventListener('pointerup', birak); addEventListener('pointercancel', birak);
 
 // ---------- AR ortak ----------
-let olcek = 1 / 1500, yerlesti = false, oturum = null, hitKaynak = null;
+let arBaz = 0, olcek = 1 / 1500, yerlesti = false, oturum = null, hitKaynak = null;
 const nisan = new THREE.Mesh(new THREE.RingGeometry(.07, .085, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x0b8a8c }));
 nisan.visible = false; nisan.matrixAutoUpdate = false; scene.add(nisan);
 function olcekle(k) { olcek = THREE.MathUtils.clamp(olcek * k, 1 / 6000, 1 / 40); sahneKok.scale.setScalar(olcek); }
 function arOlcegi(id) {
-  const g = id ? bul(id).kutu.getSize(new THREE.Vector3()) : { x: 1280, z: 1416 };
-  olcek = 1; olcekle((id ? .45 : mod === 'kamera' ? .7 : .9) / Math.max(g.x, g.z));
+  const g = id ? bul(id).kutu.getSize(new THREE.Vector3()) : { x: 1360, z: 1416 };
+  olcek = 1; olcekle((id ? .45 : mod === 'kamera' ? .7 : .9) / Math.max(g.x, g.z)); arBaz = 0;
 }
 function modAyarla(m) {
   mod = m; document.body.dataset.mod = m;
@@ -488,16 +489,17 @@ function yonUygula() { if (yon) camera.quaternion.copy(yon).premultiply(qY.setFr
 
 // ---------- kampüste: GPS + pusula ----------
 // Yükseklikler Kampüsteyim ilk açılırken 1 metrelik tablolara dökülür; yürürken üç boyutlu ağ taranmaz
-const TX = -650, TZ = -610, TW = 1284, TH = 1420, tablolar = {};
+const TX = -650, TZ = -610, TW = 1364, TH = 1420, tablolar = {};
 let tZemin = null, tYapi = null;
 function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en üst yüzeyi
   const T = new Float32Array(TW * TH).fill(-Infinity), ters = dunya.matrixWorld.clone().invert(), M = new THREE.Matrix4(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
-  for (const ad of adlar) dugumler.get(ad)?.traverse(o => {
+  for (const ad of adlar) { const gecit = binalar.some(b => b.gecit && b.dugum === ad); dugumler.get(ad)?.traverse(o => {
     if (!o.isMesh) return;
     const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count; M.multiplyMatrices(ters, o.matrixWorld);
     for (let t = 0; t < n; t += 3) {
       [a, b, c].forEach((v, k) => v.fromBufferAttribute(P, I ? I.getX(t + k) : t + k).applyMatrix4(M));
       const d = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z); if (Math.abs(d) < 1e-6) continue;   // düşey yüz
+      if (gecit && Math.min(a.y, b.y, c.y) > zeminY((a.x + b.x + c.x) / 3, (a.z + b.z + c.z) / 3) + 2.2) continue;   // giriş kapısının kirişi: altından geçilir
       const i0 = Math.max(0, Math.ceil(Math.min(a.x, b.x, c.x) - TX)), i1 = Math.min(TW - 1, Math.floor(Math.max(a.x, b.x, c.x) - TX));
       const j0 = Math.max(0, Math.ceil(Math.min(a.z, b.z, c.z) - TZ)), j1 = Math.min(TH - 1, Math.floor(Math.max(a.z, b.z, c.z) - TZ));
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
@@ -506,7 +508,7 @@ function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en
         const y = u * a.y + w * b.y + (1 - u - w) * c.y; if (y > T[j * TW + i]) T[j * TW + i] = y;
       }
     }
-  });
+  }); }
   return T;
 }
 function tablolariKur() {
@@ -514,14 +516,14 @@ function tablolariKur() {
   tZemin ??= tabloYap(['zemin']); tYapi = tablolar[renk] ??= tabloYap(binalar.filter(b => b.haritada).map(b => b.dugum));
 }
 function zeminY(x, z) {   // arazi yüzeyinin o noktadaki yüksekliği (blok dışında en yakın kenar)
-  x = THREE.MathUtils.clamp(x, -644, 628) - TX; z = THREE.MathUtils.clamp(z, -604, 804) - TZ;
+  x = THREE.MathUtils.clamp(x, -644, 708) - TX; z = THREE.MathUtils.clamp(z, -604, 804) - TZ;
   const i = Math.floor(x), j = Math.floor(z), u = x - i, w = z - j, k = j * TW + i;
   return (tZemin[k] * (1 - u) + tZemin[k + 1] * u) * (1 - w) + (tZemin[k + TW] * (1 - u) + tZemin[k + TW + 1] * u) * w;
 }
 const yapiUstu = (x, z) => tYapi[(Math.round(z) - TZ) * TW + Math.round(x) - TX] ?? -Infinity;   // yapı yoksa -Infinity
 const yapiVar = (x, z) => yapiUstu(x, z) > zeminY(x, z) + 1.2;   // adımla çıkılamayacak bir yapı var mı (saha ve pist sayılmaz)
 const CEVRE = [[0, 0], ...[1, 2].flatMap(r => [...Array(16).keys()].map(i => [Math.cos(i * Math.PI / 8) * r, Math.sin(i * Math.PI / 8) * r]))];
-const sinirda = (x, z) => x > -644 && x < 628 && z > -604 && z < 804;
+const sinirda = (x, z) => x > -644 && x < 708 && z > -604 && z < 804;
 const bosYer = (x, z) => sinirda(x, z) && !CEVRE.some(([a, b]) => yapiVar(x + a, z + b));   // duvara 2 m'den fazla yaklaşılmaz
 const gozY = (x, z) => { const y = yapiUstu(x, z), t = zeminY(x, z); return (y > t && y < t + 1.2 ? y : t) + 1.7; };
 // Elle yürüme: yalnız yerde ilerlenir, göz yerden 1,7 m yüksekte kalır; duvara gelince duvar boyunca kayılır
@@ -598,41 +600,54 @@ $('#b-yerinde').onclick = async () => {
 let markaKutu = [0, 0, 0, 0];
 const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2 };
 const v = new THREE.Vector3(), kd = new THREE.Vector3();
-// Uzakta logo (logosu olmayan yapıda küçük nokta), yaklaşınca isim. Ölçü: yapının bir metresi ekranda kaç piksel.
-const YAKIN = 2.5;
+// Genel görünümde logo (logosu olmayan yapıda küçük nokta), ilk yakınlaştırmadan sonra isim. İsim sığmıyorsa logo kalır.
+const YAKIN = 2.5;   // Kampüsteyim'de isim eşiği: yapının bir metresi ekranda kaç piksel
+let zoomlu = false;
+function zoomBak(pay) {
+  if (mod === 'harita') { if (!ucus) zoomlu = camera.position.distanceTo(controls.target) < bazUzak * (zoomlu ? .985 : .965); }
+  else if (mod !== 'yerinde' && sahneKok.visible) {
+    const y = pay / dunya.localToWorld(bul(ODAK).kutu.getCenter(v)).distanceTo(kd); arBaz ||= y; zoomlu = y > arBaz * (zoomlu ? 1.08 : 1.15);
+  }
+}
 function etiketle() {
   const W = innerWidth, H = innerHeight, sira = [], sol = mod === 'harita' && W > 860 ? 348 : 0, dolu = W > 860 || mod !== 'harita' ? [markaKutu] : [markaKutu, [0, H - 164, 232, H], [0, H - 110, W, H]];
   if (sahneKok.visible) camera.getWorldPosition(kd);
-  const pay = H / 2 * camera.projectionMatrix.elements[5] * sahneKok.scale.x;
+  const pay = H / 2 * camera.projectionMatrix.elements[5] * sahneKok.scale.x; zoomBak(pay);
   for (const b of binalar) {
     const o = dugumler.get(b.dugum), e = etiketler.get(b.id);
     if (!o || !sahneKok.visible || b.guven === 'adsiz' && b.id !== secili || (tek ? tek !== b.id : !b.haritada)) { e.hidden = true; continue; }
     v.copy(b.tepe); if (mod === 'yerinde') v.y += 6; dunya.localToWorld(v);
     const uz = v.distanceTo(kd); v.project(camera);
     if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (mod === 'harita' && W > 860 ? 340 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
-    const ppm = pay / uz; b.isimli = tek === b.id || b.id === secili || ppm > YAKIN * (b.isimli ? .92 : 1);   // eşikte gidip gelmesin
+    const ppm = pay / uz; b.isimli = tek === b.id || b.id === secili || (mod === 'yerinde' ? ppm > YAKIN * (b.isimli ? .92 : 1) : zoomlu);   // eşikte gidip gelmesin
     sira.push({ b, e, uz, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
   }
-  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : s.b.logo ? -1e6 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
+  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : s.b.logo && s.b.logo !== 'ahievran' ? -1e6 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
   sira.sort((a, b) => puan(a) - puan(b));
   for (const s of sira) {
-    const { b, e } = s, ad = esc(b.kisa || b.ad), bicim = b.isimli ? 'isim' : b.logo ? 'logo' : 'uzak', im = b.logo && `<img src="${logoYolu(b)}" alt="">`;
-    const ic = b.isimli ? (im || '<i class="nokta"></i>') + `<b>${ad}</b>` + (mod === 'yerinde' ? `<small>${Math.round(s.uz / 5) * 5} m</small>` : '') : im || '<i class="nokta"></i>';
-    if (e._ic !== ic) {
-      e.innerHTML = ic; e._ic = ic; e._g = 0; e.classList.toggle('logo', bicim === 'logo'); e.classList.toggle('uzak', bicim === 'uzak');
-      if (b.isimli) e.removeAttribute('aria-label'); else e.setAttribute('aria-label', b.kisa || b.ad);
+    const { b, e } = s, ad = esc(b.kisa || b.ad), im = b.logo ? `<img src="${logoYolu(b)}" alt="">` : '<i class="nokta"></i>', kucuk = b.logo ? 'logo' : 'uzak';
+    let sigdi = false;
+    for (const bicim of b.isimli ? ['isim', kucuk] : [kucuk]) {
+      const ic = bicim === 'isim' ? im + `<b>${ad}</b>` + (mod === 'yerinde' ? `<small>${Math.round(s.uz / 5) * 5} m</small>` : '') : im, olcu = e._olcu ??= new Map();
+      const giy = () => {
+        if (e._ic === ic) return;
+        e.innerHTML = ic; e._ic = ic; e.classList.toggle('logo', bicim === 'logo'); e.classList.toggle('uzak', bicim === 'uzak');
+        if (bicim === 'isim') e.removeAttribute('aria-label'); else e.setAttribute('aria-label', b.kisa || b.ad);
+      };
+      if (!olcu.has(ic)) { giy(); e.hidden = false; olcu.set(ic, [e.offsetWidth, e.offsetHeight]); }
+      const [g, h] = olcu.get(ic), x = THREE.MathUtils.clamp(s.x - g / 2, sol + 4, W - g - 4), y = s.y - h - 9;
+      if (dolu.some(d => x < d[2] + 4 && x + g + 4 > d[0] && y < d[3] + 4 && y + h + 4 > d[1])) continue;
+      giy(); e.hidden = false; sigdi = true;
+      dolu.push([x, y, x + g, y + h]); e.style.transform = `translate(${x | 0}px,${y | 0}px)`; e.style.setProperty('--uc', THREE.MathUtils.clamp(s.x - x, 6, g - 6) + 'px'); break;
     }
-    e.hidden = false;
-    if (!e._g) { e._g = e.offsetWidth; e._y = e.offsetHeight; }
-    const g = e._g, h = e._y, x = THREE.MathUtils.clamp(s.x - g / 2, sol + 4, W - g - 4), y = s.y - h - 9;
-    if (dolu.some(d => x < d[2] + 4 && x + g + 4 > d[0] && y < d[3] + 4 && y + h + 4 > d[1])) { e.hidden = true; continue; }
-    dolu.push([x, y, x + g, y + h]); e.style.transform = `translate(${x | 0}px,${y | 0}px)`; e.style.setProperty('--uc', THREE.MathUtils.clamp(s.x - x, 6, g - 6) + 'px');
+    if (!sigdi) e.hidden = true;
   }
 }
 
 // ---------- döngü ----------
 let kayma = -174;   // sahne merkezi, rehber ile bilgi paneli arasındaki boşluğa kayar
 function boyut() {
+  for (const e of etiketler.values()) e._olcu = null;
   const k = $('#marka').getBoundingClientRect(); markaKutu = [k.left, k.top, k.right, k.bottom];
   if (renderer.xr.isPresenting) return; camera.aspect = innerWidth / innerHeight;
   // geniş ekranda soldaki rehberin kapladığı kadar sahne sağa kayar

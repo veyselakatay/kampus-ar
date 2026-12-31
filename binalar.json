@@ -89,7 +89,8 @@
    ],
    "enlem": 39.140617,
    "boylam": 34.120167,
-   "kot": "1.083"
+   "kot": "1.083",
+   "logo": "ahievran"
   },
   {
    "id": "egitim",
@@ -524,7 +525,8 @@
    ],
    "enlem": 39.140113,
    "boylam": 34.124927,
-   "kot": "1.059"
+   "kot": "1.059",
+   "logo": "ahievran"
   },
   {
    "id": "muhendislik",
@@ -1189,7 +1191,8 @@
    ],
    "enlem": 39.144323,
    "boylam": 34.125357,
-   "kot": "1.049"
+   "kot": "1.049",
+   "logo": "ahievran"
   },
   {
    "id": "ftr",
@@ -1250,7 +1253,8 @@
    ],
    "enlem": 39.138449,
    "boylam": 34.122487,
-   "kot": "1.080"
+   "kot": "1.080",
+   "logo": "ahievran"
   },
   {
    "id": "yeni-hastane",
@@ -1351,7 +1355,8 @@
    ],
    "enlem": 39.142418,
    "boylam": 34.125136,
-   "kot": "1.048"
+   "kot": "1.048",
+   "logo": "ahievran"
   },
   {
    "id": "yemekhane",
@@ -1425,7 +1430,8 @@
    ],
    "enlem": 39.140284,
    "boylam": 34.123074,
-   "kot": "1.065"
+   "kot": "1.065",
+   "logo": "ahievran"
   },
   {
    "id": "kongre",
@@ -1487,7 +1493,8 @@
    ],
    "enlem": 39.13967,
    "boylam": 34.120812,
-   "kot": "1.080"
+   "kot": "1.080",
+   "logo": "ahievran"
   },
   {
    "id": "cami",
@@ -1553,7 +1560,8 @@
    "kot": "1.053",
    "ilgili": [
     "diyanet-genclik"
-   ]
+   ],
+   "logo": "ahievran"
   },
   {
    "id": "diyanet-genclik",
@@ -1883,7 +1891,8 @@
     "teknopark"
    ],
    "ozet": "Kırşehir Valiliği, üniversite ve Polat Enerji ortaklığıyla yapılan bilim merkezi. İçinde bir planetaryum da olacak. İnşaatı sürüyor.",
-   "model": "Kaba inşaat drone görüntüsünden çizildi. Kule vinç ve iş makineleri temsilîdir."
+   "model": "Kaba inşaat drone görüntüsünden çizildi. Kule vinç ve iş makineleri temsilîdir.",
+   "logo": "ahievran"
   },
   {
    "id": "arac-isletme",
@@ -1905,7 +1914,92 @@
    ],
    "enlem": 39.146344,
    "boylam": 34.123989,
-   "kot": "1.046"
+   "kot": "1.046",
+   "logo": "ahievran"
+  },
+  {
+   "id": "kapi-dogu",
+   "dugum": "kapi_guney",
+   "maket": 0,
+   "sinif": "yasam",
+   "ad": "Doğu Giriş Kapısı",
+   "tur": "Giriş kapısı",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enlem": 39.142296,
+   "boylam": 34.127069,
+   "kot": "1.045",
+   "not": "",
+   "parca": [
+    "kapi_guney_kulube"
+   ],
+   "bakis": [
+    0.62,
+    0.34,
+    0.79
+   ],
+   "enaz": 27,
+   "gecit": true,
+   "ozet": "Kampüsün doğu girişi. Ortadaki kulenin iki yanından araç geçer; taş yüzeyleri Selçuklu motifleri ve turkuaz çinilerle süslü.",
+   "model": "Üniversitenin fotoğrafından çizildi; yeri ve genişliği drone görüntüsünden ölçüldü.",
+   "logo": "ahievran"
+  },
+  {
+   "id": "kapi-kuzeydogu",
+   "dugum": "kapi_dogu",
+   "maket": 0,
+   "sinif": "yasam",
+   "ad": "Kuzeydoğu Giriş Kapısı",
+   "tur": "Giriş kapısı",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enlem": 39.146065,
+   "boylam": 34.129605,
+   "kot": "1.028",
+   "not": "",
+   "parca": [
+    "kapi_dogu_kulube"
+   ],
+   "bakis": [
+    0.45,
+    0.34,
+    -0.9
+   ],
+   "enaz": 27,
+   "gecit": true,
+   "ozet": "Üzerinde “Merkez Yerleşke” yazan kemerli kapı. İki büyük kemerden araçlar, yanlardaki küçük kemerlerden yayalar geçer.",
+   "model": "Fotoğraftan çizildi; yeri ve genişliği drone görüntüsünden ölçüldü.",
+   "logo": "ahievran"
+  },
+  {
+   "id": "kapi-kuzey",
+   "dugum": "kapi_kuzey",
+   "maket": 0,
+   "sinif": "yasam",
+   "ad": "Kuzey Giriş Kapısı",
+   "tur": "Giriş kapısı",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enlem": 39.145687,
+   "boylam": 34.119565,
+   "kot": "1.043",
+   "not": "",
+   "parca": [
+    "kapi_kuzey_kulube"
+   ],
+   "bakis": [
+    -0.1,
+    0.36,
+    -1
+   ],
+   "enaz": 27,
+   "gecit": true,
+   "ozet": "Kampüsün kuzey girişi, stadyumun batısında. Doğu kapısıyla aynı mimaride.",
+   "model": "Doğu kapısının fotoğrafından çizildi; bu girişteki yola sığacak ölçüdedir, boyutu temsilîdir.",
+   "logo": "ahievran"
   },
   {
    "id": "stadyum",
@@ -1981,7 +2075,8 @@
    "kot": "1.048",
    "parca": [
     "isiklar"
-   ]
+   ],
+   "logo": "ahievran"
   },
   {
    "id": "spor-salonu",
@@ -2003,7 +2098,8 @@
    ],
    "enlem": 39.145462,
    "boylam": 34.123873,
-   "kot": "1.053"
+   "kot": "1.053",
+   "logo": "ahievran"
   },
   {
    "id": "saliha-sultan",
@@ -2030,7 +2126,8 @@
    ],
    "enlem": 39.146182,
    "boylam": 34.128228,
-   "kot": "1.034"
+   "kot": "1.034",
+   "logo": "kyk"
   },
   {
    "id": "ahi-evran-yurdu",
@@ -2057,7 +2154,8 @@
    ],
    "enlem": 39.146812,
    "boylam": 34.119484,
-   "kot": "1.048"
+   "kot": "1.048",
+   "logo": "kyk"
   },
   {
    "id": "fatma-baci",
@@ -2074,7 +2172,8 @@
    "kaynak": [],
    "enlem": 39.146722,
    "boylam": 34.116935,
-   "kot": "1.059"
+   "kot": "1.059",
+   "logo": "kyk"
   },
   {
    "id": "ilim-yayma",
@@ -2108,7 +2207,8 @@
    "kaynak": [],
    "enlem": 39.145327,
    "boylam": 34.118453,
-   "kot": "1.048"
+   "kot": "1.048",
+   "logo": "gsb"
   },
   {
    "id": "tonoz-salon",
