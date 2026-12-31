@@ -165,8 +165,9 @@ function bakis(id, hemen = false) {
     const b = bul(id), c = b.kutu.getCenter(new THREE.Vector3()).add(dunya.position), r = b.kutu.getSize(new THREE.Vector3()).length();
     const dar = innerWidth <= 860;
     hedef = new THREE.Vector3(c.x, c.y, c.z);
-    konum = hedef.clone().add(new THREE.Vector3(...(b.bakis || [.55, .75, .95])).normalize().multiplyScalar(Math.max(r, 60) * (dar ? 2.7 : 2.1)));
-    if (dar) { const k = r * .55; hedef.z += k * .85; hedef.x += k * .5; konum.z += k * .85; konum.x += k * .5; }
+    const y = new THREE.Vector3(...(b.bakis || [.55, .75, .95])).normalize();
+    konum = hedef.clone().addScaledVector(y, Math.max(r, 60) * (dar ? 2.7 : 2.1));
+    if (dar) { const k = r * .55 * .563 / y.y, d = new THREE.Vector3(y.x, 0, y.z).setLength(k); hedef.add(d); konum.add(d); }   // yapı, alttaki panelin üstünde kalsın
   } else {
     hedef = new THREE.Vector3(60, 10, 40);
     konum = (camera.aspect < .8 ? new THREE.Vector3(60, 1180, 900).multiplyScalar(.86 / camera.aspect) : new THREE.Vector3(330, 800, 1120).multiplyScalar(Math.max(1, 1.2 / genis()))).add(hedef);
