@@ -42,6 +42,7 @@ function durum(metin, ms = 0) {
   if (metin && ms) durumZaman = setTimeout(() => { durumEl.hidden = true; }, ms);
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const logoYolu = b => `logo/nokta/${b.logo}.webp`;
 const bul = id => binalar.find(b => b.id === id);
 
 // ---------- yükleme ----------
@@ -73,6 +74,9 @@ async function yukle() {
       bina.haritada = bina.enlem != null;
     }
   }
+  for (const b of binalar) if (b.nokta) {   // kendi yapısı olmayan yer (caminin altındaki merkez): yapıyı paylaşır, işareti verilen noktada durur
+    const [x, y, k] = b.nokta; b.kutu = binalar.find(a => a.dugum === b.dugum).kutu; b.tepe = new THREE.Vector3(x, b.kutu.min.y + y, -k); b.haritada = true;
+  }
   for (const b of binalar) for (const p of b.parca || []) {   // yapının ayrı işaretlenen kanadı ya da direkleri
     const k = binalar.find(x => x.dugum === p); if (k) b.kutu.union(k.kutu); else dugumler.get(p)?.traverse(m => { if (m.isMesh) m.userData.id = b.id; });
   }
@@ -82,6 +86,7 @@ async function yukle() {
     e.dataset.id = b.id; e.dataset.tur = b.sinif; e.classList.toggle('odak', b.id === ODAK);
     e.hidden = true; e.onclick = () => { if (!(mod === 'kamera' && kaydi)) sec(b.id); }; $('#etiketler').append(e); etiketler.set(b.id, e);
   }
+  await Promise.all(binalar.filter(b => b.logo).map(b => { const g = new Image(); g.src = logoYolu(b); return g.decode().catch(() => { b.logo = null; }); }));   // boyları ölçülmeden hazır olsun
   $('#turler').innerHTML = TURLER.filter(([k]) => !k || binalar.some(b => b.sinif === k)).map(([k, ad]) => `<button data-t="${k}" aria-pressed="${!k}">${ad}</button>`).join('');
   $('#yapilar').innerHTML = binalar.map(b => `<li data-tur="${b.sinif}"><button data-id="${b.id}"><i class="nokta"></i><span>${esc(b.ad)}<small>${esc(b.tur)}${b.haritada ? '' : ', haritada değil'}</small></span></button></li>`).join('');
   for (const b of binalar) b._ara = sade([b.ad, b.tur, b.ozet, ...(b.bolumler?.liste || []), b.alt?.tur, ...(b.alt?.bolumler?.liste || [])].join(' '));
@@ -160,11 +165,11 @@ function bakis(id, hemen = false) {
     const b = bul(id), c = b.kutu.getCenter(new THREE.Vector3()).add(dunya.position), r = b.kutu.getSize(new THREE.Vector3()).length();
     const dar = innerWidth <= 860;
     hedef = new THREE.Vector3(c.x, c.y, c.z);
-    konum = hedef.clone().add(new THREE.Vector3(.55, .75, .95).normalize().multiplyScalar(Math.max(r, 60) * (dar ? 2.7 : 2.1)));
+    konum = hedef.clone().add(new THREE.Vector3(...(b.bakis || [.55, .75, .95])).normalize().multiplyScalar(Math.max(r, 60) * (dar ? 2.7 : 2.1)));
     if (dar) { const k = r * .55; hedef.z += k * .85; hedef.x += k * .5; konum.z += k * .85; konum.x += k * .5; }
   } else {
-    hedef = new THREE.Vector3(-10, 10, 70);
-    konum = (camera.aspect < .8 ? new THREE.Vector3(160, 1080, 1010).multiplyScalar(.74 / camera.aspect) : new THREE.Vector3(330, 800, 1120).multiplyScalar(Math.max(1, 1.2 / genis()))).add(hedef);
+    hedef = new THREE.Vector3(60, 10, 40);
+    konum = (camera.aspect < .8 ? new THREE.Vector3(60, 1180, 900).multiplyScalar(.86 / camera.aspect) : new THREE.Vector3(330, 800, 1120).multiplyScalar(Math.max(1, 1.2 / genis()))).add(hedef);
   }
   if (hemen || sakin) { camera.position.copy(konum); controls.target.copy(hedef); controls.update(); ucus = null; }
   else ucus = { t: 0, k0: camera.position.clone(), h0: controls.target.clone(), k1: konum, h1: hedef };
@@ -211,7 +216,7 @@ function sec(id, git = false) {
    <div class="islem">${mod === 'harita' ? `<button class="ana" data-is="tek-ar">${ik('ar')}Bu yapıyı AR'da aç</button>` : ''}
    ${b.web ? dis(b.web, ik('web') + 'Web sitesi') : ''}${b.haritada ? dis(`https://www.google.com/maps/dir/?api=1&destination=${b.enlem},${b.boylam}&travelmode=walking`, ik('yol') + 'Yol tarifi') : ''}</div>
    ${bolum(b)}${kunye(b)}${alt(b.alt)}
-   ${b.ilgili ? `<h3>Aynı yapıda</h3><div class="islem">${b.ilgili.map(i => `<button data-git="${i}">${esc(bul(i).baslik || bul(i).ad)}</button>`).join('')}</div>` : ''}
+   ${b.ilgili ? `<h3>${b.id === 'merlab' || b.id === 'mta' || b.nokta || b.id === 'cami' ? 'Aynı yapıda' : 'İlgili yerler'}</h3><div class="islem">${b.ilgili.map(i => `<button data-git="${i}">${esc(bul(i).baslik || bul(i).ad)}</button>`).join('')}</div>` : ''}
    ${kul('Lisansüstü programlar', b.lisansustu)}${kul('Bunları biliyor muydunuz?', b.notlar)}
    <details><summary>Model ve kaynaklar</summary><p>${esc(b.model)}${b.kot ? ` Zemin kotu yaklaşık ${esc(b.kot)} m.` : ''}</p><p>${GUVEN[b.guven]} ${esc(uyar ? '' : b.not || '')}</p>
    <ul>${b.kaynak.map(([a, u]) => `<li>${u ? dis(u, esc(a)) : esc(a)}</li>`).join('')}</ul></details></div>`;
@@ -592,27 +597,35 @@ $('#b-yerinde').onclick = async () => {
 let markaKutu = [0, 0, 0, 0];
 const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2 };
 const v = new THREE.Vector3(), kd = new THREE.Vector3();
+// Uzakta logo (logosu olmayan yapıda küçük nokta), yaklaşınca isim. Ölçü: yapının bir metresi ekranda kaç piksel.
+const YAKIN = 2.5;
 function etiketle() {
   const W = innerWidth, H = innerHeight, sira = [], sol = mod === 'harita' && W > 860 ? 348 : 0, dolu = W > 860 || mod !== 'harita' ? [markaKutu] : [markaKutu, [0, H - 164, 232, H], [0, H - 110, W, H]];
   if (sahneKok.visible) camera.getWorldPosition(kd);
+  const pay = H / 2 * camera.projectionMatrix.elements[5] * sahneKok.scale.x;
   for (const b of binalar) {
     const o = dugumler.get(b.dugum), e = etiketler.get(b.id);
     if (!o || !sahneKok.visible || b.guven === 'adsiz' && b.id !== secili || (tek ? tek !== b.id : !b.haritada)) { e.hidden = true; continue; }
     v.copy(b.tepe); if (mod === 'yerinde') v.y += 6; dunya.localToWorld(v);
     const uz = v.distanceTo(kd); v.project(camera);
     if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (mod === 'harita' && W > 860 ? 340 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
+    const ppm = pay / uz; b.isimli = tek === b.id || b.id === secili || ppm > YAKIN * (b.isimli ? .92 : 1);   // eşikte gidip gelmesin
     sira.push({ b, e, uz, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
   }
-  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
+  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : s.b.logo ? -1e6 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
   sira.sort((a, b) => puan(a) - puan(b));
   for (const s of sira) {
-    const ic = `<i class="nokta"></i><b>${esc(s.b.kisa || s.b.ad)}</b>` + (mod === 'yerinde' ? `<small>${Math.round(s.uz / 5) * 5} m</small>` : '');
-    if (s.e._ic !== ic) { s.e.innerHTML = ic; s.e._ic = ic; s.e._g = 0; }
-    s.e.hidden = false;
-    if (!s.e._g) { s.e._g = s.e.offsetWidth; s.e._y = s.e.offsetHeight; }
-    const g = s.e._g, h = s.e._y, x = THREE.MathUtils.clamp(s.x - g / 2, sol + 4, W - g - 4), y = s.y - h - 9;
-    if (dolu.some(d => x < d[2] + 4 && x + g + 4 > d[0] && y < d[3] + 4 && y + h + 4 > d[1])) { s.e.hidden = true; continue; }
-    dolu.push([x, y, x + g, y + h]); s.e.style.transform = `translate(${x | 0}px,${y | 0}px)`; s.e.style.setProperty('--uc', THREE.MathUtils.clamp(s.x - x, 12, g - 12) + 'px');
+    const { b, e } = s, ad = esc(b.kisa || b.ad), bicim = b.isimli ? 'isim' : b.logo ? 'logo' : 'uzak', im = b.logo && `<img src="${logoYolu(b)}" alt="">`;
+    const ic = b.isimli ? (im || '<i class="nokta"></i>') + `<b>${ad}</b>` + (mod === 'yerinde' ? `<small>${Math.round(s.uz / 5) * 5} m</small>` : '') : im || '<i class="nokta"></i>';
+    if (e._ic !== ic) {
+      e.innerHTML = ic; e._ic = ic; e._g = 0; e.classList.toggle('logo', bicim === 'logo'); e.classList.toggle('uzak', bicim === 'uzak');
+      if (b.isimli) e.removeAttribute('aria-label'); else e.setAttribute('aria-label', b.kisa || b.ad);
+    }
+    e.hidden = false;
+    if (!e._g) { e._g = e.offsetWidth; e._y = e.offsetHeight; }
+    const g = e._g, h = e._y, x = THREE.MathUtils.clamp(s.x - g / 2, sol + 4, W - g - 4), y = s.y - h - 9;
+    if (dolu.some(d => x < d[2] + 4 && x + g + 4 > d[0] && y < d[3] + 4 && y + h + 4 > d[1])) { e.hidden = true; continue; }
+    dolu.push([x, y, x + g, y + h]); e.style.transform = `translate(${x | 0}px,${y | 0}px)`; e.style.setProperty('--uc', THREE.MathUtils.clamp(s.x - x, 6, g - 6) + 'px');
   }
 }
 

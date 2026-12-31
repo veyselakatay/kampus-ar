@@ -86,6 +86,15 @@ body[data-mod=xr] #arayuz #etiketler button{pointer-events:none}
 #etiketler button.secili{background:var(--gece);color:#fff}
 #etiketler button.secili::before{background:var(--gece)}
 #etiketler small{font-weight:480;opacity:.8}
+#etiketler img{display:block;flex:none;width:auto;height:22px;max-width:38px;object-fit:contain;margin:-1px 0;pointer-events:none}
+/* uzaktan: yalnız logo, arka plansız; logosu olmayan yapıda küçük nokta */
+#etiketler button.logo,#etiketler button.uzak{padding:0;background:none;box-shadow:none;border-radius:0}
+#etiketler button.logo img{height:42px;max-width:56px;margin:0}
+#etiketler button.logo.odak img{height:auto;width:72px;max-width:72px}
+@media(max-width:860px){#etiketler button.logo img{height:34px;max-width:46px}#etiketler button.logo.odak img{width:58px}}
+#etiketler button.logo::before{background:#fff;box-shadow:0 0 2px rgb(14 59 61/.6)}
+#etiketler button.uzak .nokta{width:13px;height:13px;border:2px solid #fff;box-shadow:0 1px 4px rgb(14 59 61/.5)}
+#etiketler button.uzak::before{display:none}
 
 /* bilgi */
 #bilgi{position:absolute;right:16px;top:16px;width:392px;max-height:calc(100% - 118px);background:var(--kagit);border-radius:18px;overflow:hidden;z-index:4;box-shadow:var(--golge);display:flex;flex-direction:column;transition:height .22s ease-out}

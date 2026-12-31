@@ -207,7 +207,8 @@
    ],
    "enlem": 39.141579,
    "boylam": 34.122115,
-   "kot": "1.064"
+   "kot": "1.064",
+   "logo": "egitim"
   },
   {
    "id": "fen-edebiyat",
@@ -323,7 +324,8 @@
    ],
    "enlem": 39.14285,
    "boylam": 34.123016,
-   "kot": "1.059"
+   "kot": "1.059",
+   "logo": "fen-edebiyat"
   },
   {
    "id": "iibf",
@@ -428,7 +430,8 @@
    ],
    "enlem": 39.144813,
    "boylam": 34.126526,
-   "kot": "1.042"
+   "kot": "1.042",
+   "logo": "iibf"
   },
   {
    "id": "ilahiyat",
@@ -634,7 +637,8 @@
    ],
    "enlem": 39.142547,
    "boylam": 34.11995,
-   "kot": "1.061"
+   "kot": "1.061",
+   "logo": "muhendislik"
   },
   {
    "id": "guzel-sanatlar",
@@ -708,7 +712,75 @@
    ],
    "enlem": 39.139212,
    "boylam": 34.118013,
-   "kot": "1.081"
+   "kot": "1.081",
+   "logo": "guzel-sanatlar"
+  },
+  {
+   "id": "saglik-bilimleri",
+   "dugum": "sbf_insaat",
+   "maket": 0,
+   "sinif": "fakulte",
+   "ad": "Sağlık Bilimleri Fakültesi",
+   "tur": "Fakülte, yeni bina inşaat halinde",
+   "bilgi": [
+    [
+     "Kapalı alan",
+     "16.000 m²"
+    ],
+    [
+     "Kat",
+     "3"
+    ],
+    [
+     "Otopark",
+     "119 araç"
+    ]
+   ],
+   "guven": "resmi",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Fakültenin web sitesi",
+     "https://sbf.ahievran.edu.tr"
+    ],
+    [
+     "Üniversitenin yatırım haberi (19.06.2025)",
+     "https://www.ahievran.edu.tr/arsiv-haberler/9213-universitemiz-yatirimlari-hizla-yukseliyor"
+    ],
+    [
+     "İnşaatın başlangıç tarihi (Kırşehir Haber Türk)",
+     "https://www.kirsehirhaberturk.com/haber-polat-enerjiden-kirsehire-cacabey-bilim-merkezi-40398.html"
+    ]
+   ],
+   "enlem": 39.140014,
+   "boylam": 34.117225,
+   "kot": "1.084",
+   "not": "",
+   "web": "https://sbf.ahievran.edu.tr",
+   "ozet": "Fakültenin yeni binası burada yükseliyor. İnşaatına 14 Mart 2025’te başlandı. Üç katlı yapıda laboratuvarlar, amfi, derslikler ve seminer salonları olacak.",
+   "bolumler": {
+    "baslik": "Bölümler (6)",
+    "liste": [
+     "Beslenme ve Diyetetik",
+     "Çocuk Gelişimi",
+     "Ebelik",
+     "Ergoterapi",
+     "Gerontoloji",
+     "Hemşirelik"
+    ]
+   },
+   "yonetici": [
+    "Prof. Dr. Muradiye KARASU AYATA",
+    "Dekan"
+   ],
+   "iletisim": {
+    "telefon": "0386 280 53 31"
+   },
+   "model": "İnşaatın Eylül 2026 drone görüntüsündeki hâli çizildi; yükseklik tahminîdir.",
+   "logo": "saglik-bilimleri"
   },
   {
    "id": "spor-bilimleri",
@@ -803,7 +875,8 @@
    ],
    "enlem": 39.144813,
    "boylam": 34.122773,
-   "kot": "1.054"
+   "kot": "1.054",
+   "logo": "spor-bilimleri"
   },
   {
    "id": "tip",
@@ -914,7 +987,8 @@
    ],
    "enlem": 39.137645,
    "boylam": 34.11907,
-   "kot": "1.077"
+   "kot": "1.077",
+   "logo": "tip"
   },
   {
    "id": "ziraat",
@@ -1035,7 +1109,8 @@
    ],
    "enlem": 39.143403,
    "boylam": 34.12107,
-   "kot": "1.056"
+   "kot": "1.056",
+   "logo": "ziraat"
   },
   {
    "id": "ydyo",
@@ -1475,7 +1550,67 @@
    ],
    "enlem": 39.140851,
    "boylam": 34.12597,
-   "kot": "1.053"
+   "kot": "1.053",
+   "ilgili": [
+    "diyanet-genclik"
+   ]
+  },
+  {
+   "id": "diyanet-genclik",
+   "dugum": "bina_13",
+   "maket": 0,
+   "sinif": "yasam",
+   "ad": "Ahi Evran Diyanet Gençlik Merkezi",
+   "tur": "Gençlik merkezi",
+   "bilgi": [
+    [
+     "Konferans salonu",
+     "400 kişi"
+    ],
+    [
+     "Kitap kafe",
+     "120 kişi"
+    ]
+   ],
+   "guven": "bildirim",
+   "kaynak": [
+    [
+     "Merkez etkinliklere başladı (20.02.2026)",
+     "https://ahievran.edu.tr/en/archive-news/9671-ahi-evran-diyanet-genclik-merkezi-faaliyetlerine-basladi"
+    ],
+    [
+     "Olanaklar ve yer (05.01.2026)",
+     "https://ahievran.edu.tr/en/archive-news/9597-governor-murat-sefa-demiryurek-and-rector-karahocagil-inspected-the-ahi-evran-diyanet-youth-center-on-site"
+    ]
+   ],
+   "enlem": 39.14111,
+   "boylam": 34.125845,
+   "kot": "1.053",
+   "not": "",
+   "kisa": "Diyanet Gençlik Merkezi",
+   "ilgili": [
+    "cami"
+   ],
+   "nokta": [
+    349.2,
+    12,
+    -143.3
+   ],
+   "ozet": "Üniversite Camii’nin altında, üniversite ile Diyanet İşleri Başkanlığı ortaklığında açılan gençlik merkezi. Şubat 2026’da etkinliklere başladı.",
+   "bolumler": {
+    "baslik": "Olanaklar",
+    "liste": [
+     "Konferans salonu",
+     "Kitap kafe",
+     "Sanat atölyesi",
+     "Kadınlar ve erkekler için ayrı spor salonları",
+     "İki sohbet odası",
+     "İki derslik",
+     "Manevi destek danışma odası"
+    ]
+   },
+   "model": "Merkez caminin altında olduğu için ayrı bir yapı olarak çizilmedi; logosu caminin girişinde durur.",
+   "logo": "diyanet-genclik"
   },
   {
    "id": "merlab",
@@ -1609,8 +1744,10 @@
     "maket_01b"
    ],
    "ilgili": [
-    "mta"
-   ]
+    "mta",
+    "teknopark"
+   ],
+   "logo": "tto"
   },
   {
    "id": "mta",
@@ -1659,7 +1796,94 @@
      "Sarf malzeme desteği",
      "Eğitim ve mentorluk"
     ]
-   }
+   },
+   "logo": "mta"
+  },
+  {
+   "id": "teknopark",
+   "dugum": "teknopark",
+   "maket": 0,
+   "sinif": "yasam",
+   "ad": "Ahiler Teknopark",
+   "tur": "Teknopark, planlanan yapı",
+   "bilgi": [
+    [
+     "Durum",
+     "Planlanıyor"
+    ],
+    [
+     "Bölge ilanı",
+     "Ocak 2026"
+    ]
+   ],
+   "guven": "bildirim",
+   "kaynak": [
+    [
+     "Teknoloji Geliştirme Bölgesi ilanı (17.01.2026)",
+     "https://ahievran.edu.tr/en/archive-news/9616-kirsehir-ahi-evran-university-technology-development-zone-announced"
+    ]
+   ],
+   "enlem": 39.143337,
+   "boylam": 34.127679,
+   "kot": "1.040",
+   "not": "",
+   "parca": [
+    "tp_cevre"
+   ],
+   "bakis": [
+    -1.05,
+    0.5,
+    0.5
+   ],
+   "ilgili": [
+    "merlab",
+    "bilim-merkezi"
+   ],
+   "ozet": "Kampüsün doğu ucunda yapılması planlanan teknopark. Girişimcileri, akademisyenleri ve teknoloji şirketlerini bir araya getirerek üniversitedeki bilgiyi ürüne dönüştürmeyi amaçlıyor. Ana kapısı kampüs içindeki iki yolun kavşağına açılacak.",
+   "model": "Tasarım görselinden çizildi; ölçüleri ve arsa içindeki yerleşimi temsilîdir.",
+   "logo": "teknopark"
+  },
+  {
+   "id": "bilim-merkezi",
+   "dugum": "bilim_merkezi",
+   "maket": 0,
+   "sinif": "yasam",
+   "ad": "Cacabey Bilim ve Şenlik Merkezi",
+   "tur": "Bilim merkezi, inşaat halinde",
+   "bilgi": [
+    [
+     "Kapalı alan",
+     "2.500 m²"
+    ],
+    [
+     "Planetaryum",
+     "225 m²"
+    ]
+   ],
+   "guven": "resmi",
+   "kaynak": [
+    [
+     "Sanal tur haritası (resmî bina adları)",
+     "https://sanaltur.ahievran.edu.tr"
+    ],
+    [
+     "Üniversitenin yatırım haberi (19.06.2025)",
+     "https://www.ahievran.edu.tr/arsiv-haberler/9213-universitemiz-yatirimlari-hizla-yukseliyor"
+    ]
+   ],
+   "enlem": 39.144246,
+   "boylam": 34.128437,
+   "kot": "1.035",
+   "not": "",
+   "kisa": "Bilim Merkezi",
+   "parca": [
+    "santiye"
+   ],
+   "ilgili": [
+    "teknopark"
+   ],
+   "ozet": "Kırşehir Valiliği, üniversite ve Polat Enerji ortaklığıyla yapılan bilim merkezi. İçinde bir planetaryum da olacak. İnşaatı sürüyor.",
+   "model": "Kaba inşaat drone görüntüsünden çizildi. Kule vinç ve iş makineleri temsilîdir."
   },
   {
    "id": "arac-isletme",
