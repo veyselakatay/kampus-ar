@@ -90,7 +90,8 @@
    "enlem": 39.140617,
    "boylam": 34.120167,
    "kot": "1.083",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1404627,34.120409&heading=309"
   },
   {
    "id": "egitim",
@@ -209,7 +210,8 @@
    "enlem": 39.141579,
    "boylam": 34.122115,
    "kot": "1.064",
-   "logo": "egitim"
+   "logo": "egitim",
+   "sokak": "viewpoint=39.1421005,34.1223812&heading=202"
   },
   {
    "id": "fen-edebiyat",
@@ -326,7 +328,8 @@
    "enlem": 39.14285,
    "boylam": 34.123016,
    "kot": "1.059",
-   "logo": "fen-edebiyat"
+   "logo": "fen-edebiyat",
+   "sokak": "viewpoint=39.1431442,34.122317&heading=118"
   },
   {
    "id": "iibf",
@@ -432,7 +435,8 @@
    "enlem": 39.144813,
    "boylam": 34.126526,
    "kot": "1.042",
-   "logo": "iibf"
+   "logo": "iibf",
+   "sokak": "viewpoint=39.1446145,34.1258667&heading=69"
   },
   {
    "id": "ilahiyat",
@@ -526,7 +530,8 @@
    "enlem": 39.140113,
    "boylam": 34.124927,
    "kot": "1.059",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1400558,34.1254495&heading=278"
   },
   {
    "id": "muhendislik",
@@ -640,7 +645,8 @@
    "enlem": 39.142547,
    "boylam": 34.11995,
    "kot": "1.061",
-   "logo": "muhendislik"
+   "logo": "muhendislik",
+   "sokak": "viewpoint=39.1422564,34.1205127&heading=304"
   },
   {
    "id": "guzel-sanatlar",
@@ -715,7 +721,8 @@
    "enlem": 39.139212,
    "boylam": 34.118013,
    "kot": "1.081",
-   "logo": "guzel-sanatlar"
+   "logo": "guzel-sanatlar",
+   "sokak": "viewpoint=39.139059,34.1184332&heading=295"
   },
   {
    "id": "saglik-bilimleri",
@@ -782,7 +789,8 @@
     "telefon": "0386 280 53 31"
    },
    "model": "İnşaatın Eylül 2026 drone görüntüsündeki hâli çizildi; yükseklik tahminîdir.",
-   "logo": "saglik-bilimleri"
+   "logo": "saglik-bilimleri",
+   "sokak": "viewpoint=39.139059,34.1184332&heading=315"
   },
   {
    "id": "spor-bilimleri",
@@ -878,7 +886,8 @@
    "enlem": 39.144813,
    "boylam": 34.122773,
    "kot": "1.054",
-   "logo": "spor-bilimleri"
+   "logo": "spor-bilimleri",
+   "sokak": "viewpoint=39.1446615,34.1223059&heading=67"
   },
   {
    "id": "tip",
@@ -990,7 +999,8 @@
    "enlem": 39.137645,
    "boylam": 34.11907,
    "kot": "1.077",
-   "logo": "tip"
+   "logo": "tip",
+   "sokak": "viewpoint=39.1376573,34.1180754&heading=91"
   },
   {
    "id": "ziraat",
@@ -1112,7 +1122,8 @@
    "enlem": 39.143403,
    "boylam": 34.12107,
    "kot": "1.056",
-   "logo": "ziraat"
+   "logo": "ziraat",
+   "sokak": "viewpoint=39.1433139,34.1215942&heading=282"
   },
   {
    "id": "ydyo",
@@ -1192,7 +1203,8 @@
    "enlem": 39.144323,
    "boylam": 34.125357,
    "kot": "1.049",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1446145,34.1258667&heading=234"
   },
   {
    "id": "ftr",
@@ -1254,7 +1266,8 @@
    "enlem": 39.138449,
    "boylam": 34.122487,
    "kot": "1.080",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1394912,34.1225479&heading=183"
   },
   {
    "id": "yeni-hastane",
@@ -1276,7 +1289,9 @@
    ],
    "enlem": 39.136952,
    "boylam": 34.116877,
-   "kot": "1.085"
+   "kot": "1.085",
+   "logo": "saglik-bakanligi",
+   "sokak": "viewpoint=39.1376573,34.1180754&heading=233"
   },
   {
    "id": "kutuphane",
@@ -1356,7 +1371,8 @@
    "enlem": 39.142418,
    "boylam": 34.125136,
    "kot": "1.048",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1428069,34.1239836&heading=113"
   },
   {
    "id": "yemekhane",
@@ -1431,7 +1447,8 @@
    "enlem": 39.140284,
    "boylam": 34.123074,
    "kot": "1.065",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1394912,34.1225479&heading=27"
   },
   {
    "id": "kongre",
@@ -1494,7 +1511,8 @@
    "enlem": 39.13967,
    "boylam": 34.120812,
    "kot": "1.080",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1394267,34.1201914&heading=63"
   },
   {
    "id": "cami",
@@ -1561,7 +1579,8 @@
    "ilgili": [
     "diyanet-genclik"
    ],
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1403157,34.1261225&heading=348"
   },
   {
    "id": "diyanet-genclik",
@@ -1618,7 +1637,8 @@
     ]
    },
    "model": "Merkez caminin altında olduğu için ayrı bir yapı olarak çizilmedi; logosu caminin girişinde durur.",
-   "logo": "diyanet-genclik"
+   "logo": "diyanet-genclik",
+   "sokak": "viewpoint=39.1403157,34.1261225&heading=345"
   },
   {
    "id": "merlab",
@@ -1755,7 +1775,8 @@
     "mta",
     "teknopark"
    ],
-   "logo": "tto"
+   "logo": "tto",
+   "sokak": "viewpoint=39.1432838,34.1235907&heading=32"
   },
   {
    "id": "mta",
@@ -1805,7 +1826,8 @@
      "Eğitim ve mentorluk"
     ]
    },
-   "logo": "mta"
+   "logo": "mta",
+   "sokak": "viewpoint=39.1432838,34.1235907&heading=27"
   },
   {
    "id": "teknopark",
@@ -1831,25 +1853,26 @@
      "https://ahievran.edu.tr/en/archive-news/9616-kirsehir-ahi-evran-university-technology-development-zone-announced"
     ]
    ],
-   "enlem": 39.143337,
-   "boylam": 34.127679,
-   "kot": "1.040",
+   "enlem": 39.143228,
+   "boylam": 34.127244,
+   "kot": "1.041",
    "not": "",
    "parca": [
     "tp_cevre"
    ],
    "bakis": [
     -1.05,
-    0.5,
-    0.5
+    0.72,
+    0.12
    ],
    "ilgili": [
     "merlab",
     "bilim-merkezi"
    ],
-   "ozet": "Kampüsün doğu ucunda yapılması planlanan teknopark. Girişimcileri, akademisyenleri ve teknoloji şirketlerini bir araya getirerek üniversitedeki bilgiyi ürüne dönüştürmeyi amaçlıyor. Ana kapısı kampüs içindeki iki yolun kavşağına açılacak.",
-   "model": "Tasarım görselinden çizildi; ölçüleri ve arsa içindeki yerleşimi temsilîdir.",
-   "logo": "teknopark"
+   "ozet": "Kampüsün doğu ucunda yapılması planlanan teknopark. Girişimcileri, akademisyenleri ve teknoloji şirketlerini bir araya getirerek üniversitedeki bilgiyi ürüne dönüştürmeyi amaçlıyor. Ortadaki ana bloğa iki kanat bağlanıyor; ana girişi kampüs içindeki iki yolun kavşağına bakacak.",
+   "model": "Yerleşimi bildirilen plana, cepheleri tasarım görseline göre çizildi; yükseklikleri temsilîdir.",
+   "logo": "teknopark",
+   "sokak": "viewpoint=39.1432129,34.1265239&heading=88"
   },
   {
    "id": "bilim-merkezi",
@@ -1881,7 +1904,7 @@
    ],
    "enlem": 39.144246,
    "boylam": 34.128437,
-   "kot": "1.035",
+   "kot": "1.036",
    "not": "",
    "kisa": "Bilim Merkezi",
    "parca": [
@@ -1892,7 +1915,8 @@
    ],
    "ozet": "Kırşehir Valiliği, üniversite ve Polat Enerji ortaklığıyla yapılan bilim merkezi. İçinde bir planetaryum da olacak. İnşaatı sürüyor.",
    "model": "Kaba inşaat drone görüntüsünden çizildi. Kule vinç ve iş makineleri temsilîdir.",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1446029,34.1279898&heading=136"
   },
   {
    "id": "arac-isletme",
@@ -1915,7 +1939,8 @@
    "enlem": 39.146344,
    "boylam": 34.123989,
    "kot": "1.046",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1466721,34.123993&heading=181"
   },
   {
    "id": "kapi-dogu",
@@ -1943,7 +1968,8 @@
    "gecit": true,
    "ozet": "Kampüsün doğu girişi. Ortadaki kulenin iki yanından araç geçer; taş yüzeyleri Selçuklu motifleri ve turkuaz çinilerle süslü.",
    "model": "Üniversitenin fotoğrafından çizildi; yeri ve genişliği drone görüntüsünden ölçüldü.",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1422765,34.1270179"
   },
   {
    "id": "kapi-kuzeydogu",
@@ -1971,7 +1997,8 @@
    "gecit": true,
    "ozet": "Üzerinde “Merkez Yerleşke” yazan kemerli kapı. İki büyük kemerden araçlar, yanlardaki küçük kemerlerden yayalar geçer.",
    "model": "Fotoğraftan çizildi; yeri ve genişliği drone görüntüsünden ölçüldü.",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1460935,34.1295653"
   },
   {
    "id": "kapi-kuzey",
@@ -1999,7 +2026,8 @@
    "gecit": true,
    "ozet": "Kampüsün kuzey girişi, stadyumun batısında. Doğu kapısıyla aynı mimaride.",
    "model": "Doğu kapısının fotoğrafından çizildi; bu girişteki yola sığacak ölçüdedir, boyutu temsilîdir.",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1456979,34.1195558"
   },
   {
    "id": "stadyum",
@@ -2076,7 +2104,8 @@
    "parca": [
     "isiklar"
    ],
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.14478,34.1201016&heading=83"
   },
   {
    "id": "spor-salonu",
@@ -2099,7 +2128,8 @@
    "enlem": 39.145462,
    "boylam": 34.123873,
    "kot": "1.053",
-   "logo": "ahievran"
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1459089,34.1250654&heading=244"
   },
   {
    "id": "saliha-sultan",
@@ -2127,7 +2157,8 @@
    "enlem": 39.146182,
    "boylam": 34.128228,
    "kot": "1.034",
-   "logo": "kyk"
+   "logo": "kyk",
+   "sokak": "viewpoint=39.1466853,34.1282844&heading=185"
   },
   {
    "id": "ahi-evran-yurdu",
@@ -2155,7 +2186,8 @@
    "enlem": 39.146812,
    "boylam": 34.119484,
    "kot": "1.048",
-   "logo": "kyk"
+   "logo": "kyk",
+   "sokak": "viewpoint=39.1456979,34.1195558&heading=357"
   },
   {
    "id": "fatma-baci",
@@ -2173,7 +2205,8 @@
    "enlem": 39.146722,
    "boylam": 34.116935,
    "kot": "1.059",
-   "logo": "kyk"
+   "logo": "kyk",
+   "sokak": "viewpoint=39.1463176,34.1167927&heading=15"
   },
   {
    "id": "ilim-yayma",
@@ -2190,7 +2223,8 @@
    "kaynak": [],
    "enlem": 39.137735,
    "boylam": 34.124313,
-   "kot": "1.077"
+   "kot": "1.077",
+   "sokak": "viewpoint=39.1379452,34.1239726&heading=128"
   },
   {
    "id": "gsb-kiz-yurdu",
@@ -2208,7 +2242,8 @@
    "enlem": 39.145327,
    "boylam": 34.118453,
    "kot": "1.048",
-   "logo": "gsb"
+   "logo": "gsb",
+   "sokak": "viewpoint=39.1456979,34.1195558&heading=247"
   },
   {
    "id": "tonoz-salon",
@@ -2225,7 +2260,8 @@
    "kaynak": [],
    "enlem": 39.146191,
    "boylam": 34.125703,
-   "kot": "1.042"
+   "kot": "1.042",
+   "sokak": "viewpoint=39.1459089,34.1250654&heading=60"
   },
   {
    "id": "kule-blok",
@@ -2242,7 +2278,84 @@
    "kaynak": [],
    "enlem": 39.138654,
    "boylam": 34.125356,
-   "kot": "1.070"
+   "kot": "1.070",
+   "sokak": "viewpoint=39.138997,34.1251058&heading=150"
+  },
+  {
+   "id": "kafe-1",
+   "maket": 0,
+   "sinif": "kafe",
+   "ad": "Kafe",
+   "tur": "Fen-Edebiyat ve Eğitim fakülteleri arasında",
+   "ozet": "",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "yer": [
+    78.1,
+    -16.9
+   ],
+   "logo": "kafe.png",
+   "enlem": 39.142248,
+   "boylam": 34.122705,
+   "sokak": "viewpoint=39.1421005,34.1223812&heading=60"
+  },
+  {
+   "id": "kafe-2",
+   "maket": 0,
+   "sinif": "kafe",
+   "ad": "Kafe",
+   "tur": "Fen-Edebiyat Fakültesinin doğusunda",
+   "ozet": "",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "yer": [
+    180.9,
+    54.4
+   ],
+   "logo": "kafe.png",
+   "enlem": 39.14289,
+   "boylam": 34.123895,
+   "sokak": "viewpoint=39.1428069,34.1239836&heading=320"
+  },
+  {
+   "id": "kafe-3",
+   "maket": 0,
+   "sinif": "kafe",
+   "ad": "Kafe",
+   "tur": "Merkez Kütüphanede",
+   "ozet": "",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "yer": [
+    315.3,
+    1.0
+   ],
+   "logo": "kafe.png",
+   "enlem": 39.142409,
+   "boylam": 34.125452,
+   "sokak": "viewpoint=39.1432129,34.1265239&heading=226"
+  },
+  {
+   "id": "kafe-4",
+   "maket": 0,
+   "sinif": "kafe",
+   "ad": "Kafe",
+   "tur": "Ziraat Fakültesinin yanında",
+   "ozet": "",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "yer": [
+    -43.8,
+    88.3
+   ],
+   "logo": "kafe.png",
+   "enlem": 39.143195,
+   "boylam": 34.121293,
+   "sokak": "viewpoint=39.1433139,34.1215942&heading=243"
   },
   {
    "id": "kres",

@@ -32,7 +32,7 @@ const dugumler = new Map();   // düğüm adı -> Object3D (o an gösterilen ren
 const ciftler = new Map();    // düğüm adı -> { maket, gercek }; iki renkte çizilmiş yapılar
 let renk = 'maket';
 const ALT = 10;                // arazi bloğunun model sıfırının altındaki kalınlığı (m)
-const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte'], ['saglik', 'Sağlık'], ['yasam', 'Yerleşke'], ['spor', 'Spor'], ['yurt', 'Yurt'], ['diger', 'Diğer']];
+const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte'], ['saglik', 'Sağlık'], ['yasam', 'Yerleşke'], ['spor', 'Spor'], ['yurt', 'Yurt'], ['kafe', 'Kafe'], ['diger', 'Diğer']];
 const etiketler = new Map();  // id -> button
 
 let durumZaman;
@@ -42,7 +42,7 @@ function durum(metin, ms = 0) {
   if (metin && ms) durumZaman = setTimeout(() => { durumEl.hidden = true; }, ms);
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const logoYolu = b => `logo/nokta/${b.logo}.webp`;
+const logoYolu = b => `logo/nokta/${b.logo}${b.logo.includes('.') ? '' : '.webp'}`;
 const bul = id => binalar.find(b => b.id === id);
 
 // ---------- yükleme ----------
@@ -76,6 +76,12 @@ async function yukle() {
   }
   for (const b of binalar) if (b.nokta) {   // kendi yapısı olmayan yer (caminin altındaki merkez): yapıyı paylaşır, işareti verilen noktada durur
     const [x, y, k] = b.nokta; b.kutu = binalar.find(a => a.dugum === b.dugum).kutu; b.tepe = new THREE.Vector3(x, b.kutu.min.y + y, -k); b.haritada = true;
+  }
+  const isin = new THREE.Raycaster(), hedefler = model.children.filter(o => o.name !== 'agaclar');
+  for (const b of binalar) if (b.yer) {   // modeli olmayan nokta (kafe): işareti o noktadaki zeminin ya da çatının üstünde durur
+    const [x, k] = b.yer; isin.set(new THREE.Vector3(x, 900, -k), new THREE.Vector3(0, -1, 0));
+    const y = isin.intersectObjects(hedefler, true)[0]?.point.y ?? 20, m = new THREE.Vector3(x, y, -k);
+    b.kutu = new THREE.Box3().setFromCenterAndSize(m, new THREE.Vector3(30, 8, 30)); b.tepe = m.clone().setY(y + 2); b.haritada = true;
   }
   for (const b of binalar) for (const p of b.parca || []) {   // yapının ayrı işaretlenen kanadı ya da direkleri
     const k = binalar.find(x => x.dugum === p); if (k) b.kutu.union(k.kutu); else dugumler.get(p)?.traverse(m => { if (m.isMesh) m.userData.id = b.id; });
@@ -213,15 +219,15 @@ function sec(id, git = false) {
   const alt = a => a ? `<section class="alt"><h2>${esc(a.ad)}</h2><p class="tur">${esc(a.tur)}</p><p>${esc(a.ozet)}</p>${sayilar(a)}${bolum(a)}${kunye(a)}${a.web ? `<div class="islem">${dis(a.web, ik('web') + esc(a.ad) + ' web sitesi')}</div>` : ''}${kul('Bunları biliyor muydunuz?', a.notlar)}</section>` : '';
   p.dataset.tur = b.sinif;
   p.innerHTML = `<div class="bas"><button class="tut" aria-label="Pencereyi küçült ya da aç"></button><h2>${esc(b.baslik || b.ad)}</h2><p class="tur">${esc(b.tur)}${b.kurulus ? `, kuruluş ${esc(b.kurulus)}` : ''}</p><button class="kapat" aria-label="Kapat">${ik('kapat')}</button></div><div class="ic">
-   ${uyar ? `<p class="uyari">${esc(b.not || GUVEN[b.guven])}</p>` : ''}<p>${esc(b.ozet)}</p>
+   ${uyar ? `<p class="uyari">${esc(b.not || GUVEN[b.guven])}</p>` : ''}${b.ozet ? `<p>${esc(b.ozet)}</p>` : ''}
    ${sayilar(b)}
-   <div class="islem">${mod === 'harita' ? `<button class="ana" data-is="tek-ar">${ik('ar')}Bu yapıyı AR'da aç</button>` : ''}
-   ${b.web ? dis(b.web, ik('web') + 'Web sitesi') : ''}${b.haritada ? dis(`https://www.google.com/maps/dir/?api=1&destination=${b.enlem},${b.boylam}&travelmode=walking`, ik('yol') + 'Yol tarifi') : ''}</div>
+   <div class="islem">${mod === 'harita' && !b.yer ? `<button class="ana" data-is="tek-ar">${ik('ar')}Bu yapıyı AR'da aç</button>` : ''}
+   ${b.web ? dis(b.web, ik('web') + 'Web sitesi') : ''}${b.haritada ? dis(`https://www.google.com/maps/dir/?api=1&destination=${b.enlem},${b.boylam}&travelmode=walking`, ik('yol') + 'Yol tarifi') : ''}${b.sokak ? dis(`https://www.google.com/maps/@?api=1&map_action=pano&${b.sokak}`, ik('sokak') + 'Sokak görünümü') : ''}</div>
    ${bolum(b)}${kunye(b)}${alt(b.alt)}
    ${b.ilgili ? `<h3>${b.id === 'merlab' || b.id === 'mta' || b.nokta || b.id === 'cami' ? 'Aynı yapıda' : 'İlgili yerler'}</h3><div class="islem">${b.ilgili.map(i => `<button data-git="${i}">${esc(bul(i).baslik || bul(i).ad)}</button>`).join('')}</div>` : ''}
    ${kul('Lisansüstü programlar', b.lisansustu)}${kul('Bunları biliyor muydunuz?', b.notlar)}
-   <details><summary>Model ve kaynaklar</summary><p>${esc(b.model)}${b.kot ? ` Zemin kotu yaklaşık ${esc(b.kot)} m.` : ''}</p><p>${GUVEN[b.guven]} ${esc(uyar ? '' : b.not || '')}</p>
-   <ul>${b.kaynak.map(([a, u]) => `<li>${u ? dis(u, esc(a)) : esc(a)}</li>`).join('')}</ul></details></div>`;
+   ${b.yer ? '' : `<details><summary>Model ve kaynaklar</summary><p>${esc(b.model)}${b.kot ? ` Zemin kotu yaklaşık ${esc(b.kot)} m.` : ''}</p><p>${GUVEN[b.guven]} ${esc(uyar ? '' : b.not || '')}</p>
+   <ul>${b.kaynak.map(([a, u]) => `<li>${u ? dis(u, esc(a)) : esc(a)}</li>`).join('')}</ul></details>`}</div>`;
   p.hidden = false; panelKur();
   p.querySelector('.kapat').onclick = () => sec(null);
   for (const d of p.querySelectorAll('[data-git]')) d.onclick = () => sec(d.dataset.git, true);
@@ -598,7 +604,7 @@ $('#b-yerinde').onclick = async () => {
 
 // ---------- etiketler ----------
 let markaKutu = [0, 0, 0, 0];
-const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2 };
+const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2, kafe: 5 };
 const v = new THREE.Vector3(), kd = new THREE.Vector3();
 // Genel görünümde logo (logosu olmayan yapıda küçük nokta), ilk yakınlaştırmadan sonra isim. İsim sığmıyorsa logo kalır.
 const YAKIN = 2.5;   // Kampüsteyim'de isim eşiği: yapının bir metresi ekranda kaç piksel
@@ -615,14 +621,15 @@ function etiketle() {
   const pay = H / 2 * camera.projectionMatrix.elements[5] * sahneKok.scale.x; zoomBak(pay);
   for (const b of binalar) {
     const o = dugumler.get(b.dugum), e = etiketler.get(b.id);
-    if (!o || !sahneKok.visible || b.guven === 'adsiz' && b.id !== secili || (tek ? tek !== b.id : !b.haritada)) { e.hidden = true; continue; }
+    if (!o && !b.yer || !sahneKok.visible || b.guven === 'adsiz' && b.id !== secili || b.sinif === 'kafe' && mod !== 'yerinde' && !zoomlu && b.id !== secili || (tek ? tek !== b.id : !b.haritada)) {   // kafeler yaklaşınca görünür
+      e.hidden = true; continue; }
     v.copy(b.tepe); if (mod === 'yerinde') v.y += 6; dunya.localToWorld(v);
     const uz = v.distanceTo(kd); v.project(camera);
     if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (mod === 'harita' && W > 860 ? 340 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
-    const ppm = pay / uz; b.isimli = tek === b.id || b.id === secili || (mod === 'yerinde' ? ppm > YAKIN * (b.isimli ? .92 : 1) : zoomlu);   // eşikte gidip gelmesin
+    const ppm = pay / uz; b.isimli = tek === b.id || b.id === secili || b.sinif !== 'kafe' && (mod === 'yerinde' ? ppm > YAKIN * (b.isimli ? .92 : 1) : zoomlu);   // eşikte gidip gelmesin
     sira.push({ b, e, uz, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
   }
-  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : s.b.logo && s.b.logo !== 'ahievran' ? -1e6 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
+  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : s.b.logo && s.b.logo !== 'ahievran' && s.b.sinif !== 'kafe' ? -1e6 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
   sira.sort((a, b) => puan(a) - puan(b));
   for (const s of sira) {
     const { b, e } = s, ad = esc(b.kisa || b.ad), im = b.logo ? `<img src="${logoYolu(b)}" alt="">` : '<i class="nokta"></i>', kucuk = b.logo ? 'logo' : 'uzak';
