@@ -32,7 +32,7 @@ const dugumler = new Map();   // düğüm adı -> Object3D (o an gösterilen ren
 const ciftler = new Map();    // düğüm adı -> { maket, gercek }; iki renkte çizilmiş yapılar
 let renk = 'maket';
 const ALT = 10;                // arazi bloğunun model sıfırının altındaki kalınlığı (m)
-const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte', 'Fakülteler'], ['saglik', 'Sağlık', 'Sağlık'], ['yasam', 'Yerleşke', 'Yerleşke'], ['spor', 'Spor', 'Spor alanları'], ['yurt', 'Yurt', 'Yurtlar'], ['kafe', 'Kafe', 'Kafeler'], ['durak', 'Durak', 'Otobüs durakları'], ['diger', 'Diğer', 'Diğer yapılar']];
+const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte', 'Fakülteler'], ['saglik', 'Sağlık', 'Sağlık'], ['yasam', 'Yerleşke', 'Yerleşke'], ['spor', 'Spor', 'Spor alanları'], ['yurt', 'Yurt', 'Yurtlar'], ['kafe', 'Kafe', 'Kafeler'], ['durak', 'Durak', 'Otobüs durakları'], ['atm', 'ATM', 'ATM’ler'], ['diger', 'Diğer', 'Diğer yapılar']];
 const etiketler = new Map();  // id -> button
 
 let durumZaman;
@@ -208,6 +208,21 @@ function bakis(id, hemen = false) {
   else ucus = { t: 0, k0: camera.position.clone(), h0: controls.target.clone(), k1: konum, h1: hedef };
 }
 controls.addEventListener('start', () => { ucus = null; });
+// Haritada gezerken kamera da baktığı nokta da zeminin altına inmez; yere gelince durur
+const YERDEN = 5;   // kameranın zeminden en az yüksekliği (m)
+function yerdeKal() {
+  if (!model) return;
+  if (!tek && !tZemin) { dunya.updateWorldMatrix(true, true); tZemin = tabloYap(['zemin']); }
+  const yer = (x, z) => tek ? 0 : zeminY(x, z), k = camera.position, h = controls.target;
+  controls.minDistance = secili && ufak(bul(secili)) ? 30 : THREE.MathUtils.clamp(k.distanceTo(h), 30, 70);   // ATM, durak gibi küçük yerlere daha çok yaklaşılır; seçim kalkınca sıçramaz
+  const d = yer(h.x, h.z) - h.y; if (d > 0 && !ucus) { h.y += d; k.y += d; }
+  for (let i = 0; i < 3; i++) {
+    const a = yer(k.x, k.z) + YERDEN; if (k.y >= a - .001) return;
+    const r = k.distanceTo(h), y = a - h.y, yatay = Math.hypot(k.x - h.x, k.z - h.z), o = Math.abs(y) < r && yatay > .1 ? Math.sqrt(r * r - y * y) / yatay : 1;   // uzaklık değişmesin: kamera yerin üstünde kayar
+    k.set(h.x + (k.x - h.x) * o, a, h.z + (k.z - h.z) * o); camera.lookAt(h);
+  }
+  k.y = Math.max(k.y, yer(k.x, k.z) + YERDEN); camera.lookAt(h);
+}
 
 // ---------- seçim ve bilgi paneli ----------
 const GUVEN = {
@@ -634,8 +649,8 @@ $('#b-yerinde').onclick = async () => {
 
 // ---------- etiketler ----------
 let markaKutu = [0, 0, 0, 0];
-const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2, kafe: 5, durak: 6 };
-const ufak = b => b.sinif === 'kafe' || b.sinif === 'durak';   // yalnız küçük simgesi olan, yaklaşınca görünen yerler
+const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2, kafe: 5, durak: 6, atm: 6 };
+const ufak = b => ['kafe', 'durak', 'atm'].includes(b.sinif);   // yalnız küçük simgesi olan, yaklaşınca görünen yerler
 const v = new THREE.Vector3(), kd = new THREE.Vector3();
 // Genel görünümde logo (logosu olmayan yapıda küçük nokta), ilk yakınlaştırmadan sonra isim. İsim sığmıyorsa logo kalır.
 const YAKIN = 2.5;   // Kampüsteyim'de isim eşiği: yapının bir metresi ekranda kaç piksel
@@ -705,7 +720,7 @@ renderer.setAnimationLoop((t, kare) => {
     }
     const kh = ($('#bilgi').hidden ? 0 : 204) - panelEni() / 2;
     if (innerWidth > 860 && Math.abs(kh - kayma) > .5) { kayma += (kh - kayma) * (sakin ? 1 : Math.min(1, dt * 6)); boyut(); }
-    controls.update();
+    controls.update(); yerdeKal();
     const a = controls.getAzimuthalAngle(); if (a !== sonAci) { sonAci = a; $('#kuzey svg').style.transform = `rotate(${a}rad)`; }
   } else if (mod === 'yerinde') {
     if (yon) yonUygula(); else camera.quaternion.setFromEuler(E.set(egim, yonDuzelt, 0, 'YXZ'));

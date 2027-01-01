@@ -2422,9 +2422,9 @@
     "gsb_giris"
    ],
    "bakis": [
-    0.35,
+    0.37,
     0.55,
-    -0.94
+    -0.93
    ],
    "logo": "gsb",
    "sokak": "viewpoint=39.1456979,34.1195558&heading=247"
@@ -2538,19 +2538,24 @@
    "maket": 0,
    "sinif": "kafe",
    "ad": "Kafe",
-   "tur": "Fen-Edebiyat Fakültesinin doğusunda",
-   "ozet": "",
+   "tur": "Fen-Edebiyat Fakültesinin doğusunda, yol köşesinde",
+   "ozet": "Köşe başında tek katlı kafe. Kapalı salonunun yanında çadırlı bölümü, açık terası ve turkuaz tenteli oturma yerleri var.",
    "bilgi": [],
    "guven": "bildirim",
    "kaynak": [],
-   "yer": [
-    180.9,
-    54.4
-   ],
    "logo": "kafe.png",
-   "enlem": 39.14289,
-   "boylam": 34.123895,
-   "sokak": "viewpoint=39.1428069,34.1239836&heading=320"
+   "enlem": 39.142895,
+   "boylam": 34.123908,
+   "dugum": "kose_kafe",
+   "enaz": 34,
+   "bakis": [
+    0.97,
+    0.42,
+    -0.22
+   ],
+   "not": "",
+   "model": "Planı ve çatıları drone görüntüsünden, cepheleri fotoğraftan çizildi; masalar temsilîdir.",
+   "sokak": "viewpoint=39.1428069,34.1239836&heading=326"
   },
   {
    "id": "kafe-3",
@@ -2661,6 +2666,112 @@
    "boylam": 34.125181,
    "not": "",
    "sokak": "viewpoint=39.145571,34.1252874&heading=238"
+  },
+  {
+   "id": "atm-ziraat",
+   "dugum": "atm_ziraat",
+   "maket": 0,
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enaz": 17,
+   "bakis": [
+    0.87,
+    0.45,
+    0.5
+   ],
+   "enlem": 39.144217,
+   "boylam": 34.123282,
+   "not": "",
+   "sinif": "atm",
+   "ad": "Ziraat Bankası ATM",
+   "tur": "Ana yolda, Spor Bilimleri Fakültesinin otoparkı yanında",
+   "logo": "atm.png",
+   "ilgili": [
+    "atm-isbank"
+   ],
+   "ozet": "Ziraat Bankasının para çekme makinesi. Hemen yanında İş Bankasının ATM’si var.",
+   "model": "Fotoğraftan çizildi; yeri drone görüntüsünden alındı.",
+   "sokak": "viewpoint=39.1446778,34.1241422&heading=235"
+  },
+  {
+   "id": "atm-isbank",
+   "dugum": "atm_isbank",
+   "maket": 0,
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enaz": 17,
+   "bakis": [
+    0.87,
+    0.45,
+    0.5
+   ],
+   "enlem": 39.144237,
+   "boylam": 34.123311,
+   "not": "",
+   "sinif": "atm",
+   "ad": "İş Bankası ATM",
+   "tur": "Ana yolda, Ziraat Bankası ATM’sinin yanında",
+   "logo": "atm.png",
+   "ilgili": [
+    "atm-ziraat"
+   ],
+   "ozet": "İş Bankasının para çekme makinesi.",
+   "model": "Yeri, ölçüsü ve çatı rengi drone görüntüsünden alındı; ön yüzü temsilîdir.",
+   "sokak": "viewpoint=39.1446778,34.1241422&heading=236"
+  },
+  {
+   "id": "atm-halkbank",
+   "dugum": "atm_halkbank",
+   "maket": 0,
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enaz": 17,
+   "bakis": [
+    0.28,
+    0.45,
+    -0.96
+   ],
+   "enlem": 39.14338,
+   "boylam": 34.123044,
+   "not": "",
+   "sinif": "atm",
+   "ad": "Halkbank ATM",
+   "tur": "Fen-Edebiyat Fakültesinin kuzey köşesinde",
+   "logo": "atm.png",
+   "ozet": "Halkbank’ın para çekme makinesi.",
+   "model": "Yeri bildirilen koordinattan alındı; biçimi temsilîdir.",
+   "sokak": "viewpoint=39.1432838,34.1235907&heading=283"
+  },
+  {
+   "id": "corba-evi",
+   "dugum": "corba_evi",
+   "maket": 0,
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enaz": 20,
+   "bakis": [
+    -0.83,
+    0.45,
+    -0.56
+   ],
+   "enlem": 39.144536,
+   "boylam": 34.124217,
+   "not": "",
+   "sinif": "kafe",
+   "ad": "Çorba Evi",
+   "tur": "Ana yolda, otobüs durağının yanında",
+   "logo": "kafe.png",
+   "ilgili": [
+    "durak-1",
+    "ahi-store"
+   ],
+   "ozet": "Kırşehir Belediyesinin çorba dağıttığı ahşap kulübe. Tabelasında “Çorba bizden, başarı sizden!” yazıyor.",
+   "model": "Fotoğraftan çizildi; yeri ve ölçüsü drone görüntüsünden alındı.",
+   "sokak": "viewpoint=39.1446778,34.1241422&heading=158"
   },
   {
    "id": "kres",
