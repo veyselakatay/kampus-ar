@@ -16,7 +16,7 @@ renderer.xr.enabled = true;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 5, 9000);
 const controls = new OrbitControls(camera, renderer.domElement);
-Object.assign(controls, { enableDamping: !sakin, maxPolarAngle: 82 * derece, minDistance: 70, maxDistance: 3000, zoomToCursor: true });
+Object.assign(controls, { enableDamping: !sakin, maxPolarAngle: 82 * derece, minDistance: 70, maxDistance: 4200, zoomToCursor: true });
 scene.add(new THREE.HemisphereLight(0xf4fbff, 0xc9b48e, 1.75));
 const gunes = new THREE.DirectionalLight(0xffedd0, 2.5);
 renderer.shadowMap.autoUpdate = false;
@@ -53,9 +53,16 @@ if (girisAcik) $('#giris').hidden = false;
 $('#giris-harita').onclick = () => { girisKapat(); const h = decodeURIComponent(location.hash.slice(1)); if (bul(h)) sec(h, true); };
 async function yukle() {
   durum('Kampüs yükleniyor…');
+  const inen = [0, 0], tam = [7.1e6, 6.1e6], ilerle = i => e => {   // dokular kampus.glb, geometri kampus.bin: aynı anda iner
+    inen[i] = e.loaded; if (e.total) tam[i] = e.total;
+    if (girisAcik) $('#giris-ar span').textContent = `Yükleniyor %${Math.min(99, Math.round((inen[0] + inen[1]) / (tam[0] + tam[1]) * 100))}`;
+  };
+  THREE.Cache.enabled = true;   // GLTFLoader aynı .bin dosyasını ikinci kez indirmesin
+  const geo = new THREE.FileLoader().setResponseType('arraybuffer').loadAsync('model/kampus.bin', ilerle(1)); geo.catch(() => {});
   const [veri, gltf] = await Promise.all([
     fetch('binalar.json').then(r => { if (!r.ok) throw Error('binalar.json'); return r.json(); }),
-    new GLTFLoader().loadAsync('model/kampus.glb', e => { if (girisAcik && e.total) $('#giris-ar span').textContent = `Yükleniyor %${Math.min(99, Math.round(e.loaded / e.total * 100))}`; })]);
+    new GLTFLoader().loadAsync('model/kampus.glb', ilerle(0))]);
+  THREE.Cache.clear(); THREE.Cache.enabled = false;
   merkez = veri.merkez; binalar = veri.binalar; model = gltf.scene; dunya.add(model);
   model.updateMatrixWorld(true);
   for (const o of [...model.children]) {
@@ -173,10 +180,10 @@ function bakis(id, hemen = false) {
     hedef = new THREE.Vector3(c.x, c.y, c.z);
     const y = new THREE.Vector3(...(b.bakis || [.55, .75, .95])).normalize();
     konum = hedef.clone().addScaledVector(y, Math.max(r, b.enaz || 60) * (dar ? 2.7 : 2.1));
-    if (dar) { const k = r * .55 * .563 / y.y, d = new THREE.Vector3(y.x, 0, y.z).setLength(k); hedef.add(d); konum.add(d); }   // yapı, alttaki panelin üstünde kalsın
+    if (dar) { const k = Math.max(r, b.enaz || 60) * .55 * .563 / y.y, d = new THREE.Vector3(y.x, 0, y.z).setLength(k); hedef.add(d); konum.add(d); }   // yapı, alttaki panelin üstünde kalsın
   } else {
-    hedef = new THREE.Vector3(60, 10, 40);
-    konum = (camera.aspect < .8 ? new THREE.Vector3(60, 1180, 900).multiplyScalar(.86 / camera.aspect) : new THREE.Vector3(330, 800, 1120).multiplyScalar(Math.max(1, 1.2 / genis()))).add(hedef);
+    hedef = new THREE.Vector3(-110, 10, 230);
+    konum = (camera.aspect < .8 ? new THREE.Vector3(60, 1180, 900).multiplyScalar(1.08 / camera.aspect) : new THREE.Vector3(330, 800, 1120).multiplyScalar(1.3 * Math.max(1, 1.2 / genis()))).add(hedef);
   }
   if (id === 'odak' || !id) bazUzak = konum.distanceTo(hedef);
   if (hemen || sakin) { camera.position.copy(konum); controls.target.copy(hedef); controls.update(); ucus = null; }
@@ -376,7 +383,8 @@ function gorunum() {
   for (const o of hepsi) o.traverse(x => {
     if (!x.isMesh) return;
     if (o.name === 'zemin') x.renderOrder = saydam ? -1 : 0;   // önce zemin: tepenin ardındaki yapı görünmesin
-    x.material.transparent = saydam; x.material.opacity = saydam ? (o.name === 'zemin' ? .35 : .5) : 1; x.material.needsUpdate = true;
+    const cam = x.material.userData.cam ??= x.material.transparent;   // sera camı her zaman saydam
+    x.material.transparent = saydam || cam; x.material.opacity = saydam ? (o.name === 'zemin' ? .35 : .5) : 1; x.material.needsUpdate = true;
   });
   if (yerinde) { gunes.castShadow = sanal; video.hidden = sanal; izole(null); }
 }
@@ -495,7 +503,7 @@ function yonUygula() { if (yon) camera.quaternion.copy(yon).premultiply(qY.setFr
 
 // ---------- kampüste: GPS + pusula ----------
 // Yükseklikler Kampüsteyim ilk açılırken 1 metrelik tablolara dökülür; yürürken üç boyutlu ağ taranmaz
-const TX = -650, TZ = -610, TW = 1364, TH = 1420, tablolar = {};
+const TX = -994, TZ = -674, TW = 1708, TH = 1900, tablolar = {};
 let tZemin = null, tYapi = null;
 function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en üst yüzeyi
   const T = new Float32Array(TW * TH).fill(-Infinity), ters = dunya.matrixWorld.clone().invert(), M = new THREE.Matrix4(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
@@ -504,6 +512,10 @@ function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en
     const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count; M.multiplyMatrices(ters, o.matrixWorld);
     for (let t = 0; t < n; t += 3) {
       [a, b, c].forEach((v, k) => v.fromBufferAttribute(P, I ? I.getX(t + k) : t + k).applyMatrix4(M));
+      if (ad === 'sinir_duvari') {   // ince duvar: kare aralarında kaybolmasın diye üst kenarı boyunca işaretlenir
+        if (Math.abs(a.y - b.y) + Math.abs(b.y - c.y) < .01) for (let s = 0; s <= 8; s++) { const k = (Math.round(THREE.MathUtils.lerp(a.z, c.z, s / 8)) - TZ) * TW + Math.round(THREE.MathUtils.lerp(a.x, c.x, s / 8)) - TX; T[k] = Math.max(T[k], a.y + 1); }
+        continue;
+      }
       const d = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z); if (Math.abs(d) < 1e-6) continue;   // düşey yüz
       if (gecit && Math.min(a.y, b.y, c.y) > zeminY((a.x + b.x + c.x) / 3, (a.z + b.z + c.z) / 3) + 2.2) continue;   // giriş kapısının kirişi: altından geçilir
       const i0 = Math.max(0, Math.ceil(Math.min(a.x, b.x, c.x) - TX)), i1 = Math.min(TW - 1, Math.floor(Math.max(a.x, b.x, c.x) - TX));
@@ -519,17 +531,17 @@ function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en
 }
 function tablolariKur() {
   dunya.updateWorldMatrix(true, true);
-  tZemin ??= tabloYap(['zemin']); tYapi = tablolar[renk] ??= tabloYap(binalar.filter(b => b.haritada).map(b => b.dugum));
+  tZemin ??= tabloYap(['zemin']); tYapi = tablolar[renk] ??= tabloYap([...binalar.filter(b => b.haritada).flatMap(b => [b.dugum, ...(b.parca || []).filter(p => p === 'sera_teknik')]), 'cevre_yapilar', 'sinir_duvari']);
 }
 function zeminY(x, z) {   // arazi yüzeyinin o noktadaki yüksekliği (blok dışında en yakın kenar)
-  x = THREE.MathUtils.clamp(x, -644, 708) - TX; z = THREE.MathUtils.clamp(z, -604, 804) - TZ;
+  x = THREE.MathUtils.clamp(x, -988, 708) - TX; z = THREE.MathUtils.clamp(z, -668, 1220) - TZ;
   const i = Math.floor(x), j = Math.floor(z), u = x - i, w = z - j, k = j * TW + i;
   return (tZemin[k] * (1 - u) + tZemin[k + 1] * u) * (1 - w) + (tZemin[k + TW] * (1 - u) + tZemin[k + TW + 1] * u) * w;
 }
 const yapiUstu = (x, z) => tYapi[(Math.round(z) - TZ) * TW + Math.round(x) - TX] ?? -Infinity;   // yapı yoksa -Infinity
 const yapiVar = (x, z) => yapiUstu(x, z) > zeminY(x, z) + 1.2;   // adımla çıkılamayacak bir yapı var mı (saha ve pist sayılmaz)
 const CEVRE = [[0, 0], ...[1, 2].flatMap(r => [...Array(16).keys()].map(i => [Math.cos(i * Math.PI / 8) * r, Math.sin(i * Math.PI / 8) * r]))];
-const sinirda = (x, z) => x > -644 && x < 708 && z > -604 && z < 804;
+const sinirda = (x, z) => x > -988 && x < 708 && z > -668 && z < 1220;
 const bosYer = (x, z) => sinirda(x, z) && !CEVRE.some(([a, b]) => yapiVar(x + a, z + b));   // duvara 2 m'den fazla yaklaşılmaz
 const gozY = (x, z) => { const y = yapiUstu(x, z), t = zeminY(x, z); return (y > t && y < t + 1.2 ? y : t) + 1.7; };
 // Elle yürüme: yalnız yerde ilerlenir, göz yerden 1,7 m yüksekte kalır; duvara gelince duvar boyunca kayılır
@@ -662,8 +674,8 @@ function boyut() {
   camera.updateProjectionMatrix();
   const o = renderer.getSize(new THREE.Vector2()); if (o.x !== innerWidth || o.y !== innerHeight) renderer.setSize(innerWidth, innerHeight, false); }
 addEventListener('resize', boyut); boyut();
-gunes.castShadow = true; gunes.position.set(620, 900, 420); gunes.shadow.mapSize.set(4096, 4096); gunes.shadow.bias = -.0006; gunes.shadow.normalBias = 1.2;
-Object.assign(gunes.shadow.camera, { left: -960, right: 960, top: 900, bottom: -900, near: 100, far: 2700 });
+gunes.castShadow = true; gunes.target.position.set(-140, 0, 276); gunes.position.set(480, 900, 696); gunes.shadow.mapSize.set(4096, 4096); gunes.shadow.bias = -.0006; gunes.shadow.normalBias = 1.2;
+Object.assign(gunes.shadow.camera, { left: -1280, right: 1280, top: 1180, bottom: -1180, near: 50, far: 3000 });
 let onceki = 0, sonAci;
 renderer.setAnimationLoop((t, kare) => {
   const dt = Math.min((t - onceki) / 1000, .05); onceki = t;

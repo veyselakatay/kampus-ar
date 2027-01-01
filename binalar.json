@@ -327,7 +327,7 @@
    ],
    "enlem": 39.14285,
    "boylam": 34.123016,
-   "kot": "1.059",
+   "kot": "1.058",
    "logo": "fen-edebiyat",
    "sokak": "viewpoint=39.1431442,34.122317&heading=118"
   },
@@ -434,7 +434,7 @@
    ],
    "enlem": 39.144813,
    "boylam": 34.126526,
-   "kot": "1.042",
+   "kot": "1.043",
    "logo": "iibf",
    "sokak": "viewpoint=39.1446145,34.1258667&heading=69"
   },
@@ -1904,7 +1904,7 @@
    ],
    "enlem": 39.144246,
    "boylam": 34.128437,
-   "kot": "1.036",
+   "kot": "1.035",
    "not": "",
    "kisa": "Bilim Merkezi",
    "parca": [
@@ -2132,6 +2132,33 @@
    "sokak": "viewpoint=39.1459089,34.1250654&heading=244"
   },
   {
+   "id": "kapali-saha",
+   "dugum": "bina_24",
+   "maket": 24,
+   "sinif": "spor",
+   "ad": "Kapalı Futbol Sahası",
+   "tur": "Spor",
+   "ozet": "Beyaz tonoz çatılı kapalı saha. Çatısındaki mavi şeritler içeriye gün ışığı alıyor. Hemen yanında kafeterya var.",
+   "bilgi": [
+    [
+     "Yapının ölçüsü",
+     "34 × 51 m"
+    ]
+   ],
+   "guven": "bildirim",
+   "not": "",
+   "model": "Planı ve çatısı drone görüntüsünden çizildi; yüksekliği gölgesinden tahmin edildi.",
+   "kaynak": [],
+   "enlem": 39.146191,
+   "boylam": 34.125703,
+   "kot": "1.042",
+   "ilgili": [
+    "kafeterya"
+   ],
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1459089,34.1250654&heading=60"
+  },
+  {
    "id": "saliha-sultan",
    "dugum": "bina_25",
    "maket": 25,
@@ -2209,6 +2236,30 @@
    "sokak": "viewpoint=39.1463176,34.1167927&heading=15"
   },
   {
+   "id": "neset-ertas",
+   "dugum": "neset_ertas",
+   "maket": 0,
+   "sinif": "yurt",
+   "ad": "Neşet Ertaş Yurdu",
+   "tur": "Öğrenci yurdu",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enlem": 39.147407,
+   "boylam": 34.114063,
+   "kot": "1.069",
+   "not": "",
+   "bakis": [
+    0.85,
+    0.85,
+    0.8
+   ],
+   "ozet": "Kampüsün kuzeybatısında, Gençlik ve Spor Bakanlığına bağlı öğrenci yurdu. Hardal ve gri cepheli bloklar yuvarlak bir bahçenin çevresine dizilmiş; arkada halı saha ve kameriyeler var.",
+   "model": "Planı ve çatıları drone görüntüsünden, cepheleri fotoğraftan çizildi.",
+   "logo": "kyk",
+   "sokak": "viewpoint=39.1466328,34.1150797&heading=314"
+  },
+  {
    "id": "ilim-yayma",
    "dugum": "bina_29",
    "maket": 29,
@@ -2246,24 +2297,6 @@
    "sokak": "viewpoint=39.1456979,34.1195558&heading=247"
   },
   {
-   "id": "tonoz-salon",
-   "dugum": "bina_24",
-   "maket": 24,
-   "sinif": "diger",
-   "ad": "Tonoz çatılı salon",
-   "tur": "Adı doğrulanmadı",
-   "ozet": "Kuzey girişin karşısında, beyaz tonoz çatılı büyük salon.",
-   "bilgi": [],
-   "guven": "adsiz",
-   "not": "Bu yapının adı üniversitenin haritasında yer almıyor.",
-   "model": "Uydu görüntüsündeki plan ve gölgeden tahminle çizildi; cephesi yakından görülmedi.",
-   "kaynak": [],
-   "enlem": 39.146191,
-   "boylam": 34.125703,
-   "kot": "1.042",
-   "sokak": "viewpoint=39.1459089,34.1250654&heading=60"
-  },
-  {
    "id": "kule-blok",
    "dugum": "bina_28",
    "maket": 28,
@@ -2280,6 +2313,73 @@
    "boylam": 34.125356,
    "kot": "1.070",
    "sokak": "viewpoint=39.138997,34.1251058&heading=150"
+  },
+  {
+   "id": "jeotermal-sera",
+   "dugum": "sera",
+   "maket": 0,
+   "sinif": "yasam",
+   "ad": "Jeotermal Sera",
+   "tur": "Sera",
+   "bilgi": [
+    [
+     "Sera alanı",
+     "1.630 m²"
+    ],
+    [
+     "Ölçüsü",
+     "57 × 28,6 m"
+    ]
+   ],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enlem": 39.134142,
+   "boylam": 34.118742,
+   "kot": "1.077",
+   "not": "",
+   "parca": [
+    "sera_teknik"
+   ],
+   "ilgili": [
+    "ziraat"
+   ],
+   "enaz": 45,
+   "bakis": [
+    -0.75,
+    0.5,
+    0.95
+   ],
+   "ozet": "Kampüsün güney ucunda, jeotermal enerjiyle ısıtılan cam sera. Yanındaki gri çatılı bina da aynı alanın içinde.",
+   "model": "Sera fotoğraftan çizildi; ölçüleri drone görüntüsünden alındı. Yanındaki binanın planı ve çatısı drone görüntüsünden, cephesi tahminîdir.",
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1336949,34.1196751&heading=302"
+  },
+  {
+   "id": "kafeterya",
+   "dugum": "kafeterya",
+   "maket": 0,
+   "sinif": "kafe",
+   "ad": "Kafeterya",
+   "tur": "Kapalı futbol sahasının yanında",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enlem": 39.146076,
+   "boylam": 34.125406,
+   "kot": "1.042",
+   "not": "",
+   "bakis": [
+    -0.9,
+    0.75,
+    0.6
+   ],
+   "logo": "kafe.png",
+   "ilgili": [
+    "kapali-saha"
+   ],
+   "ozet": "Kapalı futbol sahasının yanındaki kafeterya ve bahçesi.",
+   "model": "Planı drone görüntüsünden çizildi; cephesi, masaları ve şemsiyeleri temsilîdir.",
+   "sokak": "viewpoint=39.1459089,34.1250654&heading=58"
   },
   {
    "id": "kafe-1",

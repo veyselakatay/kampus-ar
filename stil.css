@@ -92,7 +92,7 @@ body[data-mod=xr] #arayuz #etiketler button{pointer-events:none}
 #etiketler button.logo img{height:42px;max-width:56px;margin:0}
 #etiketler button.logo.odak img{height:auto;width:72px;max-width:72px}
 @media(max-width:860px){#etiketler button.logo img{height:34px;max-width:46px}#etiketler button.logo.odak img{width:58px}}
-#etiketler button.logo[data-tur=kafe] img{height:24px;max-width:26px}#etiketler button.logo[data-tur=kafe]::before{display:none}
+#etiketler button.logo[data-tur=kafe] img{height:26px;max-width:26px}#etiketler button.logo[data-tur=kafe]::before{display:none}
 #etiketler button.logo::before{background:#fff;box-shadow:0 0 2px rgb(14 59 61/.6)}
 #etiketler button.uzak .nokta{width:13px;height:13px;border:2px solid #fff;box-shadow:0 1px 4px rgb(14 59 61/.5)}
 #etiketler button.uzak::before{display:none}
