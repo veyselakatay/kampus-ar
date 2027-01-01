@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/controls/OrbitControls.js';
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js';
+import { geceKur } from './gece.js?v=2';
 
 const $ = s => document.querySelector(s);
 const ui = $('#arayuz'), video = $('#kamera'), durumEl = $('#durum');
@@ -17,7 +18,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 5, 9000);
 const controls = new OrbitControls(camera, renderer.domElement);
 Object.assign(controls, { enableDamping: !sakin, maxPolarAngle: 82 * derece, minDistance: 70, maxDistance: 4200, zoomToCursor: true });
-scene.add(new THREE.HemisphereLight(0xf4fbff, 0xc9b48e, 1.75));
+const gokIsik = new THREE.HemisphereLight(0xf4fbff, 0xc9b48e, 1.75); scene.add(gokIsik);
 const gunes = new THREE.DirectionalLight(0xffedd0, 2.5);
 renderer.shadowMap.autoUpdate = false;
 scene.add(gunes, gunes.target);
@@ -28,9 +29,8 @@ sahneKok.add(dunya); scene.add(sahneKok);
 
 const ODAK = 'merlab';         // açılışta ve AR'da ortaya gelen yapı: AHILAB - Teknoloji Transfer Ofisi
 let mod = 'harita', binalar = [], merkez, secili = null, tek = null, model = null;
-const dugumler = new Map();   // düğüm adı -> Object3D (o an gösterilen renk)
-const ciftler = new Map();    // düğüm adı -> { maket, gercek }; iki renkte çizilmiş yapılar
-let renk = 'maket';
+const dugumler = new Map();   // düğüm adı -> Object3D
+let gece = null, geceMi = false;   // gece.js: ışıklı gece görünümü
 const ALT = 10;                // arazi bloğunun model sıfırının altındaki kalınlığı (m)
 const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte', 'Fakülteler'], ['saglik', 'Sağlık', 'Sağlık'], ['yasam', 'Yerleşke', 'Yerleşke'], ['spor', 'Spor', 'Spor alanları'], ['yurt', 'Yurt', 'Yurtlar'], ['kafe', 'Kafe', 'Kafeler'], ['durak', 'Durak', 'Otobüs durakları'], ['atm', 'ATM', 'ATM’ler'], ['market', 'Market', 'Marketler'], ['diger', 'Diğer', 'Diğer yapılar']];
 const etiketler = new Map();  // id -> button
@@ -53,29 +53,28 @@ if (girisAcik) $('#giris').hidden = false;
 $('#giris-harita').onclick = () => { girisKapat(); const h = decodeURIComponent(location.hash.slice(1)); if (bul(h)) sec(h, true); };
 async function yukle() {
   durum('Kampüs yükleniyor…');
-  const inen = [0, 0], tam = [7.1e6, 6.1e6], ilerle = i => e => {   // dokular kampus.glb, geometri kampus.bin: aynı anda iner
+  const inen = [0, 0], tam = [8.4e6, 8.3e6], ilerle = i => e => {   // dokular kampus.glb, geometri kampus.bin: aynı anda iner
     inen[i] = e.loaded; if (e.total) tam[i] = e.total;
     if (girisAcik) $('#giris-ar span').textContent = `Yükleniyor %${Math.min(99, Math.round((inen[0] + inen[1]) / (tam[0] + tam[1]) * 100))}`;
   };
   THREE.Cache.enabled = true;   // GLTFLoader aynı .bin dosyasını ikinci kez indirmesin
-  const geo = new THREE.FileLoader().setResponseType('arraybuffer').loadAsync('model/kampus.bin', ilerle(1)); geo.catch(() => {});
+  const geo = new THREE.FileLoader().setResponseType('arraybuffer').loadAsync('model/kampus.bin?v=2', ilerle(1)); geo.catch(() => {});
   const [veri, gltf] = await Promise.all([
     fetch('binalar.json').then(r => { if (!r.ok) throw Error('binalar.json'); return r.json(); }),
-    new GLTFLoader().loadAsync('model/kampus.glb', ilerle(0))]);
+    new GLTFLoader().loadAsync('model/kampus.glb?v=2', ilerle(0))]);
   THREE.Cache.clear(); THREE.Cache.enabled = false;
   merkez = veri.merkez; binalar = veri.binalar; model = gltf.scene; dunya.add(model);
   model.updateMatrixWorld(true);
   for (const o of [...model.children]) {
-    const es = o.name.endsWith('_gercek'), ad = es ? o.name.slice(0, -7) : o.name;
-    if (es) { const m = model.getObjectByName(ad) || new THREE.Group(); ciftler.set(ad, { maket: m, gercek: o }); if (!m.parent) dugumler.set(ad, o); o.visible = false; } else dugumler.set(ad, o);
-    const bina = binalar.find(b => b.dugum === ad);
+    dugumler.set(o.name, o);
+    const bina = binalar.find(b => b.dugum === o.name);
     o.traverse(m => {
       if (!m.isMesh) return;
       m.castShadow = o.name !== 'zemin'; m.receiveShadow = true;
       if (bina) { m.userData.id = bina.id; m.material = m.material.clone(); }
       if (m.material.map) m.material.map.anisotropy = 8;
     });
-    if (bina && !es) {
+    if (bina) {
       const k = new THREE.Box3().setFromObject(o), c = k.getCenter(new THREE.Vector3());
       bina.kutu = k; bina.tepe = new THREE.Vector3(c.x, k.max.y + 3, c.z);
       bina.haritada = bina.enlem != null;
@@ -105,8 +104,9 @@ async function yukle() {
   $('#yapilar').innerHTML = TURLER.filter(([k]) => k && binalar.some(b => b.sinif === k)).map(([k, , ad]) => `<section data-tur="${k}"><h3>${ad}<span></span></h3><ul>${binalar.filter(b => b.sinif === k).map(satir).join('')}</ul></section>`).join('');
   for (const b of binalar) b._ara = sade([b.ad, b.tur, ...(TURLER.find(t => t[0] === b.sinif) || []), b.ozet, ...(b.bolumler?.liste || []), b.alt?.tur, ...(b.alt?.bolumler?.liste || [])].join(' '));
   suz();
-  let kayitli; try { kayitli = localStorage.getItem('renk'); } catch { /* gizli sekme */ }
-  renkSec(new URLSearchParams(location.search).get('renk') || kayitli, false); $('#renk').hidden = !ciftler.size;
+  gece = geceKur({ scene, dunya, model, binalar, isik: gltf.scene.userData.isik, gunes, gokIsik, renderer });
+  let kayitli; try { kayitli = localStorage.getItem('isik'); } catch { /* gizli sekme */ }
+  isikSec(new URLSearchParams(location.search).get('isik') || kayitli, false); $('#isik').hidden = false;
   izole(null); bakis('odak', true); durum('');
   const h = decodeURIComponent(location.hash.slice(1));
   if (girisAcik) {
@@ -145,16 +145,14 @@ $('#turler').onclick = e => {
 $('#yapilar').onclick = e => { const d = e.target.closest('button'); if (d) { listeAc(false); sec(d.dataset.id, true); } };
 $('#kuzey').onclick = () => { sec(null); if (tek) izole(null); bakis(null); };
 
-// Gerçek renk (drone görüntüsünden ölçülen çatılar) / maket rengi
-function renkSec(r, sakla = true) {
-  renk = r === 'maket' ? 'maket' : 'gercek';
-  const s = secili; if (s) vurgula(s, false);
-  for (const [ad, c] of ciftler) { c.maket.visible = c.gercek.visible = false; dugumler.set(ad, c[renk]); }
-  if (s) vurgula(s, true);
-  for (const d of $('#renk').children) d.setAttribute('aria-pressed', d.dataset.r === renk);
-  if (sakla) { izole(tek); try { localStorage.setItem('renk', renk); } catch { /* gizli sekme */ } }
+// Gündüz / gece
+function isikSec(r, sakla = true) {
+  geceMi = r === 'gece'; gece.ayarla(geceMi, !sakla || sakin); document.body.classList.toggle('gece', geceMi);
+  if (secili) vurgula(secili, true);
+  for (const d of $('#isik').children) d.setAttribute('aria-pressed', d.dataset.r === (geceMi ? 'gece' : 'gunduz'));
+  if (sakla) try { localStorage.setItem('isik', geceMi ? 'gece' : 'gunduz'); } catch { /* gizli sekme */ }
 }
-$('#renk').onclick = e => { const d = e.target.closest('button'); if (d) renkSec(d.dataset.r); };
+$('#isik').onclick = e => { const d = e.target.closest('button'); if (d) isikSec(d.dataset.r); };
 
 // Tek yapı ya da tüm kampüs görünür
 function izole(id) {
@@ -231,7 +229,7 @@ const GUVEN = {
 };
 function vurgula(id, ac) {
   const o = dugumler.get(bul(id)?.dugum);
-  o?.traverse(m => { if (m.isMesh) { m.userData.isi ??= m.material.emissive.getHex(); m.material.emissive.set(ac ? 0x0b8a8c : m.userData.isi); m.material.emissiveIntensity = ac ? .13 : 1; } });
+  o?.traverse(m => { if (m.isMesh) { m.userData.isi ??= m.material.emissive.getHex(); m.material.emissive.set(ac ? 0x0b8a8c : m.userData.isi); m.material.emissiveIntensity = ac ? (geceMi ? .035 : .13) : 1; } });
   etiketler.get(id)?.classList.toggle('secili', ac);
   $(`#yapilar button[data-id="${id}"]`)?.classList.toggle('secili', ac);
   if (ac) $(`#yapilar button[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest' });
@@ -412,8 +410,7 @@ function gorunum() {
   const yerinde = mod === 'yerinde'; sanal = !(kameraVar && yakin) || elle;   // elle yürürken kamera görüntüsü yer tutmaz, sahne tam çizilir
  
   const saydam = yerinde && !sanal;
-  const hepsi = new Set([...dugumler.values(), ...[...ciftler.values()].flatMap(c => [c.maket, c.gercek])]);
-  for (const o of hepsi) o.traverse(x => {
+  for (const o of dugumler.values()) o.traverse(x => {
     if (!x.isMesh) return;
     if (o.name === 'zemin') x.renderOrder = saydam ? -1 : 0;   // önce zemin: tepenin ardındaki yapı görünmesin
     const cam = x.material.userData.cam ??= x.material.transparent;   // sera camı her zaman saydam
@@ -446,7 +443,7 @@ const ekranda = m => { const v = new THREE.Vector3(0, 0, -1).applyMatrix4(m).pro
 let dokunan = [];
 const basili = new Set();   // sahneye basan parmaklar; panel ve düğmelerdekiler buraya girmez
 for (const t of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) ui.addEventListener(t, e => {
-  dokunan = mod === 'xr' ? [...e.touches].filter(d => !d.target.closest?.('#bilgi, footer, #arac, #renk')).map(d => ndc({ x: d.clientX, y: d.clientY })) : [];
+  dokunan = mod === 'xr' ? [...e.touches].filter(d => !d.target.closest?.('#bilgi, footer, #arac, #isik')).map(d => ndc({ x: d.clientX, y: d.clientY })) : [];
 }, { passive: true });
 function xrParmak(kare) {
   renderer.xr.updateCamera(camera);
@@ -493,7 +490,7 @@ async function xrBaslat(id) {
   hitKaynak = await s.requestHitTestSource({ space: await s.requestReferenceSpace('viewer') });
   durum('Telefonu yavaşça masaya doğru gezdirin');
 }
-for (const el of [$('#bilgi'), $('footer'), $('#arac'), $('#renk')]) el.addEventListener('beforexrselect', e => e.preventDefault());
+for (const el of [$('#bilgi'), $('footer'), $('#arac'), $('#isik')]) el.addEventListener('beforexrselect', e => e.preventDefault());
 
 // WebXR yoksa (iPhone vb.): kamera görüntüsü + hareket algılayıcısı
 let akis = null;
@@ -536,7 +533,7 @@ function yonUygula() { if (yon) camera.quaternion.copy(yon).premultiply(qY.setFr
 
 // ---------- kampüste: GPS + pusula ----------
 // Yükseklikler Kampüsteyim ilk açılırken 1 metrelik tablolara dökülür; yürürken üç boyutlu ağ taranmaz
-const TX = -994, TZ = -674, TW = 1708, TH = 1900, tablolar = {};
+const TX = -994, TZ = -674, TW = 1708, TH = 1900;
 let tZemin = null, tYapi = null;
 function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en üst yüzeyi
   const T = new Float32Array(TW * TH).fill(-Infinity), ters = dunya.matrixWorld.clone().invert(), M = new THREE.Matrix4(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
@@ -564,7 +561,7 @@ function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en
 }
 function tablolariKur() {
   dunya.updateWorldMatrix(true, true);
-  tZemin ??= tabloYap(['zemin']); tYapi = tablolar[renk] ??= tabloYap([...binalar.filter(b => b.haritada).flatMap(b => [b.dugum, ...(b.parca || []).filter(p => ['sera_teknik', 'tto_on_yol', 'cami_tackapi'].includes(p))]), 'cevre_yapilar', 'sinir_duvari']);
+  tZemin ??= tabloYap(['zemin']); tYapi ??= tabloYap([...binalar.filter(b => b.haritada).flatMap(b => [b.dugum, ...(b.parca || []).filter(p => ['sera_teknik', 'tto_on_yol', 'cami_tackapi'].includes(p))]), 'cevre_yapilar', 'sinir_duvari']);
 }
 function zeminY(x, z) {   // arazi yüzeyinin o noktadaki yüksekliği (blok dışında en yakın kenar)
   x = THREE.MathUtils.clamp(x, -988, 708) - TX; z = THREE.MathUtils.clamp(z, -668, 1220) - TZ;
@@ -732,6 +729,7 @@ renderer.setAnimationLoop((t, kare) => {
     if (p) { if (!nisan.visible) durum('Yerleştirmek için ekrana dokunun'); nisan.matrix.fromArray(p.transform.matrix); }
     nisan.visible = !!p;
   } else if (kare && yerlesti && oturum) xrParmak(kare);
+  gece?.kare(dt, { tek, sema: tek && bul(tek).dugum, gokVar: mod === 'harita' || mod === 'yerinde' && sanal });
   renderer.render(scene, camera);
   if (model) etiketle();
 });

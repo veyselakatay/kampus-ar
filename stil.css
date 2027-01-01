@@ -10,6 +10,8 @@
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;color:var(--murekkep);font:16px/1.5 Hanken,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:linear-gradient(#b9d6dc 0,#dfeae6 46%,#efe6d3 100%)}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(#050b1c 0,#0d1a36 38%,#24365a 62%,#1a2338 100%);opacity:0;transition:opacity .8s linear}body.gece::before{opacity:1}
+@media(prefers-reduced-motion:reduce){body::before{transition:none}}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #sahne,#kamera{position:fixed;inset:0;width:100%;height:100%}
 #kamera{object-fit:cover}
@@ -68,11 +70,11 @@ footer{position:absolute;left:var(--sol);right:0;bottom:calc(30px + env(safe-are
 footer button,#arac button{box-shadow:var(--golge)}
 #b-liste{display:none}
 #arac{position:absolute;left:0;right:0;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;gap:6px;justify-content:center;pointer-events:none!important;z-index:2}
-#renk{position:absolute;left:calc(var(--sol) + 16px);bottom:30px;display:flex;gap:4px;padding:4px;background:var(--kagit);border-radius:12px;box-shadow:var(--golge);z-index:2;pointer-events:auto}
-#renk button{min-height:40px;padding:0 13px;font-size:14px;border-radius:9px;white-space:nowrap}
-#renk button[aria-pressed=true]{background:var(--gece);color:#fff}
-body:not([data-mod=harita]) #renk{left:50%;transform:translateX(-50%);bottom:calc(152px + env(safe-area-inset-bottom))}
-body[data-mod=yerinde] #renk{display:none}
+#isik{position:absolute;left:calc(var(--sol) + 16px);bottom:30px;display:flex;gap:4px;padding:4px;background:var(--kagit);border-radius:12px;box-shadow:var(--golge);z-index:2;pointer-events:auto}
+#isik button{min-height:40px;padding:0 13px;font-size:14px;border-radius:9px;white-space:nowrap}
+#isik button[aria-pressed=true]{background:var(--gece);color:#fff}
+body:not([data-mod=harita]) #isik{left:50%;transform:translateX(-50%);bottom:calc(152px + env(safe-area-inset-bottom))}
+body[data-mod=yerinde] #isik{display:none}
 body:not([data-mod=harita]) #etiketler button{touch-action:none}
 body[data-mod=xr] #arayuz{pointer-events:auto;touch-action:none}
 body[data-mod=xr] #arayuz #etiketler button{pointer-events:none}
@@ -180,9 +182,9 @@ body:not([data-mod=harita]) #durum{left:50%}
  .panel-acik #b-panel{left:286px;background:var(--gece-2);color:var(--gece-metin);box-shadow:none}
  .panel-acik #b-panel:hover{background:var(--gece-cizgi)}
  .panel-acik #b-panel svg{transform:scaleX(-1)}
- footer,#renk{transition:left .26s ease-out}
+ footer,#isik{transition:left .26s ease-out}
 }
-@media(min-width:861px) and (max-width:1180px){body[data-mod=harita] #renk{bottom:90px}#durum{top:96px}}
+@media(min-width:861px) and (max-width:1180px){body[data-mod=harita] #isik{bottom:90px}#durum{top:96px}}
 @media(max-width:860px){
  #rehber{width:auto;right:0;bottom:auto;background:none;color:var(--murekkep);z-index:3;pointer-events:none!important}
  #marka{left:10px;right:10px;width:auto;top:calc(10px + env(safe-area-inset-top));height:64px}
@@ -202,8 +204,8 @@ body:not([data-mod=harita]) #durum{left:50%}
  #b-cik{flex-direction:row;flex:none;max-width:none;min-height:50px;font-size:16px;padding:0 20px;border-radius:14px}
  footer svg{width:23px;height:23px}
  #kuzey{bottom:112px;right:12px}
- #renk{left:12px;bottom:calc(112px + env(safe-area-inset-bottom))}
- #renk button{padding:0 10px}
+ #isik{left:12px;bottom:calc(112px + env(safe-area-inset-bottom))}
+ #isik button{padding:0 10px}
  #atif{left:0;right:0;text-align:center;font-size:11px;border-radius:0}
  #durum{left:50%;top:calc(92px + env(safe-area-inset-top))}
  #bilgi{left:0;right:0;top:auto;bottom:0;width:auto;max-height:56%;border-radius:20px 20px 0 0;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
