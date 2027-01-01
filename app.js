@@ -32,7 +32,7 @@ const dugumler = new Map();   // düğüm adı -> Object3D (o an gösterilen ren
 const ciftler = new Map();    // düğüm adı -> { maket, gercek }; iki renkte çizilmiş yapılar
 let renk = 'maket';
 const ALT = 10;                // arazi bloğunun model sıfırının altındaki kalınlığı (m)
-const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte'], ['saglik', 'Sağlık'], ['yasam', 'Yerleşke'], ['spor', 'Spor'], ['yurt', 'Yurt'], ['kafe', 'Kafe'], ['diger', 'Diğer']];
+const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte'], ['saglik', 'Sağlık'], ['yasam', 'Yerleşke'], ['spor', 'Spor'], ['yurt', 'Yurt'], ['kafe', 'Kafe'], ['durak', 'Durak'], ['diger', 'Diğer']];
 const etiketler = new Map();  // id -> button
 
 let durumZaman;
@@ -616,7 +616,8 @@ $('#b-yerinde').onclick = async () => {
 
 // ---------- etiketler ----------
 let markaKutu = [0, 0, 0, 0];
-const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2, kafe: 5 };
+const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2, kafe: 5, durak: 6 };
+const ufak = b => b.sinif === 'kafe' || b.sinif === 'durak';   // yalnız küçük simgesi olan, yaklaşınca görünen yerler
 const v = new THREE.Vector3(), kd = new THREE.Vector3();
 // Genel görünümde logo (logosu olmayan yapıda küçük nokta), ilk yakınlaştırmadan sonra isim. İsim sığmıyorsa logo kalır.
 const YAKIN = 2.5;   // Kampüsteyim'de isim eşiği: yapının bir metresi ekranda kaç piksel
@@ -633,20 +634,20 @@ function etiketle() {
   const pay = H / 2 * camera.projectionMatrix.elements[5] * sahneKok.scale.x; zoomBak(pay);
   for (const b of binalar) {
     const o = dugumler.get(b.dugum), e = etiketler.get(b.id);
-    if (!o && !b.yer || !sahneKok.visible || b.guven === 'adsiz' && b.id !== secili || b.sinif === 'kafe' && mod !== 'yerinde' && !zoomlu && b.id !== secili || (tek ? tek !== b.id : !b.haritada)) {   // kafeler yaklaşınca görünür
+    if (!o && !b.yer || !sahneKok.visible || b.guven === 'adsiz' && b.id !== secili || (ufak(b) || b.ikonsuz) && mod !== 'yerinde' && !zoomlu && b.id !== secili && tek !== b.id || (tek ? tek !== b.id : !b.haritada)) {   // kafe, durak ve kapı adları yaklaşınca görünür
       e.hidden = true; continue; }
     v.copy(b.tepe); if (mod === 'yerinde') v.y += 6; dunya.localToWorld(v);
     const uz = v.distanceTo(kd); v.project(camera);
     if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (mod === 'harita' && W > 860 ? 340 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
-    const ppm = pay / uz; b.isimli = tek === b.id || b.id === secili || b.sinif !== 'kafe' && (mod === 'yerinde' ? ppm > YAKIN * (b.isimli ? .92 : 1) : zoomlu);   // eşikte gidip gelmesin
+    const ppm = pay / uz; b.isimli = tek === b.id || b.id === secili || !ufak(b) && (mod === 'yerinde' ? ppm > YAKIN * (b.isimli ? .92 : 1) : zoomlu);   // eşikte gidip gelmesin
     sira.push({ b, e, uz, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
   }
-  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : s.b.logo && s.b.logo !== 'ahievran' && s.b.sinif !== 'kafe' ? -1e6 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
+  const puan = s => (s.b.id === secili ? -1e9 : s.b.id === ODAK ? -1e8 : s.b.id === 'mta' ? -1e7 : s.b.logo && s.b.logo !== 'ahievran' && !ufak(s.b) ? -1e6 : 0) + (ONCE[s.b.sinif] ?? 3) * 1e5 + s.uz;
   sira.sort((a, b) => puan(a) - puan(b));
   for (const s of sira) {
-    const { b, e } = s, ad = esc(b.kisa || b.ad), im = b.logo ? `<img src="${logoYolu(b)}" alt="">` : '<i class="nokta"></i>', kucuk = b.logo ? 'logo' : 'uzak';
+    const { b, e } = s, ad = esc(b.kisa || b.ad), im = b.ikonsuz ? '' : b.logo ? `<img src="${logoYolu(b)}" alt="">` : '<i class="nokta"></i>', kucuk = b.logo ? 'logo' : 'uzak';
     let sigdi = false;
-    for (const bicim of b.isimli ? ['isim', kucuk] : [kucuk]) {
+    for (const bicim of b.ikonsuz ? b.isimli ? ['isim'] : [] : b.isimli ? ['isim', kucuk] : [kucuk]) {
       const ic = bicim === 'isim' ? im + `<b>${ad}</b>` + (mod === 'yerinde' ? `<small>${Math.round(s.uz / 5) * 5} m</small>` : '') : im, olcu = e._olcu ??= new Map();
       const giy = () => {
         if (e._ic === ic) return;

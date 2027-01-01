@@ -1204,7 +1204,7 @@
    "boylam": 34.125357,
    "kot": "1.049",
    "logo": "ahievran",
-   "sokak": "viewpoint=39.1446145,34.1258667&heading=234"
+   "sokak": "viewpoint=39.1445279,34.125911&heading=245"
   },
   {
    "id": "ftr",
@@ -1779,6 +1779,35 @@
    "sokak": "viewpoint=39.1432838,34.1235907&heading=32"
   },
   {
+   "id": "ahi-store",
+   "dugum": "ahi_store",
+   "maket": 0,
+   "sinif": "yasam",
+   "ad": "Ahi Store",
+   "tur": "Mağaza, yapımı sürüyor",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enlem": 39.144897,
+   "boylam": 34.124309,
+   "kot": "1.054",
+   "not": "",
+   "enaz": 26,
+   "bakis": [
+    0.95,
+    0.5,
+    0.75
+   ],
+   "ilgili": [
+    "spor-salonu",
+    "ydyo"
+   ],
+   "ozet": "Spor salonunun önünde, ana yol kenarındaki mağaza. Yapımı sürüyor; model bitmiş hâlini gösteriyor.",
+   "model": "Planı ve çatısı drone görüntüsünden, cephesi fotoğraftan çizildi. Vitrin camları, kapı ve tabela temsilîdir.",
+   "logo": "ahievran",
+   "sokak": "viewpoint=39.1448295,34.1244348&heading=305"
+  },
+  {
    "id": "mta",
    "dugum": "maket_01b",
    "maket": 1,
@@ -1968,7 +1997,7 @@
    "gecit": true,
    "ozet": "Kampüsün doğu girişi. Ortadaki kulenin iki yanından araç geçer; taş yüzeyleri Selçuklu motifleri ve turkuaz çinilerle süslü.",
    "model": "Üniversitenin fotoğrafından çizildi; yeri ve genişliği drone görüntüsünden ölçüldü.",
-   "logo": "ahievran",
+   "ikonsuz": true,
    "sokak": "viewpoint=39.1422765,34.1270179"
   },
   {
@@ -1997,7 +2026,7 @@
    "gecit": true,
    "ozet": "Üzerinde “Merkez Yerleşke” yazan kemerli kapı. İki büyük kemerden araçlar, yanlardaki küçük kemerlerden yayalar geçer.",
    "model": "Fotoğraftan çizildi; yeri ve genişliği drone görüntüsünden ölçüldü.",
-   "logo": "ahievran",
+   "ikonsuz": true,
    "sokak": "viewpoint=39.1460935,34.1295653"
   },
   {
@@ -2026,7 +2055,7 @@
    "gecit": true,
    "ozet": "Kampüsün kuzey girişi, stadyumun batısında. Doğu kapısıyla aynı mimaride.",
    "model": "Doğu kapısının fotoğrafından çizildi; bu girişteki yola sığacak ölçüdedir, boyutu temsilîdir.",
-   "logo": "ahievran",
+   "ikonsuz": true,
    "sokak": "viewpoint=39.1456979,34.1195558"
   },
   {
@@ -2129,7 +2158,7 @@
    "boylam": 34.123873,
    "kot": "1.053",
    "logo": "ahievran",
-   "sokak": "viewpoint=39.1459089,34.1250654&heading=244"
+   "sokak": "viewpoint=39.1448295,34.1244348&heading=325"
   },
   {
    "id": "kapali-saha",
@@ -2456,6 +2485,78 @@
    "enlem": 39.143195,
    "boylam": 34.121293,
    "sokak": "viewpoint=39.1433139,34.1215942&heading=243"
+  },
+  {
+   "id": "durak-1",
+   "dugum": "durak_1",
+   "maket": 0,
+   "sinif": "durak",
+   "ad": "Otobüs Durağı",
+   "tur": "Ana yolda, Ahi Store’un karşısında",
+   "enaz": 20,
+   "bakis": [
+    -0.75,
+    0.5,
+    -0.9
+   ],
+   "ozet": "Kırşehir Belediyesinin otobüs durağı.",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "logo": "durak.png",
+   "model": "Yeri drone görüntüsünden, biçimi fotoğraftan alındı.",
+   "enlem": 39.144506,
+   "boylam": 34.124166,
+   "not": "",
+   "sokak": "viewpoint=39.1446778,34.1241422&heading=174"
+  },
+  {
+   "id": "durak-2",
+   "dugum": "durak_2",
+   "maket": 0,
+   "sinif": "durak",
+   "ad": "Otobüs Durağı",
+   "tur": "Yabancı Diller Yüksekokulunun önünde",
+   "enaz": 20,
+   "bakis": [
+    1,
+    0.5,
+    -0.35
+   ],
+   "ozet": "Kırşehir Belediyesinin otobüs durağı.",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "logo": "durak.png",
+   "model": "Yeri drone görüntüsünden, biçimi fotoğraftan alındı.",
+   "enlem": 39.144055,
+   "boylam": 34.125985,
+   "not": "",
+   "sokak": "viewpoint=39.1445279,34.125911&heading=173"
+  },
+  {
+   "id": "durak-3",
+   "dugum": "durak_3",
+   "maket": 0,
+   "sinif": "durak",
+   "ad": "Otobüs Durağı",
+   "tur": "Spor salonunun doğusundaki yolda",
+   "enaz": 20,
+   "bakis": [
+    1,
+    0.5,
+    -0.35
+   ],
+   "ozet": "Kırşehir Belediyesinin otobüs durağı.",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "logo": "durak.png",
+   "model": "Yeri drone görüntüsünden, biçimi fotoğraftan alındı.",
+   "enlem": 39.145519,
+   "boylam": 34.125181,
+   "not": "",
+   "sokak": "viewpoint=39.145571,34.1252874&heading=238"
   },
   {
    "id": "kres",
