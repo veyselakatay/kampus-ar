@@ -9,6 +9,8 @@ const ortak = {
   uStad: { value: new THREE.Vector4(0, 0, 1, 0) }, uStadR: { value: new THREE.Vector2(1, 1) }, uOlcek: { value: 1 }, uBoy: { value: 800 }
 };
 const PENCERE = /^(cephe_|oy_|tp_cam|ne_(uzun|uc|sosyal)|kf_cephe|sr_bina|st_(on|yan|arka)|ak_kafe_on|ks_alin|cp_(tt|yd|ii|sp|zi|fe|mu|re|eg|ti|ko|ft|ss|ky|gs|kt)_)/;
+// Camı çok olan yapılar: pencerelerinin az bir kısmı, kısık yanar (eğitim, yemekhane, mühendislik, fizik tedavi, yabancı diller)
+const KISIK = new Set(['maket_04', 'bina_19', 'maket_03', 'maket_06', 'maket_07']);
 const KENDI = /yazi|tabela|_tab$|sign|^a101_on|^c_a101|^ak_.*(ust|ic)$|^ak_corba|^tp_totem|^cp_logo/;
 
 const VERTEX = `
@@ -30,7 +32,7 @@ if (uGece > .001) {
       vec3 c = sqrt(clamp(gD, 0., 1.)); float gP = smoothstep(.015, .09, max(c.b, c.g) - c.r) * (1. - smoothstep(.5, .68, dot(c, vec3(.3, .5, .2)))) * gDik;
       vec2 gK = vec2(floor(gU / 3.1), floor(gV / 3.3)); float r = fract(sin(dot(gK, vec2(12.99, 78.23)) + uTaban * 3.7 + floor(gN.x * 3.) * 5.1) * 43758.5);
       vec3 gR = mix(vec3(1., .66, .30), vec3(1., .88, .66), fract(r * 7.3));
-      gI = mix(gI, gR * (.5 + .45 * fract(r * 13.7)) * (.62 + .55 * fract(gV / 3.3)) * (.6 + 1.3 * dot(c, vec3(.3, .5, .2))), gP * step(.42, r)) ;
+      gI = mix(gI, gR * (.5 + .45 * fract(r * 13.7)) * (.62 + .55 * fract(gV / 3.3)) * (.6 + 1.3 * dot(c, vec3(.3, .5, .2))), gP * step(1. - uYanan.x, r) * uYanan.y);
     }
   }
   gI += uKendi * max(gD, vec3(.02)) * 1.15;
@@ -39,11 +41,11 @@ if (uGece > .001) {
 
 function malzeme(m, u) {
   if (m.userData.gece) return; m.userData.gece = true;
-  const k = { uCephe: { value: +!!u.cephe }, uPencere: { value: +!!u.pencere }, uKendi: { value: u.kendi || 0 }, uTaban: { value: u.taban || 0 }, uBoyu: { value: u.boy || 7 }, uRenk: { value: new THREE.Color(u.renk || 0xffb566) } };
+  const k = { uCephe: { value: +!!u.cephe }, uPencere: { value: +!!u.pencere }, uKendi: { value: u.kendi || 0 }, uTaban: { value: u.taban || 0 }, uBoyu: { value: u.boy || 7 }, uYanan: { value: u.kisik ? new THREE.Vector2(.16, .5) : new THREE.Vector2(.58, 1) }, uRenk: { value: new THREE.Color(u.renk || 0xffb566) } };
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, ortak, k);
     s.vertexShader = 'uniform mat4 uTers; varying vec3 vGeceP;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>' + VERTEX);
-    s.fragmentShader = `uniform float uGece, uCephe, uPencere, uKendi, uTaban, uBoyu; uniform vec3 uRenk; uniform sampler2D uIsik, uYer; uniform vec4 uKutu, uYerKutu, uStad; uniform vec2 uStadR; uniform mat4 uTers; varying vec3 vGeceP;\n` + s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + PARCA);
+    s.fragmentShader = `uniform float uGece, uCephe, uPencere, uKendi, uTaban, uBoyu; uniform vec3 uRenk; uniform vec2 uYanan; uniform sampler2D uIsik, uYer; uniform vec4 uKutu, uYerKutu, uStad; uniform vec2 uStadR; uniform mat4 uTers; varying vec3 vGeceP;\n` + s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + PARCA);
   };
   m.customProgramCacheKey = () => 'gece'; m.needsUpdate = true;   // yükleme sürerken bir kez çizilmiş olabilir
 }
@@ -124,7 +126,7 @@ export function geceKur({ scene, dunya, model, binalar, isik, gunes, gokIsik, re
     o.traverse(x => {
       if (!x.isMesh) return; if (bina && !sahip.has(o.name)) x.material = x.material.clone(); const ad = x.material.name;
       malzeme(x.material, {
-        cephe: bina && o.name !== 'sera', pencere: PENCERE.test(ad), taban: y, boy: cami ? 24 : 7, renk: cami ? 0xffd08a : 0xffb566,
+        cephe: bina && o.name !== 'sera', pencere: PENCERE.test(ad), kisik: KISIK.has(o.name), taban: y, boy: cami ? 24 : 7, renk: cami ? 0xffd08a : 0xffb566,
         kendi: ad === 'm_lamba' ? 3 : KENDI.test(ad) ? 1 : /^(sr_cam|sr_cati)$/.test(ad) ? .5 : /^(c_membran|dk_cam)$/.test(ad) ? .35 : 0
       });
     });

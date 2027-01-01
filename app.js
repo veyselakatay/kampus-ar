@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/controls/OrbitControls.js';
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js';
-import { geceKur } from './gece.js?v=2';
+import { geceKur } from './gece.js?v=3';
 
 const $ = s => document.querySelector(s);
 const ui = $('#arayuz'), video = $('#kamera'), durumEl = $('#durum');
