@@ -266,55 +266,67 @@ function sec(id, git = false) {
    ${kul('Lisansüstü programlar', b.lisansustu)}${kul('Bunları biliyor muydunuz?', b.notlar)}
    ${b.yer ? '' : `<details><summary>Model ve kaynaklar</summary><p>${esc(b.model)}${b.kot ? ` Zemin kotu yaklaşık ${esc(b.kot)} m.` : ''}</p><p>${GUVEN[b.guven]} ${esc(uyar ? '' : b.not || '')}</p>
    <ul>${b.kaynak.map(([a, u]) => `<li>${u ? dis(u, esc(a)) : esc(a)}</li>`).join('')}</ul></details>`}</div>`;
-  p.hidden = false; panelKur();
+  p.hidden = false; bilgiCek.kur();
   p.querySelector('.kapat').onclick = () => sec(null);
   for (const d of p.querySelectorAll('[data-git]')) d.onclick = () => sec(d.dataset.git, true);
   p.querySelector('[data-is=tek-ar]')?.addEventListener('click', () => arBaslat(id));
 }
-// Bilgi penceresi: tutamaktan (ya da içerik en üstteyken) aşağı çekilince küçülür, yukarı çekilince büyür
-let panelHal = 'orta', cekis = null, cekildi = 0;
-const panel = $('#bilgi');
-function panelBoy(h) {
-  const bas = panel.querySelector('.bas'), ic = panel.querySelector('.ic'), dar = innerWidth <= 860;
-  let boy = 0; for (const x of ic.children) boy = Math.max(boy, x.offsetTop + x.offsetHeight);
-  const alt = parseFloat(getComputedStyle(panel).paddingBottom) || 0, icerik = boy + 24 + alt, tam = Math.min(icerik, innerHeight - (dar ? 84 : 118));
-  const tur = bas.querySelector('.tur').offsetHeight;   // küçükken tür satırı gizlenir
-  return h === 'kucuk' ? bas.offsetHeight - (tur && tur + 4) + alt : h === 'tam' ? tam : Math.min(tam, dar ? innerHeight * .56 : tam);
-}
-function panelAyarla(h) { panelHal = h; panel.style.maxHeight = 'none'; panel.style.height = panelBoy(h) + 'px'; panel.classList.toggle('kucuk', h === 'kucuk'); }
-function panelKur() { panel.classList.add('surukle'); panelAyarla('orta'); panel.offsetHeight; panel.classList.remove('surukle'); }
-const cekBasla = (x, y, bas) => { cekis = { x, y0: y, y, t: performance.now(), hiz: 0, h: panel.offsetHeight, bas, acik: false }; };
-function cek(x, y) {   // true: pencere hareket ediyor, içerik kaymasın
-  const c = cekis; if (!c) return false;
-  const dy = y - c.y0;
-  if (!c.acik) {
-    if (Math.abs(dy) < 6 && Math.abs(x - c.x) < 6) return false;
-    if (!c.bas && (Math.abs(x - c.x) > Math.abs(dy) || dy < 0 || panel.querySelector('.ic').scrollTop > 0)) { cekis = null; return false; }
-    c.acik = true; panel.classList.add('surukle');
+// Alttan açılan pencere (bilgi, telefonda ayrıca yapı listesi): tutamaktan ya da içerik en üstteyken aşağı çekilince küçülür, yukarı çekilince büyür
+function cekmece(el, { bas, ic, boy, etkin = () => true }) {
+  let hal = 'orta', c = null, cekildi = 0;
+  const acik = () => !el.hidden && etkin();
+  function ayarla(h) { hal = h; el.style.maxHeight = 'none'; el.style.height = boy(h) + 'px'; el.classList.toggle('kucuk', h === 'kucuk'); }
+  const basla = (x, y, b) => { c = { x, y0: y, y, t: performance.now(), hiz: 0, h: el.offsetHeight, bas: b, acik: false }; };
+  function cek(x, y) {   // true: pencere hareket ediyor, içerik kaymasın
+    if (!c) return false;
+    const dy = y - c.y0;
+    if (!c.acik) {
+      if (Math.abs(dy) < 6 && Math.abs(x - c.x) < 6) return false;
+      if (!c.bas && (Math.abs(x - c.x) > Math.abs(dy) || dy < 0 || el.querySelector(ic).scrollTop > 0)) { c = null; return false; }
+      c.acik = true; el.classList.add('surukle');
+    }
+    const t = performance.now(); c.hiz = (y - c.y) / Math.max(1, t - c.t) * .6 + c.hiz * .4; c.y = y; c.t = t;
+    el.style.maxHeight = 'none'; el.style.height = THREE.MathUtils.clamp(c.h - dy, boy('kucuk'), boy('tam')) + 'px';
+    return true;
   }
-  const t = performance.now(); c.hiz = (y - c.y) / Math.max(1, t - c.t) * .6 + c.hiz * .4; c.y = y; c.t = t;
-  panel.style.maxHeight = 'none'; panel.style.height = THREE.MathUtils.clamp(c.h - dy, panelBoy('kucuk'), panelBoy('tam')) + 'px';
-  return true;
+  function bitir() {
+    const k = c; c = null; if (!k?.acik) return;
+    cekildi = performance.now(); el.classList.remove('surukle');
+    const S = ['kucuk', 'orta', 'tam'], h = el.offsetHeight, uzak = s => Math.abs(boy(s) - h);
+    let s = S.reduce((a, b) => uzak(b) < uzak(a) ? b : a);
+    if (Math.abs(k.hiz) > .45) { const aday = S.filter(d => k.hiz > 0 ? boy(d) < h - 2 : boy(d) > h + 2); if (aday.length) s = k.hiz > 0 ? aday.at(-1) : aday[0]; }
+    ayarla(s);
+  }
+  const basta = e => e.target.closest(bas) && !e.target.closest('.kapat');
+  el.addEventListener('touchstart', e => { if (!acik()) return; if (e.touches.length > 1) return bitir(); if (!e.target.closest('.kapat')) basla(e.touches[0].clientX, e.touches[0].clientY, !!e.target.closest(bas)); }, { passive: true });
+  el.addEventListener('touchmove', e => { if (cek(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false });
+  el.addEventListener('touchend', bitir); el.addEventListener('touchcancel', bitir);
+  el.addEventListener('mousedown', e => { if (acik() && basta(e)) { basla(e.clientX, e.clientY, true); e.preventDefault(); } });
+  addEventListener('mousemove', e => { if (c) cek(e.clientX, e.clientY); }); addEventListener('mouseup', bitir);
+  el.addEventListener('click', e => { if (acik() && basta(e) && performance.now() - cekildi > 350) ayarla(hal === 'kucuk' ? 'orta' : 'kucuk'); });
+  const tazele = () => { if (acik()) ayarla(hal); else if (!etkin()) { el.style.height = el.style.maxHeight = ''; el.classList.remove('kucuk'); } };
+  addEventListener('resize', tazele);
+  return { ayarla, tazele, kur() { el.classList.add('surukle'); ayarla('orta'); el.offsetHeight; el.classList.remove('surukle'); } };
 }
-function cekBitir() {
-  const c = cekis; cekis = null; if (!c?.acik) return;
-  cekildi = performance.now(); panel.classList.remove('surukle');
-  const S = ['kucuk', 'orta', 'tam'], h = panel.offsetHeight, uzak = s => Math.abs(panelBoy(s) - h);
-  let s = S.reduce((a, b) => uzak(b) < uzak(a) ? b : a);
-  if (Math.abs(c.hiz) > .45) { const aday = S.filter(k => c.hiz > 0 ? panelBoy(k) < h - 2 : panelBoy(k) > h + 2); if (aday.length) s = c.hiz > 0 ? aday.at(-1) : aday[0]; }
-  panelAyarla(s);
-}
-panel.addEventListener('touchstart', e => { if (e.touches.length > 1) return cekBitir(); if (!e.target.closest('.kapat')) cekBasla(e.touches[0].clientX, e.touches[0].clientY, !!e.target.closest('.bas')); }, { passive: true });
-panel.addEventListener('touchmove', e => { if (cek(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false });
-panel.addEventListener('touchend', cekBitir); panel.addEventListener('touchcancel', cekBitir);
-panel.addEventListener('mousedown', e => { if (e.target.closest('.bas') && !e.target.closest('.kapat')) { cekBasla(e.clientX, e.clientY, true); e.preventDefault(); } });
-addEventListener('mousemove', e => { if (cekis) cek(e.clientX, e.clientY); }); addEventListener('mouseup', cekBitir);
-panel.addEventListener('click', e => { if (e.target.closest('.bas') && !e.target.closest('.kapat') && performance.now() - cekildi > 350) panelAyarla(panelHal === 'kucuk' ? 'orta' : 'kucuk'); });
-panel.addEventListener('toggle', () => { if (!panel.hidden) panelAyarla(panelHal); }, true);
-addEventListener('resize', () => { if (!panel.hidden) panelAyarla(panelHal); });
-function listeAc(ac) { $('#rehber').classList.toggle('acik', ac); $('#b-liste').setAttribute('aria-expanded', ac); }
+const panel = $('#bilgi'), rehber = $('#rehber'), YARIM = .56;   // YARIM: açılan pencerenin telefonda kapladığı ekran payı
+const bilgiCek = cekmece(panel, {
+  bas: '.bas', ic: '.ic', boy(h) {
+    const bas = panel.querySelector('.bas'), ic = panel.querySelector('.ic'), dar = innerWidth <= 860;
+    let boy = 0; for (const x of ic.children) boy = Math.max(boy, x.offsetTop + x.offsetHeight);
+    const alt = parseFloat(getComputedStyle(panel).paddingBottom) || 0, icerik = boy + 24 + alt, tam = Math.min(icerik, innerHeight - (dar ? 84 : 118));
+    const tur = bas.querySelector('.tur').offsetHeight;   // küçükken tür satırı gizlenir
+    return h === 'kucuk' ? bas.offsetHeight - (tur && tur + 4) + alt : h === 'tam' ? tam : Math.min(tam, dar ? innerHeight * YARIM : tam);
+  }
+});
+panel.addEventListener('toggle', bilgiCek.tazele, true);
+const listeCek = cekmece(rehber, {
+  bas: 'header', ic: '#yapilar', etkin: () => innerWidth <= 860 && rehber.classList.contains('acik'),
+  boy: h => h === 'kucuk' ? rehber.querySelector('header').offsetHeight + (parseFloat(getComputedStyle(rehber).paddingBottom) || 0) : h === 'tam' ? innerHeight - 84 : innerHeight * YARIM
+});
+function listeAc(ac) { rehber.classList.toggle('acik', ac); $('#b-liste').setAttribute('aria-expanded', ac); if (ac) listeCek.kur(); else listeCek.tazele(); }
 $('#b-liste').onclick = () => { sec(null); listeAc(true); };
 $('#rehber-kapat').onclick = () => listeAc(false);
+$('#arama input').addEventListener('focus', () => { if (innerWidth <= 860 && rehber.classList.contains('acik')) listeCek.ayarla('tam'); });   // klavye listeyi örtmesin
 addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#rehber').classList.contains('acik')) listeAc(false); else sec(null); } });
 
 // ---------- dokunma ----------
