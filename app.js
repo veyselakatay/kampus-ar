@@ -32,7 +32,7 @@ const dugumler = new Map();   // düğüm adı -> Object3D (o an gösterilen ren
 const ciftler = new Map();    // düğüm adı -> { maket, gercek }; iki renkte çizilmiş yapılar
 let renk = 'maket';
 const ALT = 10;                // arazi bloğunun model sıfırının altındaki kalınlığı (m)
-const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte', 'Fakülteler'], ['saglik', 'Sağlık', 'Sağlık'], ['yasam', 'Yerleşke', 'Yerleşke'], ['spor', 'Spor', 'Spor alanları'], ['yurt', 'Yurt', 'Yurtlar'], ['kafe', 'Kafe', 'Kafeler'], ['durak', 'Durak', 'Otobüs durakları'], ['atm', 'ATM', 'ATM’ler'], ['diger', 'Diğer', 'Diğer yapılar']];
+const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte', 'Fakülteler'], ['saglik', 'Sağlık', 'Sağlık'], ['yasam', 'Yerleşke', 'Yerleşke'], ['spor', 'Spor', 'Spor alanları'], ['yurt', 'Yurt', 'Yurtlar'], ['kafe', 'Kafe', 'Kafeler'], ['durak', 'Durak', 'Otobüs durakları'], ['atm', 'ATM', 'ATM’ler'], ['market', 'Market', 'Marketler'], ['diger', 'Diğer', 'Diğer yapılar']];
 const etiketler = new Map();  // id -> button
 
 let durumZaman;
@@ -649,8 +649,8 @@ $('#b-yerinde').onclick = async () => {
 
 // ---------- etiketler ----------
 let markaKutu = [0, 0, 0, 0];
-const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2, kafe: 5, durak: 6, atm: 6 };
-const ufak = b => ['kafe', 'durak', 'atm'].includes(b.sinif);   // yalnız küçük simgesi olan, yaklaşınca görünen yerler
+const ONCE = { fakulte: 0, saglik: 1, yasam: 1, spor: 1, yurt: 2, kafe: 5, durak: 6, atm: 6, market: 5 };
+const ufak = b => ['kafe', 'durak', 'atm', 'market'].includes(b.sinif);   // yalnız küçük simgesi olan, yaklaşınca görünen yerler
 const v = new THREE.Vector3(), kd = new THREE.Vector3();
 // Genel görünümde logo (logosu olmayan yapıda küçük nokta), ilk yakınlaştırmadan sonra isim. İsim sığmıyorsa logo kalır.
 const YAKIN = 2.5;   // Kampüsteyim'de isim eşiği: yapının bir metresi ekranda kaç piksel

@@ -2430,24 +2430,6 @@
    "sokak": "viewpoint=39.1456979,34.1195558&heading=247"
   },
   {
-   "id": "kule-blok",
-   "dugum": "bina_28",
-   "maket": 28,
-   "sinif": "diger",
-   "ad": "Yol kenarındaki yüksek blok",
-   "tur": "Adı doğrulanmadı",
-   "ozet": "Ana yolun doğusunda, sekiz katlı blok ve ona bağlı alçak kanatlar.",
-   "bilgi": [],
-   "guven": "adsiz",
-   "not": "Bu yapının adı üniversitenin haritasında yer almıyor.",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
-   "kaynak": [],
-   "enlem": 39.138654,
-   "boylam": 34.125356,
-   "kot": "1.070",
-   "sokak": "viewpoint=39.138997,34.1251058&heading=150"
-  },
-  {
    "id": "jeotermal-sera",
    "dugum": "sera",
    "maket": 0,
@@ -2513,6 +2495,32 @@
    "ozet": "Kapalı futbol sahasının yanındaki kafeterya ve bahçesi.",
    "model": "Planı drone görüntüsünden çizildi; cephesi, masaları ve şemsiyeleri temsilîdir.",
    "sokak": "viewpoint=39.1459089,34.1250654&heading=58"
+  },
+  {
+   "id": "kule-blok",
+   "dugum": "bina_28",
+   "maket": 28,
+   "sinif": "yurt",
+   "ad": "Özel Öğrenci Yurdu",
+   "tur": "Özel öğrenci yurdu",
+   "ozet": "Kampüsün güneydoğusunda, yolun karşısındaki özel öğrenci yurdu. Sekiz katlı ana bloğun önünde boydan boya cam cephe var; yanına iki katlı kanatlar bağlanıyor.",
+   "bilgi": [],
+   "guven": "bildirim",
+   "not": "",
+   "model": "Fotoğraflara göre çizildi. Yerleşimi drone ve uydu görüntüsünden okundu; yüksekliği kat sayısından hesaplandı, arka cepheleri tahminîdir.",
+   "kaynak": [],
+   "enlem": 39.138654,
+   "boylam": 34.125356,
+   "kot": "1.071",
+   "parca": [
+    "ozel_yurt_bahce"
+   ],
+   "bakis": [
+    -0.55,
+    0.5,
+    -0.85
+   ],
+   "sokak": "viewpoint=39.138997,34.1251058&heading=150"
   },
   {
    "id": "kafe-1",
@@ -2772,6 +2780,52 @@
    "ozet": "Kırşehir Belediyesinin çorba dağıttığı ahşap kulübe. Tabelasında “Çorba bizden, başarı sizden!” yazıyor.",
    "model": "Fotoğraftan çizildi; yeri ve ölçüsü drone görüntüsünden alındı.",
    "sokak": "viewpoint=39.1446778,34.1241422&heading=158"
+  },
+  {
+   "id": "a101",
+   "dugum": "a101",
+   "maket": 0,
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "enaz": 30,
+   "bakis": [
+    -0.47,
+    0.45,
+    -0.88
+   ],
+   "enlem": 39.139812,
+   "boylam": 34.123462,
+   "not": "",
+   "sinif": "market",
+   "ad": "A101",
+   "tur": "Yemekhanenin arkasında",
+   "logo": "market.png",
+   "ilgili": [
+    "yemekhane"
+   ],
+   "ozet": "Yemekhane binasının yanındaki market.",
+   "model": "Ön yüzü fotoğraftan çizildi; planı drone görüntüsünden alındı. Yan ve arka cepheleri tahminîdir.",
+   "sokak": "viewpoint=39.1394912,34.1225479&heading=66"
+  },
+  {
+   "id": "kafe-5",
+   "maket": 0,
+   "sinif": "kafe",
+   "ad": "Kafeterya",
+   "tur": "Yemekhane ve Merkez Kantin binasında",
+   "ozet": "",
+   "bilgi": [],
+   "guven": "bildirim",
+   "kaynak": [],
+   "yer": [
+    113.2,
+    -240.4
+   ],
+   "logo": "kafe.png",
+   "enlem": 39.140235,
+   "boylam": 34.123111,
+   "sokak": "viewpoint=39.1394912,34.1225479&heading=30"
   },
   {
    "id": "kres",
