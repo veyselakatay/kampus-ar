@@ -67,7 +67,7 @@ async function yukle() {
   model.updateMatrixWorld(true);
   for (const o of [...model.children]) {
     const es = o.name.endsWith('_gercek'), ad = es ? o.name.slice(0, -7) : o.name;
-    if (es) { ciftler.set(ad, { maket: model.getObjectByName(ad), gercek: o }); o.visible = false; } else dugumler.set(ad, o);
+    if (es) { const m = model.getObjectByName(ad) || new THREE.Group(); ciftler.set(ad, { maket: m, gercek: o }); if (!m.parent) dugumler.set(ad, o); o.visible = false; } else dugumler.set(ad, o);
     const bina = binalar.find(b => b.dugum === ad);
     o.traverse(m => {
       if (!m.isMesh) return;
@@ -507,7 +507,7 @@ const TX = -994, TZ = -674, TW = 1708, TH = 1900, tablolar = {};
 let tZemin = null, tYapi = null;
 function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en üst yüzeyi
   const T = new Float32Array(TW * TH).fill(-Infinity), ters = dunya.matrixWorld.clone().invert(), M = new THREE.Matrix4(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
-  for (const ad of adlar) { const gecit = binalar.some(b => b.gecit && b.dugum === ad); dugumler.get(ad)?.traverse(o => {
+  for (const ad of adlar) { const gecit = ad === 'cami_tackapi' || binalar.some(b => b.gecit && b.dugum === ad); dugumler.get(ad)?.traverse(o => {
     if (!o.isMesh) return;
     const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count; M.multiplyMatrices(ters, o.matrixWorld);
     for (let t = 0; t < n; t += 3) {
@@ -531,7 +531,7 @@ function tabloYap(adlar) {   // her karenin ortasında, verilen düğümlerin en
 }
 function tablolariKur() {
   dunya.updateWorldMatrix(true, true);
-  tZemin ??= tabloYap(['zemin']); tYapi = tablolar[renk] ??= tabloYap([...binalar.filter(b => b.haritada).flatMap(b => [b.dugum, ...(b.parca || []).filter(p => p === 'sera_teknik')]), 'cevre_yapilar', 'sinir_duvari']);
+  tZemin ??= tabloYap(['zemin']); tYapi = tablolar[renk] ??= tabloYap([...binalar.filter(b => b.haritada).flatMap(b => [b.dugum, ...(b.parca || []).filter(p => ['sera_teknik', 'tto_on_yol', 'cami_tackapi'].includes(p))]), 'cevre_yapilar', 'sinir_duvari']);
 }
 function zeminY(x, z) {   // arazi yüzeyinin o noktadaki yüksekliği (blok dışında en yakın kenar)
   x = THREE.MathUtils.clamp(x, -988, 708) - TX; z = THREE.MathUtils.clamp(z, -668, 1220) - TZ;

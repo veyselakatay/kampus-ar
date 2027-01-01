@@ -56,7 +56,7 @@
    "web": "https://www.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Sanal tur haritası (resmî bina adları)",
@@ -90,6 +90,11 @@
    "enlem": 39.140617,
    "boylam": 34.120167,
    "kot": "1.083",
+   "bakis": [
+    0.95,
+    0.55,
+    -0.3
+   ],
    "logo": "ahievran",
    "sokak": "viewpoint=39.1404627,34.120409&heading=309"
   },
@@ -160,7 +165,7 @@
    "web": "https://ef.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Maket plakası (video)",
@@ -210,6 +215,11 @@
    "enlem": 39.141579,
    "boylam": 34.122115,
    "kot": "1.064",
+   "bakis": [
+    -0.87,
+    0.55,
+    -0.49
+   ],
    "logo": "egitim",
    "sokak": "viewpoint=39.1421005,34.1223812&heading=202"
   },
@@ -294,7 +304,7 @@
    "web": "https://fef.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Sanal tur haritası (resmî bina adları)",
@@ -328,6 +338,11 @@
    "enlem": 39.14285,
    "boylam": 34.123016,
    "kot": "1.058",
+   "bakis": [
+    -0.95,
+    0.55,
+    -0.3
+   ],
    "logo": "fen-edebiyat",
    "sokak": "viewpoint=39.1431442,34.122317&heading=118"
   },
@@ -393,7 +408,7 @@
    "web": "https://iibf.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Sanal tur haritası (resmî bina adları)",
@@ -435,6 +450,11 @@
    "enlem": 39.144813,
    "boylam": 34.126526,
    "kot": "1.043",
+   "bakis": [
+    -0.78,
+    0.55,
+    0.62
+   ],
    "logo": "iibf",
    "sokak": "viewpoint=39.1446145,34.1258667&heading=69"
   },
@@ -603,7 +623,7 @@
    "web": "https://mf.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Maket plakası (video)",
@@ -645,6 +665,11 @@
    "enlem": 39.142547,
    "boylam": 34.11995,
    "kot": "1.061",
+   "bakis": [
+    0.95,
+    0.55,
+    0.32
+   ],
    "logo": "muhendislik",
    "sokak": "viewpoint=39.1422564,34.1205127&heading=304"
   },
@@ -856,7 +881,7 @@
    "web": "https://sporbf.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Sanal tur haritası (resmî bina adları)",
@@ -885,7 +910,12 @@
    ],
    "enlem": 39.144813,
    "boylam": 34.122773,
-   "kot": "1.054",
+   "kot": "1.053",
+   "bakis": [
+    0.62,
+    0.55,
+    0.78
+   ],
    "logo": "spor-bilimleri",
    "sokak": "viewpoint=39.1446615,34.1223059&heading=67"
   },
@@ -957,7 +987,7 @@
    "web": "https://tip.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Sanal tur haritası (resmî bina adları)",
@@ -999,6 +1029,11 @@
    "enlem": 39.137645,
    "boylam": 34.11907,
    "kot": "1.077",
+   "bakis": [
+    -0.42,
+    0.55,
+    0.91
+   ],
    "logo": "tip",
    "sokak": "viewpoint=39.1376573,34.1180754&heading=91"
   },
@@ -1076,7 +1111,7 @@
    "web": "https://ziraat.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Maket plakası (video)",
@@ -1122,6 +1157,11 @@
    "enlem": 39.143403,
    "boylam": 34.12107,
    "kot": "1.056",
+   "bakis": [
+    0.95,
+    0.55,
+    0.32
+   ],
    "logo": "ziraat",
    "sokak": "viewpoint=39.1433139,34.1215942&heading=282"
   },
@@ -1165,7 +1205,7 @@
    "web": "https://ydyo.ahievran.edu.tr",
    "guven": "resmi",
    "not": "",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Maket plakası (video)",
@@ -1203,6 +1243,11 @@
    "enlem": 39.144323,
    "boylam": 34.125357,
    "kot": "1.049",
+   "bakis": [
+    0.82,
+    0.55,
+    -0.57
+   ],
    "logo": "ahievran",
    "sokak": "viewpoint=39.1445279,34.125911&heading=245"
   },
@@ -1236,7 +1281,7 @@
    "web": "https://kirsehireah.saglik.gov.tr",
    "guven": "resmi",
    "not": "Oda sayıları bulanık maket plakasından okundu.",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Maket plakası (video)",
@@ -1265,7 +1310,12 @@
    ],
    "enlem": 39.138449,
    "boylam": 34.122487,
-   "kot": "1.080",
+   "kot": "1.078",
+   "bakis": [
+    -1.0,
+    0.55,
+    0.09
+   ],
    "logo": "ahievran",
    "sokak": "viewpoint=39.1394912,34.1225479&heading=183"
   },
@@ -1345,7 +1395,7 @@
    "web": "https://idari.ahievran.edu.tr/kutuphane",
    "guven": "resmi",
    "not": "",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Sanal tur haritası (resmî bina adları)",
@@ -1371,6 +1421,11 @@
    "enlem": 39.142418,
    "boylam": 34.125136,
    "kot": "1.048",
+   "bakis": [
+    0.8,
+    0.55,
+    -0.6
+   ],
    "logo": "ahievran",
    "sokak": "viewpoint=39.1428069,34.1239836&heading=113"
   },
@@ -1485,7 +1540,7 @@
    "web": "https://www.ahievran.edu.tr/birimler/kongre-ve-kultur-merkezi",
    "guven": "resmi",
    "not": "",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Maket plakası (video)",
@@ -1511,6 +1566,11 @@
    "enlem": 39.13967,
    "boylam": 34.120812,
    "kot": "1.080",
+   "bakis": [
+    -0.5,
+    0.55,
+    0.86
+   ],
    "logo": "ahievran",
    "sokak": "viewpoint=39.1394267,34.1201914&heading=63"
   },
@@ -1550,7 +1610,7 @@
    },
    "guven": "resmi",
    "not": "",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Sanal tur haritası (resmî bina adları)",
@@ -1578,6 +1638,14 @@
    "kot": "1.053",
    "ilgili": [
     "diyanet-genclik"
+   ],
+   "parca": [
+    "cami_tackapi"
+   ],
+   "bakis": [
+    0.99,
+    0.55,
+    0.11
    ],
    "logo": "ahievran",
    "sokak": "viewpoint=39.1403157,34.1261225&heading=348"
@@ -1650,7 +1718,7 @@
    "ozet": "Teknoloji Transfer Ofisi, üniversitede üretilen bilgi ve teknolojinin topluma ve ekonomiye kazandırılması için çalışıyor. Araştırmacılara, öğrencilere ve sanayiye projeden patente, iş birliğinden şirketleşmeye kadar destek veriyor.",
    "guven": "resmi",
    "not": "",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "TTO genel bilgiler ve modüller",
@@ -1695,7 +1763,7 @@
    ],
    "enlem": 39.143816,
    "boylam": 34.124013,
-   "kot": "1.056",
+   "kot": "1.059",
    "alt": {
     "bilgi": [
      [
@@ -1769,11 +1837,17 @@
     "Müdür"
    ],
    "parca": [
-    "maket_01b"
+    "maket_01b",
+    "tto_on_yol"
    ],
    "ilgili": [
     "mta",
     "teknopark"
+   ],
+   "bakis": [
+    -0.87,
+    0.55,
+    -0.49
    ],
    "logo": "tto",
    "sokak": "viewpoint=39.1432838,34.1235907&heading=32"
@@ -1841,7 +1915,7 @@
    ],
    "enlem": 39.143513,
    "boylam": 34.12374,
-   "kot": "1.056",
+   "kot": "1.059",
    "ilgili": [
     "merlab"
    ],
@@ -2471,8 +2545,8 @@
    "id": "kafe-4",
    "maket": 0,
    "sinif": "kafe",
-   "ad": "Kafe",
-   "tur": "Ziraat Fakültesinin yanında",
+   "ad": "Kafeterya",
+   "tur": "Ziraat Fakültesinin zemin katında",
    "ozet": "",
    "bilgi": [],
    "guven": "bildirim",
