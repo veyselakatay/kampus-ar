@@ -2166,7 +2166,7 @@
    "web": "https://idari.ahievran.edu.tr/sksdb",
    "guven": "kesin",
    "not": "Kampüsteki tek stadyum; saha ekseni ve tribünler uydu görüntüsünden yerleştirildi.",
-   "model": "Maket videosundan elle çizildi, gerçek yerine oturtuldu.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Kapalı alan ve SAUTER: İdare Faaliyet Raporu 2023",
@@ -2205,7 +2205,13 @@
    "boylam": 34.121121,
    "kot": "1.048",
    "parca": [
-    "isiklar"
+    "isiklar",
+    "stad_cit"
+   ],
+   "bakis": [
+    -0.57,
+    0.55,
+    -0.82
    ],
    "logo": "ahievran",
    "sokak": "viewpoint=39.14478,34.1201016&heading=83"
@@ -2277,7 +2283,7 @@
    ],
    "guven": "olasi",
    "not": "Tabelası fotoğrafta okunuyor.",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Yurt bilgileri (kampusum.co)",
@@ -2287,6 +2293,14 @@
    "enlem": 39.146182,
    "boylam": 34.128228,
    "kot": "1.034",
+   "parca": [
+    "saliha_duvar"
+   ],
+   "bakis": [
+    0.62,
+    0.55,
+    -0.78
+   ],
    "logo": "kyk",
    "sokak": "viewpoint=39.1466853,34.1282844&heading=185"
   },
@@ -2296,7 +2310,7 @@
    "maket": 21,
    "sinif": "yurt",
    "ad": "Ahi Evran KYK Yurdu",
-   "tur": "Öğrenci yurdu",
+   "tur": "Kız öğrenci yurdu",
    "ozet": "Dairesel bir bahçenin çevresine dizilmiş, Gençlik ve Spor Bakanlığına bağlı yurt blokları.",
    "bilgi": [
     [
@@ -2306,7 +2320,7 @@
    ],
    "guven": "olasi",
    "not": "",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [
     [
      "Yurt bilgileri (kampusum.co)",
@@ -2316,6 +2330,14 @@
    "enlem": 39.146812,
    "boylam": 34.119484,
    "kot": "1.048",
+   "parca": [
+    "kyk_giris"
+   ],
+   "bakis": [
+    0.24,
+    0.55,
+    0.97
+   ],
    "logo": "kyk",
    "sokak": "viewpoint=39.1456979,34.1195558&heading=357"
   },
@@ -2387,15 +2409,23 @@
    "sinif": "yurt",
    "ad": "GSB Kız Öğrenci Yurdu",
    "tur": "Kız öğrenci yurdu",
-   "ozet": "Stadyumun batısında, Gençlik ve Spor Bakanlığına bağlı kız öğrenci yurdu. Avlulu, dört katlı ve antrasit çatılı; bahçesinde basketbol sahası ve yer satrancı var.",
+   "ozet": "Stadyumun batısında, Gençlik ve Spor Bakanlığına bağlı kız öğrenci yurdu. Avlulu, beş katlı ve antrasit çatılı; bahçesinde basketbol sahası ve yer satrancı var.",
    "bilgi": [],
    "guven": "bildirim",
    "not": "",
-   "model": "Uydu görüntüsünden ve 2026 sokak fotoğraflarından tahminle çizildi; yükseklik kat sayısından hesaplandı.",
+   "model": "Gerçek renkli modelin planı drone görüntüsünden, cephesi fotoğraftan elle çizildi; yükseklikler tahminîdir.",
    "kaynak": [],
    "enlem": 39.145327,
    "boylam": 34.118453,
    "kot": "1.048",
+   "parca": [
+    "gsb_giris"
+   ],
+   "bakis": [
+    0.35,
+    0.55,
+    -0.94
+   ],
    "logo": "gsb",
    "sokak": "viewpoint=39.1456979,34.1195558&heading=247"
   },

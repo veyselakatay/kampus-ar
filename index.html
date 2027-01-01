@@ -17,6 +17,7 @@
   <symbol id="i-ar" viewBox="0 0 24 24"><path d="M12 7.5l5 2.8v5.4l-5 2.8-5-2.8v-5.4zM7 10.3l5 2.8 5-2.8M12 13.1v5.4M3 7V4.5A1.5 1.5 0 014.5 3H7M17 3h2.500A1.5 1.5 0 0121 4.500V7M21 17v2.500a1.5 1.5 0 01-1.5 1.500H17M7 21H4.500A1.5 1.5 0 013 19.500V17"/></symbol>
   <symbol id="i-yer" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.500A7 7 0 005 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-ara" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 6h16M4 12h7.500M4 18h16"/><path d="M15 8.800v6.400l5-3.200z" fill="currentColor"/></symbol>
   <symbol id="i-kapat" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-geri" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></symbol>
   <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c5 5.5 5 11.5 0 17M12 3.500c-5 5.5-5 11.5 0 17"/></symbol>
@@ -31,15 +32,16 @@
 <div id="arayuz">
   <div id="etiketler"></div>
   <div id="marka"><img src="logo/ahievran.webp" alt="Kırşehir Ahi Evran Üniversitesi" class="uni"><div><h1>Bağbaşı Yerleşkesi</h1><p>Kırşehir Ahi Evran Üniversitesi</p></div><img src="logo/tto.webp" alt="Teknoloji Transfer Ofisi" class="tto"></div>
+  <button id="b-panel" aria-expanded="false" aria-controls="rehber" aria-label="Yapı listesini aç" title="Yapı listesini aç"><svg><use href="#i-panel"/></svg></button>
   <section id="rehber" aria-label="Yapı rehberi">
     <header>
-      <h2>Yapılar</h2>
+      <h2>Yapılar</h2><span id="sayi" aria-live="polite"></span>
       <button class="kapat" id="rehber-kapat" aria-label="Rehberi kapat"><svg><use href="#i-kapat"/></svg></button>
     </header>
     <div id="rehber-ic">
       <label id="arama"><svg><use href="#i-ara"/></svg><input type="search" placeholder="Fakülte, bölüm ya da bina ara" aria-label="Yapı ara" autocomplete="off"></label>
       <div id="turler" role="group" aria-label="Türe göre süz"></div>
-      <ul id="yapilar"></ul>
+      <div id="yapilar"></div>
       <p id="bos" hidden>Eşleşen yapı yok. Aramayı kısaltın ya da “Tümü”nü seçin.</p>
     </div>
   </section>

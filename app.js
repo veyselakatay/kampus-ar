@@ -32,7 +32,7 @@ const dugumler = new Map();   // düğüm adı -> Object3D (o an gösterilen ren
 const ciftler = new Map();    // düğüm adı -> { maket, gercek }; iki renkte çizilmiş yapılar
 let renk = 'maket';
 const ALT = 10;                // arazi bloğunun model sıfırının altındaki kalınlığı (m)
-const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte'], ['saglik', 'Sağlık'], ['yasam', 'Yerleşke'], ['spor', 'Spor'], ['yurt', 'Yurt'], ['kafe', 'Kafe'], ['durak', 'Durak'], ['diger', 'Diğer']];
+const TURLER = [['', 'Tümü'], ['fakulte', 'Fakülte', 'Fakülteler'], ['saglik', 'Sağlık', 'Sağlık'], ['yasam', 'Yerleşke', 'Yerleşke'], ['spor', 'Spor', 'Spor alanları'], ['yurt', 'Yurt', 'Yurtlar'], ['kafe', 'Kafe', 'Kafeler'], ['durak', 'Durak', 'Otobüs durakları'], ['diger', 'Diğer', 'Diğer yapılar']];
 const etiketler = new Map();  // id -> button
 
 let durumZaman;
@@ -101,8 +101,10 @@ async function yukle() {
   }
   await Promise.all(binalar.filter(b => b.logo).map(b => { const g = new Image(); g.src = logoYolu(b); return g.decode().catch(() => { b.logo = null; }); }));   // boyları ölçülmeden hazır olsun
   $('#turler').innerHTML = TURLER.filter(([k]) => !k || binalar.some(b => b.sinif === k)).map(([k, ad]) => `<button data-t="${k}" aria-pressed="${!k}">${ad}</button>`).join('');
-  $('#yapilar').innerHTML = binalar.map(b => `<li data-tur="${b.sinif}"><button data-id="${b.id}"><i class="nokta"></i><span>${esc(b.ad)}<small>${esc(b.tur)}${b.haritada ? '' : ', haritada değil'}</small></span></button></li>`).join('');
-  for (const b of binalar) b._ara = sade([b.ad, b.tur, b.ozet, ...(b.bolumler?.liste || []), b.alt?.tur, ...(b.alt?.bolumler?.liste || [])].join(' '));
+  const satir = b => `<li><button data-id="${b.id}"><i class="rozet">${b.logo ? `<img src="${logoYolu(b)}" alt="">` : '<i class="nokta"></i>'}</i><span>${esc(b.ad)}<small>${esc(b.tur)}${b.haritada ? '' : ', haritada değil'}</small></span></button></li>`;
+  $('#yapilar').innerHTML = TURLER.filter(([k]) => k && binalar.some(b => b.sinif === k)).map(([k, , ad]) => `<section data-tur="${k}"><h3>${ad}<span></span></h3><ul>${binalar.filter(b => b.sinif === k).map(satir).join('')}</ul></section>`).join('');
+  for (const b of binalar) b._ara = sade([b.ad, b.tur, ...(TURLER.find(t => t[0] === b.sinif) || []), b.ozet, ...(b.bolumler?.liste || []), b.alt?.tur, ...(b.alt?.bolumler?.liste || [])].join(' '));
+  suz();
   let kayitli; try { kayitli = localStorage.getItem('renk'); } catch { /* gizli sekme */ }
   renkSec(new URLSearchParams(location.search).get('renk') || kayitli, false); $('#renk').hidden = !ciftler.size;
   izole(null); bakis('odak', true); durum('');
@@ -124,10 +126,15 @@ const sade = m => m.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u
 let turSec = '';
 function suz() {
   const kelime = sade($('#arama input').value.trim()).split(/\s+/).filter(Boolean); let n = 0;
-  for (const li of $('#yapilar').children) {
-    const b = bul(li.firstChild.dataset.id), g = (!turSec || b.sinif === turSec) && kelime.every(k => b._ara.includes(k));
-    li.hidden = !g; n += g;
+  for (const grup of $('#yapilar').children) {
+    let m = 0;
+    for (const li of grup.querySelectorAll('li')) {
+      const b = bul(li.firstChild.dataset.id), g = (!turSec || b.sinif === turSec) && kelime.every(k => b._ara.includes(k));
+      li.hidden = !g; m += g;
+    }
+    grup.hidden = !m; grup.querySelector('h3 span').textContent = m; n += m;
   }
+  $('#sayi').textContent = n; $('#yapilar').scrollTop = 0;
   $('#bos').hidden = n > 0;
 }
 $('#arama input').oninput = suz;
@@ -165,9 +172,20 @@ function izole(id) {
   $('#b-cik span').textContent = mod === 'harita' ? 'Tüm kampüs' : 'Haritaya dön';
 }
 
+// Sol panel (geniş ekran): düğmeyle açılır kapanır, son durumu hatırlanır
+let panelAcik = false; try { panelAcik = localStorage.getItem('panel') === 'acik'; } catch { /* gizli sekme */ }
+const panelEni = () => innerWidth > 860 && panelAcik ? 348 : 0;
+function panelDurum(ac, sakla = true) {
+  panelAcik = ac; document.body.classList.toggle('panel-acik', ac);
+  const d = $('#b-panel'), ad = ac ? 'Yapı listesini kapat' : 'Yapı listesini aç'; d.setAttribute('aria-expanded', ac); d.setAttribute('aria-label', ad); d.title = ad;
+  if (sakla) try { localStorage.setItem('panel', ac ? 'acik' : 'kapali'); } catch { /* gizli sekme */ }
+}
+$('#b-panel').onclick = () => panelDurum(!panelAcik);
+panelDurum(panelAcik, false);
+
 // ---------- kamera hareketi (harita) ----------
 let ucus = null, bazUzak = 1e9;   // bazUzak: genel görünümün uzaklığı; bundan yaklaşınca isimler açılır
-const genis = () => (innerWidth - (innerWidth > 860 ? 348 : 0)) / innerHeight;
+const genis = () => (innerWidth - panelEni()) / innerHeight;
 function bakis(id, hemen = false) {
   let hedef, konum;
   if (id === 'odak') {
@@ -198,7 +216,7 @@ const GUVEN = {
 };
 function vurgula(id, ac) {
   const o = dugumler.get(bul(id)?.dugum);
-  o?.traverse(m => { if (m.isMesh) { m.material.emissive.set(ac ? 0x0b8a8c : 0); m.material.emissiveIntensity = ac ? .13 : 0; } });
+  o?.traverse(m => { if (m.isMesh) { m.userData.isi ??= m.material.emissive.getHex(); m.material.emissive.set(ac ? 0x0b8a8c : m.userData.isi); m.material.emissiveIntensity = ac ? .13 : 1; } });
   etiketler.get(id)?.classList.toggle('secili', ac);
   $(`#yapilar button[data-id="${id}"]`)?.classList.toggle('secili', ac);
   if (ac) $(`#yapilar button[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest' });
@@ -629,7 +647,7 @@ function zoomBak(pay) {
   }
 }
 function etiketle() {
-  const W = innerWidth, H = innerHeight, sira = [], sol = mod === 'harita' && W > 860 ? 348 : 0, dolu = W > 860 || mod !== 'harita' ? [markaKutu] : [markaKutu, [0, H - 164, 232, H], [0, H - 110, W, H]];
+  const W = innerWidth, H = innerHeight, sira = [], sol = mod === 'harita' ? panelEni() : 0, dolu = mod === 'harita' && W > 860 ? [markaKutu, [14, 92, 62, 140]] : mod !== 'harita' ? [markaKutu] : [markaKutu, [0, H - 164, 232, H], [0, H - 110, W, H]];
   if (sahneKok.visible) camera.getWorldPosition(kd);
   const pay = H / 2 * camera.projectionMatrix.elements[5] * sahneKok.scale.x; zoomBak(pay);
   for (const b of binalar) {
@@ -638,7 +656,7 @@ function etiketle() {
       e.hidden = true; continue; }
     v.copy(b.tepe); if (mod === 'yerinde') v.y += 6; dunya.localToWorld(v);
     const uz = v.distanceTo(kd); v.project(camera);
-    if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (mod === 'harita' && W > 860 ? 340 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
+    if (v.z > 1 || v.z < -1 || v.x > 1.05 || (v.x + 1) / 2 * W < (sol ? sol - 8 : -20) || Math.abs(v.y) > 1.05) { e.hidden = true; continue; }
     const ppm = pay / uz; b.isimli = tek === b.id || b.id === secili || !ufak(b) && (mod === 'yerinde' ? ppm > YAKIN * (b.isimli ? .92 : 1) : zoomlu);   // eşikte gidip gelmesin
     sira.push({ b, e, uz, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
   }
@@ -665,7 +683,7 @@ function etiketle() {
 }
 
 // ---------- döngü ----------
-let kayma = -174;   // sahne merkezi, rehber ile bilgi paneli arasındaki boşluğa kayar
+let kayma = -panelEni() / 2;   // sahne merkezi, rehber ile bilgi paneli arasındaki boşluğa kayar
 function boyut() {
   for (const e of etiketler.values()) e._olcu = null;
   const k = $('#marka').getBoundingClientRect(); markaKutu = [k.left, k.top, k.right, k.bottom];
@@ -685,7 +703,7 @@ renderer.setAnimationLoop((t, kare) => {
       ucus.t = Math.min(1, ucus.t + dt / (ucus.sure || .9)); const k = 1 - Math.pow(1 - ucus.t, 3);
       camera.position.lerpVectors(ucus.k0, ucus.k1, k); controls.target.lerpVectors(ucus.h0, ucus.h1, k); if (ucus.t === 1) ucus = null;
     }
-    const kh = $('#bilgi').hidden ? -174 : 30;
+    const kh = ($('#bilgi').hidden ? 0 : 204) - panelEni() / 2;
     if (innerWidth > 860 && Math.abs(kh - kayma) > .5) { kayma += (kh - kayma) * (sakin ? 1 : Math.min(1, dt * 6)); boyut(); }
     controls.update();
     const a = controls.getAzimuthalAngle(); if (a !== sonAci) { sonAci = a; $('#kuzey svg').style.transform = `rotate(${a}rad)`; }
